@@ -1,8 +1,7 @@
 // -*- coding: utf-8 -*-
-// 持仓展示 Web 服务
-// 读取 ../config.json 中的 api_key / api_secret，
-// 调用币安 USDT 永续合约 /fapi/v2/account 与 /fapi/v3/positionRisk，
-// 在液态玻璃风卡片中展示当前持仓。
+// 持仓展示 Web 服务（多用户版）
+// 扫描当前目录下的 *.json 配置文件，每个文件对应一个用户。
+// 调用币安 USDT 永续合约 API，在液态玻璃风卡片中展示当前持仓。
 package main
 
 import (
@@ -19,11 +18,14 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 
+	pinyin "github.com/mozillazg/go-pinyin"
 	_ "embed"
 )
 
@@ -34,13 +36,13 @@ var indexHTML []byte
 var logoPNG []byte
 
 const (
-	FAPI               = "https://fapi.binance.com"
-	BalanceMaxHistory  = 43200            // 最多保留 30 天（1分钟/条）
-	BalanceHistoryFile = "balance_history.jsonl" // 持久化文件
-	BinanceLogoAPI     = "https://www.binance.com/bapi/apex/v1/public/apex/marketing/futures/asset/logo"
+	FAPI              = "https://fapi.binance.com"
+	BalanceMaxHistory = 43200 // 最多保留 30 天（1分钟/条）
+	LogDir            = "log"
+	BinanceLogoAPI    = "https://www.binance.com/bapi/apex/v1/public/apex/marketing/futures/asset/logo"
 )
 
-// Config 对应 config.json 结构
+// Config 对应配置文件结构
 type Config struct {
 	APIKey         string  `json:"api_key"`
 	APISecret      string  `json:"api_secret"`
@@ -48,22 +50,26 @@ type Config struct {
 	InitialBalance float64 `json:"initial_balance"`
 }
 
+// UserState 单个用户的状态
+type UserState struct {
+	Name           string
+	Slug           string // 拼音 slug，用于 URL
+	ConfigPath     string
+	balanceHistory []BalanceSnapshot
+	balanceMu      sync.RWMutex
+	apiCache       *APIResponse
+	apiCacheAt     time.Time
+	apiCacheMu     sync.RWMutex
+}
+
 var (
-	cfgMu        sync.RWMutex
-	cfg          Config
-	cfgPath      string
 	timeOffsetMs int64
 
-	// 余额历史
-	balanceHistory   []BalanceSnapshot
-	balanceHistoryMu sync.RWMutex
+	userStates   = map[string]*UserState{}
+	slugToUser   = map[string]string{} // slug → name 反向查找
+	userStatesMu sync.RWMutex
 
-	// API 响应缓存（避免多用户并发时重复请求币安）
-	apiCache   *APIResponse
-	apiCacheMu sync.RWMutex
-	apiCacheAt time.Time
-
-	// 币种图标缓存
+	// 币种图标缓存（全局共享）
 	assetLogoMap   map[string]string // asset → logo URL
 	assetLogoMapMu sync.RWMutex
 )
@@ -82,29 +88,111 @@ type BalanceHistoryResponse struct {
 	History        []BalanceSnapshot `json:"history"`
 }
 
-// ---- 配置加载 ----
+// ---- 用户管理 ----
 
-func loadConfig() error {
-	cfgMu.Lock()
-	defer cfgMu.Unlock()
-	data, err := os.ReadFile(cfgPath)
+// scanUsers 扫描当前目录下所有 *.json 文件作为用户配置
+func scanUsers() ([]string, error) {
+	files, err := os.ReadDir(".")
 	if err != nil {
-		return err
+		return nil, err
 	}
-	return json.Unmarshal(data, &cfg)
+	var users []string
+	for _, f := range files {
+		if f.IsDir() {
+			continue
+		}
+		name := f.Name()
+		if strings.HasSuffix(strings.ToLower(name), ".json") {
+			user := name[:len(name)-5] // 去掉 .json
+			users = append(users, user)
+		}
+	}
+	sort.Strings(users)
+	return users, nil
+}
+
+func getUserList() []string {
+	userStatesMu.RLock()
+	defer userStatesMu.RUnlock()
+	users := make([]string, 0, len(userStates))
+	for name := range userStates {
+		users = append(users, name)
+	}
+	sort.Strings(users)
+	return users
+}
+
+func getUserState(user string) *UserState {
+	userStatesMu.RLock()
+	defer userStatesMu.RUnlock()
+	return userStates[user]
+}
+
+// toPinyinSlug 将中文用户名转为拼音 slug（小写无空格）
+func toPinyinSlug(name string) string {
+	args := pinyin.NewArgs()
+	args.Style = pinyin.Normal
+	var parts []string
+	for _, r := range name {
+		if r >= 0x4e00 && r <= 0x9fff { // CJK Unified Ideographs
+			pys := pinyin.Pinyin(string(r), args)
+			if len(pys) > 0 && len(pys[0]) > 0 {
+				parts = append(parts, pys[0][0])
+				continue
+			}
+		}
+		parts = append(parts, string(r))
+	}
+	result := strings.Join(parts, "")
+	// 只保留小写字母和数字
+	result = strings.Map(func(r rune) rune {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			return r
+		}
+		return -1
+	}, strings.ToLower(result))
+	if result == "" {
+		return name // 兜底：如果拼音结果为空就用原名
+	}
+	return result
+}
+
+func loadUserConfig(user string) (Config, error) {
+	state := getUserState(user)
+	if state == nil {
+		return Config{}, fmt.Errorf("用户 %s 不存在", user)
+	}
+	data, err := os.ReadFile(state.ConfigPath)
+	if err != nil {
+		return Config{}, err
+	}
+	var cfg Config
+	if err := json.Unmarshal(data, &cfg); err != nil {
+		return Config{}, err
+	}
+	return cfg, nil
 }
 
 // ---- 余额历史记录 ----
 
-func loadBalanceHistory() {
-	f, err := os.Open(BalanceHistoryFile)
+func balanceHistoryPath(user string) string {
+	return filepath.Join(LogDir, user+".jsonl")
+}
+
+func loadBalanceHistory(user string) {
+	state := getUserState(user)
+	if state == nil {
+		return
+	}
+	path := balanceHistoryPath(user)
+	f, err := os.Open(path)
 	if err != nil {
 		return // 文件不存在，从零开始
 	}
 	defer f.Close()
 
-	balanceHistoryMu.Lock()
-	defer balanceHistoryMu.Unlock()
+	state.balanceMu.Lock()
+	defer state.balanceMu.Unlock()
 
 	scanner := bufio.NewScanner(f)
 	for scanner.Scan() {
@@ -114,22 +202,22 @@ func loadBalanceHistory() {
 		}
 		var snap BalanceSnapshot
 		if json.Unmarshal([]byte(line), &snap) == nil {
-			balanceHistory = append(balanceHistory, snap)
+			state.balanceHistory = append(state.balanceHistory, snap)
 		}
 	}
-	// 裁剪到最大保留量
-	if len(balanceHistory) > BalanceMaxHistory {
-		balanceHistory = balanceHistory[len(balanceHistory)-BalanceMaxHistory:]
+	if len(state.balanceHistory) > BalanceMaxHistory {
+		state.balanceHistory = state.balanceHistory[len(state.balanceHistory)-BalanceMaxHistory:]
 	}
-	if len(balanceHistory) > 0 {
-		log.Printf("[余额记录] 从文件加载 %d 条历史", len(balanceHistory))
+	if len(state.balanceHistory) > 0 {
+		log.Printf("[%s][余额记录] 从文件加载 %d 条历史", user, len(state.balanceHistory))
 	}
 }
 
-func appendBalanceSnapshot(snap BalanceSnapshot) {
-	f, err := os.OpenFile(BalanceHistoryFile, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+func appendBalanceSnapshot(user string, snap BalanceSnapshot) {
+	path := balanceHistoryPath(user)
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 	if err != nil {
-		log.Printf("[余额记录] 写入文件失败: %v", err)
+		log.Printf("[%s][余额记录] 写入文件失败: %v", user, err)
 		return
 	}
 	defer f.Close()
@@ -137,32 +225,39 @@ func appendBalanceSnapshot(snap BalanceSnapshot) {
 	f.Write(append(b, '\n'))
 }
 
-func rewriteBalanceFile() {
-	f, err := os.Create(BalanceHistoryFile)
+func rewriteBalanceFile(user string) {
+	state := getUserState(user)
+	if state == nil {
+		return
+	}
+	path := balanceHistoryPath(user)
+	f, err := os.Create(path)
 	if err != nil {
-		log.Printf("[余额记录] 重写文件失败: %v", err)
+		log.Printf("[%s][余额记录] 重写文件失败: %v", user, err)
 		return
 	}
 	defer f.Close()
-	for _, snap := range balanceHistory {
+	state.balanceMu.RLock()
+	for _, snap := range state.balanceHistory {
 		b, _ := json.Marshal(snap)
 		f.Write(append(b, '\n'))
 	}
+	state.balanceMu.RUnlock()
 }
 
-func recordBalance() {
-	code, body, err := signedRequest("GET", "/fapi/v2/account", nil)
+func recordBalance(user string) {
+	code, body, err := signedRequest(user, "GET", "/fapi/v2/account", nil)
 	if err != nil {
-		log.Printf("[余额记录] 请求失败: %v", err)
+		log.Printf("[%s][余额记录] 请求失败: %v", user, err)
 		return
 	}
 	if code != 200 {
-		log.Printf("[余额记录] API 返回 %d", code)
+		log.Printf("[%s][余额记录] API 返回 %d", user, code)
 		return
 	}
 	var rawAcc rawAccount
 	if err := json.Unmarshal(body, &rawAcc); err != nil {
-		log.Printf("[余额记录] 解析失败: %v", err)
+		log.Printf("[%s][余额记录] 解析失败: %v", user, err)
 		return
 	}
 	bal := toFloat(rawAcc.TotalMarginBalance)
@@ -172,34 +267,44 @@ func recordBalance() {
 		Balance: bal,
 	}
 
-	balanceHistoryMu.Lock()
+	state := getUserState(user)
+	if state == nil {
+		return
+	}
+	state.balanceMu.Lock()
 	trimmed := false
-	balanceHistory = append(balanceHistory, snap)
-	if len(balanceHistory) > BalanceMaxHistory {
-		balanceHistory = balanceHistory[len(balanceHistory)-BalanceMaxHistory:]
+	state.balanceHistory = append(state.balanceHistory, snap)
+	if len(state.balanceHistory) > BalanceMaxHistory {
+		state.balanceHistory = state.balanceHistory[len(state.balanceHistory)-BalanceMaxHistory:]
 		trimmed = true
 	}
-	balanceHistoryMu.Unlock()
+	state.balanceMu.Unlock()
 
 	// 持久化
 	if trimmed {
-		balanceHistoryMu.RLock()
-		rewriteBalanceFile()
-		balanceHistoryMu.RUnlock()
+		rewriteBalanceFile(user)
 	} else {
-		appendBalanceSnapshot(snap)
+		appendBalanceSnapshot(user, snap)
 	}
 
-	log.Printf("[余额记录] 保证金 %s = %.4f USDT (共 %d 条)",
-		time.Now().Format("15:04:05"), bal, len(balanceHistory))
+	log.Printf("[%s][余额记录] 保证金 %s = %.4f USDT (共 %d 条)",
+		user, time.Now().Format("15:04:05"), bal, len(state.balanceHistory))
 }
 
 func startBalanceRecorder() {
-	recordBalance() // 立即记录第一条
+	// 立即记录所有用户
+	users := getUserList()
+	for _, user := range users {
+		recordBalance(user)
+	}
+
 	ticker := time.NewTicker(1 * time.Minute)
 	defer ticker.Stop()
 	for range ticker.C {
-		recordBalance()
+		users := getUserList()
+		for _, user := range users {
+			recordBalance(user)
+		}
 	}
 }
 
@@ -230,12 +335,8 @@ func syncTime() {
 
 // ---- 签名请求 ----
 
-func signedRequest(method, path string, params map[string]string) (int, []byte, error) {
-	cfgMu.RLock()
-	apiKey, apiSecret := cfg.APIKey, cfg.APISecret
-	cfgMu.RUnlock()
-
-	if apiKey == "" || apiSecret == "" {
+func signedRequestWithCfg(cfg Config, method, path string, params map[string]string) (int, []byte, error) {
+	if cfg.APIKey == "" || cfg.APISecret == "" {
 		return 0, nil, fmt.Errorf("config 中缺少 api_key / api_secret")
 	}
 
@@ -251,7 +352,7 @@ func signedRequest(method, path string, params map[string]string) (int, []byte, 
 	}
 	query := vals.Encode()
 
-	mac := hmac.New(sha256.New, []byte(apiSecret))
+	mac := hmac.New(sha256.New, []byte(cfg.APISecret))
 	mac.Write([]byte(query))
 	sig := hex.EncodeToString(mac.Sum(nil))
 
@@ -261,7 +362,7 @@ func signedRequest(method, path string, params map[string]string) (int, []byte, 
 	if err != nil {
 		return 0, nil, err
 	}
-	req.Header.Set("X-MBX-APIKEY", apiKey)
+	req.Header.Set("X-MBX-APIKEY", cfg.APIKey)
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
@@ -271,6 +372,14 @@ func signedRequest(method, path string, params map[string]string) (int, []byte, 
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	return resp.StatusCode, body, err
+}
+
+func signedRequest(user string, method, path string, params map[string]string) (int, []byte, error) {
+	cfg, err := loadUserConfig(user)
+	if err != nil {
+		return 0, nil, err
+	}
+	return signedRequestWithCfg(cfg, method, path, params)
 }
 
 // ---- Binance 响应结构（数字以字符串形式返回）----
@@ -357,9 +466,14 @@ func toInt(s string) int {
 
 // ---- 数据拉取 ----
 
-func fetchPositions() (*APIResponse, error) {
+func fetchPositions(user string) (*APIResponse, error) {
+	cfg, err := loadUserConfig(user)
+	if err != nil {
+		return nil, err
+	}
+
 	// 1. 账户摘要
-	code, body, err := signedRequest("GET", "/fapi/v2/account", nil)
+	code, body, err := signedRequestWithCfg(cfg, "GET", "/fapi/v2/account", nil)
 	if err != nil {
 		return nil, fmt.Errorf("账户请求失败: %w", err)
 	}
@@ -372,7 +486,7 @@ func fetchPositions() (*APIResponse, error) {
 	}
 
 	// 2. 用 v3 positionRisk 补充 markPrice / liquidationPrice
-	code, body, err = signedRequest("GET", "/fapi/v3/positionRisk", nil)
+	code, body, err = signedRequestWithCfg(cfg, "GET", "/fapi/v3/positionRisk", nil)
 	if err != nil {
 		return nil, fmt.Errorf("持仓请求失败: %w", err)
 	}
@@ -408,9 +522,7 @@ func fetchPositions() (*APIResponse, error) {
 		resp.Account.MarginRatio = resp.Account.TotalMaintMargin / resp.Account.TotalMarginBalance * 100
 	}
 
-	cfgMu.RLock()
 	resp.Account.InitialBalance = cfg.InitialBalance
-	cfgMu.RUnlock()
 	resp.Account.RealizedPnl = resp.Account.TotalWalletBalance - resp.Account.InitialBalance
 
 	for _, p := range rawAcc.Positions {
@@ -478,15 +590,58 @@ func absFloat(x float64) float64 {
 
 // ---- HTTP 处理 ----
 
+// resolveUser 从请求中解析用户名，支持 slug（拼音）和中文名，默认返回排序后第一个用户
+func resolveUser(r *http.Request) (string, bool) {
+	user := r.URL.Query().Get("user")
+	if user == "" {
+		rawQuery := r.URL.RawQuery
+		if rawQuery != "" && !strings.Contains(rawQuery, "=") {
+			user = rawQuery
+		}
+	}
+	if user == "" {
+		users := getUserList()
+		if len(users) > 0 {
+			return users[0], true
+		}
+		return "", false
+	}
+	// 先按 slug 匹配
+	userStatesMu.RLock()
+	name, ok := slugToUser[user]
+	userStatesMu.RUnlock()
+	if ok {
+		return name, true
+	}
+	// 再按原始名称匹配
+	if getUserState(user) != nil {
+		return user, true
+	}
+	users := getUserList()
+	if len(users) > 0 {
+		return users[0], true
+	}
+	return "", false
+}
+
 func handleAPI(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 
+	user, ok := resolveUser(r)
+	if !ok {
+		w.WriteHeader(http.StatusBadRequest)
+		_ = json.NewEncoder(w).Encode(map[string]string{"error": "没有可用的用户配置"})
+		return
+	}
+
+	state := getUserState(user)
+
 	// 检查缓存
-	apiCacheMu.RLock()
-	cached := apiCache
-	age := time.Since(apiCacheAt)
-	apiCacheMu.RUnlock()
+	state.apiCacheMu.RLock()
+	cached := state.apiCache
+	age := time.Since(state.apiCacheAt)
+	state.apiCacheMu.RUnlock()
 
 	if cached != nil && age < apiCacheTTL {
 		_ = json.NewEncoder(w).Encode(cached)
@@ -494,30 +649,25 @@ func handleAPI(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// 缓存过期或无缓存，重新请求（加写锁防并发穿透）
-	apiCacheMu.Lock()
-	defer apiCacheMu.Unlock()
+	state.apiCacheMu.Lock()
+	defer state.apiCacheMu.Unlock()
 
 	// 双重检查：可能在等锁期间已被其他 goroutine 刷新
-	if apiCache != nil && time.Since(apiCacheAt) < apiCacheTTL {
-		_ = json.NewEncoder(w).Encode(apiCache)
+	if state.apiCache != nil && time.Since(state.apiCacheAt) < apiCacheTTL {
+		_ = json.NewEncoder(w).Encode(state.apiCache)
 		return
 	}
 
-	// 每次请求前重载配置，便于热更新 key
-	if err := loadConfig(); err != nil {
-		log.Printf("[配置] 重载失败: %v", err)
-	}
-
-	resp, err := fetchPositions()
+	resp, err := fetchPositions(user)
 	if err != nil {
-		log.Printf("[API] %v", err)
+		log.Printf("[%s][API] %v", user, err)
 		w.WriteHeader(http.StatusInternalServerError)
 		_ = json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
 		return
 	}
 
-	apiCache = resp
-	apiCacheAt = time.Now()
+	state.apiCache = resp
+	state.apiCacheAt = time.Now()
 	_ = json.NewEncoder(w).Encode(resp)
 }
 
@@ -525,14 +675,19 @@ func handleBalanceHistory(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 
-	cfgMu.RLock()
+	user, ok := resolveUser(r)
+	if !ok {
+		_ = json.NewEncoder(w).Encode(BalanceHistoryResponse{})
+		return
+	}
+
+	state := getUserState(user)
+	cfg, _ := loadUserConfig(user)
 	ib := cfg.InitialBalance
-	cfgMu.RUnlock()
 
-	balanceHistoryMu.RLock()
-	defer balanceHistoryMu.RUnlock()
-
-	history := balanceHistory
+	state.balanceMu.RLock()
+	history := state.balanceHistory
+	state.balanceMu.RUnlock()
 
 	// 确保至少有初始余额点
 	if len(history) == 0 {
@@ -561,6 +716,43 @@ func handleBalanceHistory(w http.ResponseWriter, r *http.Request) {
 		InitialBalance: ib,
 		History:        history,
 	})
+}
+
+func handleUsers(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	type userEntry struct {
+		Name    string  `json:"name"`
+		Slug    string  `json:"slug"`
+		Balance float64 `json:"balance"`
+	}
+	users := getUserList()
+	userStatesMu.RLock()
+	defer userStatesMu.RUnlock()
+	entries := make([]userEntry, 0, len(users))
+	for _, name := range users {
+		state := userStates[name]
+		// 获取余额：优先用缓存 API 数据，其次用余额历史最后一条
+		bal := 0.0
+		state.apiCacheMu.RLock()
+		if state.apiCache != nil {
+			bal = state.apiCache.Account.TotalMarginBalance
+		}
+		state.apiCacheMu.RUnlock()
+		if bal == 0 {
+			state.balanceMu.RLock()
+			if len(state.balanceHistory) > 0 {
+				bal = state.balanceHistory[len(state.balanceHistory)-1].Balance
+			}
+			state.balanceMu.RUnlock()
+		}
+		entries = append(entries, userEntry{Name: name, Slug: state.Slug, Balance: bal})
+	}
+	// 按余额降序排序
+	sort.Slice(entries, func(i, j int) bool {
+		return entries[i].Balance > entries[j].Balance
+	})
+	_ = json.NewEncoder(w).Encode(map[string]interface{}{"users": entries})
 }
 
 func handleIndex(w http.ResponseWriter, r *http.Request) {
@@ -629,7 +821,7 @@ func handleAssetLogo(w http.ResponseWriter, r *http.Request) {
 }
 
 // 图片代理：服务器从币安 CDN 拉取图标，转发给客户端（解决国内用户无法直连币安 CDN 的问题）
-var logoImgCache   = map[string][]byte{}
+var logoImgCache = map[string][]byte{}
 var logoImgCacheMu sync.RWMutex
 
 func handleAssetLogoImg(w http.ResponseWriter, r *http.Request) {
@@ -693,20 +885,57 @@ func handleAssetLogoImg(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	port := flag.Int("port", 80, "Web 服务监听端口")
-	flag.StringVar(&cfgPath, "config", "../config.json", "config.json 路径")
 	flag.Parse()
 
-	// 兼容：若指定路径不存在但当前目录存在 config.json，回退使用
-	if _, err := os.Stat(cfgPath); err != nil {
-		if _, err2 := os.Stat("config.json"); err2 == nil {
-			cfgPath = "config.json"
-		}
+	// 创建日志目录
+	if err := os.MkdirAll(LogDir, 0755); err != nil {
+		log.Fatalf("[日志] 创建目录失败: %v", err)
 	}
 
-	if err := loadConfig(); err != nil {
-		log.Fatalf("[配置] 加载失败 (%s): %v", cfgPath, err)
+	// 扫描用户配置文件
+	users, err := scanUsers()
+	if err != nil {
+		log.Fatalf("[配置] 扫描失败: %v", err)
 	}
-	log.Printf("[配置] 加载成功: %s", cfgPath)
+	if len(users) == 0 {
+		log.Printf("[配置] 当前目录下没有 *.json 配置文件")
+	}
+
+	// 初始化每个用户的状态
+	for _, user := range users {
+		configPath := user + ".json"
+		// 验证配置文件可加载
+		data, err := os.ReadFile(configPath)
+		if err != nil {
+			log.Printf("[配置] %s: 读取失败: %v", user, err)
+			continue
+		}
+		var cfg Config
+		if err := json.Unmarshal(data, &cfg); err != nil {
+			log.Printf("[配置] %s: 解析失败: %v", user, err)
+			continue
+		}
+		if cfg.APIKey == "" || cfg.APISecret == "" {
+			log.Printf("[配置] %s: 缺少 api_key / api_secret，跳过", user)
+			continue
+		}
+
+		userStatesMu.Lock()
+		slug := toPinyinSlug(user)
+		userStates[user] = &UserState{
+			Name:       user,
+			Slug:       slug,
+			ConfigPath: configPath,
+		}
+		slugToUser[slug] = user
+		userStatesMu.Unlock()
+
+		log.Printf("[配置] 加载用户: %s (slug: %s, 初始资金 %.2f USDT)", user, slug, cfg.InitialBalance)
+	}
+
+	if len(userStates) == 0 {
+		log.Printf("[配置] 警告: 没有有效的用户配置，服务仍会启动但无法显示数据")
+	}
 
 	syncTime()
 	go func() {
@@ -715,7 +944,12 @@ func main() {
 			syncTime()
 		}
 	}()
-	loadBalanceHistory()
+
+	// 为每个用户加载余额历史
+	for _, user := range getUserList() {
+		loadBalanceHistory(user)
+	}
+
 	go startBalanceRecorder()
 	fetchAssetLogos()
 
@@ -723,6 +957,7 @@ func main() {
 	mux.HandleFunc("/", handleIndex)
 	mux.HandleFunc("/api/positions", handleAPI)
 	mux.HandleFunc("/api/balance-history", handleBalanceHistory)
+	mux.HandleFunc("/api/users", handleUsers)
 	mux.HandleFunc("/logo.png", handleLogo)
 	mux.HandleFunc("/favicon.ico", handleLogo) // 用 logo 作为网站图标
 	mux.HandleFunc("/api/asset-logo", handleAssetLogo)

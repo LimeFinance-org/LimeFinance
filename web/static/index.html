@@ -1923,8 +1923,9 @@
         }
 
         async function fetchPositions() {
+            if (!currentUser) return;
             try {
-                const resp = await fetch('/api/positions', { cache: 'no-store' });
+                const resp = await fetch('/api/positions?user=' + encodeURIComponent(currentUser), { cache: 'no-store' });
                 const data = await resp.json();
                 lastData = data;
                 if (data.error) {
@@ -1965,8 +1966,9 @@
             summary.className = 'chart-summary ' + (pnl >= 0 ? 'up' : 'down');
         }
         async function fetchChart() {
+            if (!currentUser) return;
             try {
-                const resp = await fetch('/api/balance-history?samples=' + CHART_MAX_SAMPLES, { cache: 'no-store' });
+                const resp = await fetch('/api/balance-history?user=' + encodeURIComponent(currentUser) + '&samples=' + CHART_MAX_SAMPLES, { cache: 'no-store' });
                 const data = await resp.json();
                 if (!data || !data.history || data.history.length === 0) return;
                 renderChart(data.history, data.initial_balance);
@@ -2199,77 +2201,80 @@
             }).catch(() => alert(text));
         }
 
-        // ========== Live 切换器 ==========
-        const LIVE_DOMAIN = 'limefinance.org';
-        const LIVE_PROBE_MAX = 20;      // 最多探测 20 个子域名
-        const LIVE_PROBE_TIMEOUT = 5000; // 单个探测超时 5 秒
-        const LIVE_CACHE_KEY = 'lf_live_list';
-        const LIVE_CACHE_TTL = 30 * 60 * 1000; // 缓存 30 分钟
+        // ========== 用户切换器 ==========
+        let currentUser = null;    // 用户名（用于 API 调用）
+        let currentSlug = null;    // 拼音 slug（用于 URL）
+        let userList = [];         // [{name, slug}]
+        let slugToName = {};       // slug → name
 
-        // 从当前域名解析 Live 编号：live.limefinance.org → 1，live2 → 2
-        function getCurrentLiveN() {
-            const host = window.location.hostname;
-            const m = host.match(/^live(\d*)\./);
-            if (!m) return null;
-            return m[1] ? parseInt(m[1], 10) : 1;
+        function getCurrentUserFromURL() {
+            const q = window.location.search.slice(1);
+            if (!q) return null;
+            return decodeURIComponent(q);
         }
 
-        // 用 <img> 探测单个子域名是否存在（不受 CORS 限制）
-        function probeLive(n) {
-            return new Promise((resolve) => {
-                const host = n === 1 ? `live.${LIVE_DOMAIN}` : `live${n}.${LIVE_DOMAIN}`;
-                const img = new Image();
-                let done = false;
-                const finish = (ok) => {
-                    if (done) return;
-                    done = true;
-                    resolve(ok ? { n, host } : null);
-                };
-                img.onload = () => finish(true);
-                img.onerror = () => finish(false);
-                img.src = `https://${host}/logo.png?_probe=${Date.now()}`;
-                setTimeout(() => finish(false), LIVE_PROBE_TIMEOUT);
-            });
-        }
-
-        function renderLiveSwitcher(list, currentN) {
-            if (list.length <= 1) return;
-            const container = document.getElementById('liveSwitcher');
-            const wrap = document.getElementById('liveSwitcherWrap');
-            container.innerHTML = list.map(l => {
-                const active = l.n === currentN;
-                return `<a class="live-btn${active ? ' active' : ''}" href="https://${l.host}/">Live${l.n}</a>`;
-            }).join('');
-            wrap.style.display = 'flex';
-        }
-
-        async function discoverLives() {
-            const currentN = getCurrentLiveN();
-            if (!currentN) return; // 非_live 域名不显示切换器
-
-            // 先读缓存，立即显示（避免每次都等探测）
+        async function fetchUsers() {
             try {
-                const cached = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY));
-                if (cached && Date.now() - cached.ts < LIVE_CACHE_TTL && Array.isArray(cached.list) && cached.list.length > 1) {
-                    renderLiveSwitcher(cached.list, currentN);
+                const resp = await fetch('/api/users', { cache: 'no-store' });
+                const data = await resp.json();
+                userList = data.users || [];
+                if (userList.length === 0) return;
+
+                // 构建 slug → name 映射
+                slugToName = {};
+                userList.forEach(u => { slugToName[u.slug] = u.name; });
+
+                // 从 URL 确定当前用户（按 slug 匹配）
+                let urlSlug = getCurrentUserFromURL();
+                let entry;
+                if (urlSlug && slugToName[urlSlug]) {
+                    entry = userList.find(u => u.slug === urlSlug);
                 }
-            } catch {}
+                if (!entry) {
+                    entry = userList[0]; // 默认第一个
+                    history.replaceState(null, '', '?' + encodeURIComponent(entry.slug));
+                }
+                currentUser = entry.name;
+                currentSlug = entry.slug;
 
-            // 并发探测 1..N
-            const tasks = [];
-            for (let i = 1; i <= LIVE_PROBE_MAX; i++) {
-                tasks.push(probeLive(i));
+                renderUserSwitcher();
+            } catch (e) {
+                // 静默失败
             }
-            const results = await Promise.all(tasks);
-            const found = results.filter(Boolean).sort((a, b) => a.n - b.n);
-            if (found.length <= 1) return;
+        }
 
-            // 更新缓存
-            try {
-                localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ ts: Date.now(), list: found }));
-            } catch {}
+        function renderUserSwitcher() {
+            if (userList.length <= 1) {
+                document.getElementById('liveSwitcherWrap').style.display = 'none';
+                return;
+            }
+            const container = document.getElementById('liveSwitcher');
+            container.innerHTML = userList.map(u => {
+                const active = u.slug === currentSlug;
+                return `<a class="live-btn${active ? ' active' : ''}" href="?${encodeURIComponent(u.slug)}" data-slug="${escHtml(u.slug)}">${escHtml(u.name)}</a>`;
+            }).join('');
+            document.getElementById('liveSwitcherWrap').style.display = 'flex';
+        }
 
-            renderLiveSwitcher(found, currentN);
+        function switchUser(slug) {
+            if (slug === currentSlug) return;
+            const name = slugToName[slug];
+            if (!name) return;
+            currentUser = name;
+            currentSlug = slug;
+            lastData = null;
+            lastAccount = null;
+            history.replaceState(null, '', '?' + encodeURIComponent(slug));
+            // 更新切换器高亮
+            document.querySelectorAll('#liveSwitcher .live-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.slug === slug);
+            });
+            // 清空图表和网格
+            document.getElementById('grid').innerHTML = '';
+            document.getElementById('chartSvg').innerHTML = '';
+            // 重新拉取数据
+            fetchPositions();
+            fetchChart();
         }
 
         // ========== 初始化 ==========
@@ -2284,12 +2289,35 @@
             renderFromCache();
         });
 
+        // 用户切换器点击事件
+        document.getElementById('liveSwitcher').addEventListener('click', (e) => {
+            e.preventDefault();
+            const btn = e.target.closest('.live-btn');
+            if (!btn) return;
+            switchUser(btn.dataset.slug);
+        });
+
+        // 浏览器前进/后退按钮
+        window.addEventListener('popstate', () => {
+            const slug = getCurrentUserFromURL();
+            if (slug && slug !== currentSlug) {
+                switchUser(slug);
+            }
+        });
+
+        // 初始化
         applyI18n();
-        fetchPositions();
-        fetchChart();
-        discoverLives();
-        setInterval(fetchPositions, REFRESH_INTERVAL);
-        setInterval(fetchChart, 60000);
+        (async () => {
+            await fetchUsers();
+            if (currentUser) {
+                fetchPositions();
+                fetchChart();
+                setInterval(fetchPositions, REFRESH_INTERVAL);
+                setInterval(fetchChart, 60000);
+            } else {
+                document.getElementById('grid').innerHTML = `<div class="error">${escHtml(t('errorApi'))}没有可用的用户配置</div>`;
+            }
+        })();
     </script>
 </body>
 </html>
