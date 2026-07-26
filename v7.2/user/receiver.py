@@ -41,9 +41,8 @@ ORDER_AMOUNT = 20.0          # 每单下单金额（USDT 名义价值），confi
 LEVERAGE = 20               # 杠杆倍数 (写死, 所有币种统一)
 AUTO_ORDER_AMOUNT = False    # 是否自动计算每单下单金额（开启后 = 保证金余额）
 LAST_MARGIN_BALANCE = 0.0    # 最近一次查询的保证金余额（check_margin_ratio 缓存, get_order_amount 复用）
-AUTO_TP_SL = False           # 自动止盈止损开关: True=用信号的tp/sl, False=用config的tp/sl
-TP_PCT = 0.03                # 固定止盈比例 (AUTO_TP_SL=False 时生效), 作为移动止盈激活价基准
-SL_PCT = 0.12                # 固定止损比例 (AUTO_TP_SL=False 时生效), 作为市价止损触发比例
+TP_PCT = 0.03                # 固定止盈比例 (config.json 配置), 作为移动止盈激活价基准
+SL_PCT = 0.12                # 固定止损比例 (config.json 配置), 作为市价止损触发比例
 TRAILING_CALLBACK = 0.005    # 移动止盈回调比例 0.5% (激活后从最高点回撤此比例才平仓)
 ACTIVATION_BUFFER = 0.002    # 激活价预留 buffer 0.2% (激活价 = entry × (1 ± (tp_pct + ACTIVATION_BUFFER)))
                             # 注意: buffer(0.2%) < callback(0.5%), 无法完全抵消回调,
@@ -134,17 +133,16 @@ def exchange_info_loop():
 # ==================== 账户初始化 ====================
 
 def load_config():
-    global API_KEY, API_SECRET, ORDER_AMOUNT, AUTO_ORDER_AMOUNT, AUTO_TP_SL, TP_PCT, SL_PCT
+    global API_KEY, API_SECRET, ORDER_AMOUNT, AUTO_ORDER_AMOUNT, TP_PCT, SL_PCT
     with open(CONFIG_FILE, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     API_KEY = cfg["api_key"]
     API_SECRET = cfg["api_secret"]
     ORDER_AMOUNT = float(cfg.get("order_amount", 20))
     AUTO_ORDER_AMOUNT = bool(cfg.get("auto_order_amount", False))
-    AUTO_TP_SL = bool(cfg.get("auto_tp_sl", False))
     TP_PCT = float(cfg.get("tp_pct", 0.03))
     SL_PCT = float(cfg.get("sl_pct", 0.20))
-    log(f"配置加载完成 | 每单金额: {ORDER_AMOUNT} USDT | 杠杆: {LEVERAGE}x | 自动下单金额: {'开启' if AUTO_ORDER_AMOUNT else '关闭'} | 自动止盈止损: {'开启' if AUTO_TP_SL else '关闭'} (TP={TP_PCT*100:.1f}% SL={SL_PCT*100:.1f}%)")
+    log(f"配置加载完成 | 每单金额: {ORDER_AMOUNT} USDT | 杠杆: {LEVERAGE}x | 自动下单金额: {'开启' if AUTO_ORDER_AMOUNT else '关闭'} | TP={TP_PCT*100:.1f}% SL={SL_PCT*100:.1f}%")
 
 
 def load_exchange_info():
@@ -548,32 +546,40 @@ def place_orders(symbol, direction, ref_price, tp_pct, sl_pct):
 # ==================== 信号处理 ====================
 
 def handle_signal(sig):
-    # ---- 入口字段校验:缺任一必填字段直接拒绝,避免默认值掩盖参数错误 ----
-    # mom/vol_ratio 不在校验列表 (receiver 不使用这两个字段)
-    # AUTO_TP_SL=True 时用信号的 TP/SL, 信号必须含 TP_PCT/SL_PCT;
-    # AUTO_TP_SL=False 时用 config 的 TP/SL, 信号中可缺失
+    # ---- 入口字段校验: 缺任一必填字段直接拒绝, 避免默认值掩盖参数错误 ----
+    # 推送端 (push.py) 始终发送: symbol/direction/price/push_time + TSS 辅助字段
+    # (tss/alignment/slope/distance/persistence/volume/momentum/atr/mom/vol_ratio)
+    # receiver 核心只需前 4 个; TSS 辅助字段仅用于日志展示, 不参与开仓决策。
+    # TP/SL 始终用 config.json 的固定值 (推送端不再传 TP_PCT/SL_PCT)。
     required = ["symbol", "direction", "price", "push_time"]
-    if AUTO_TP_SL:
-        required += ["TP_PCT", "SL_PCT"]
     missing = [k for k in required if k not in sig]
     if missing:
         log(f"⚠ 信号字段缺失 {missing}, 拒绝开仓: {sig}")
         return {"ok": False, "reason": f"missing fields: {missing}"}
 
-    # 字段已确认存在, 不再需要默认值 (避免漏推时静默用 0.05/0.025 等错误参数开仓)
     symbol = sig["symbol"]
     direction = sig["direction"]
-    price = float(sig["price"])
-    push_time = float(sig["push_time"])
-    # 止盈/止损比例: AUTO_TP_SL=True 用信号的, 否则用 config 的
-    if AUTO_TP_SL:
-        tp_pct = float(sig["TP_PCT"])
-        sl_pct = float(sig["SL_PCT"])
-        log(f"自动止盈止损模式: 使用信号 TP={tp_pct*100:.1f}% SL={sl_pct*100:.1f}%")
-    else:
-        tp_pct = TP_PCT
-        sl_pct = SL_PCT
-        log(f"固定止盈止损模式: 使用配置 TP={tp_pct*100:.1f}% SL={sl_pct*100:.1f}%")
+    try:
+        price = float(sig["price"])
+        push_time = float(sig["push_time"])
+    except (TypeError, ValueError) as e:
+        return {"ok": False, "reason": f"price/push_time 类型无效: {e}"}
+
+    # TSS 辅助字段 (推送端总会发送, 此处仅展示用, 缺失也不阻塞)
+    tss         = sig.get("tss")
+    align_s     = sig.get("alignment")
+    slope_s     = sig.get("slope")
+    distance_s  = sig.get("distance")
+    persist_s   = sig.get("persistence")
+    vol_s       = sig.get("volume")
+    mom_s       = sig.get("momentum")
+    atr_s       = sig.get("atr")
+    mom_pct     = sig.get("mom")
+    vol_ratio   = sig.get("vol_ratio")
+
+    # 止盈/止损: 始终用 config 的固定值
+    tp_pct = TP_PCT
+    sl_pct = SL_PCT
 
     if direction not in ("LONG", "SHORT") or not symbol or price <= 0:
         return {"ok": False, "reason": "参数无效"}
@@ -582,7 +588,13 @@ def handle_signal(sig):
     if symbol not in PRECISION:
         return {"ok": False, "reason": "未知交易对"}
 
-    log(f"收到信号: {symbol} {direction} @ {price} | 止盈={tp_pct*100:.1f}% 止损={sl_pct*100:.1f}%")
+    # 收到信号日志: 主字段 + TSS 总分 + 各分项 (与 push 推送字段对齐)
+    def _fmt(v, suffix=""):
+        return f"{v}{suffix}" if v is not None else "-"
+    log(f"收到信号: {symbol} {direction} @ {price} | TP={tp_pct*100:.1f}% SL={sl_pct*100:.1f}% | "
+        f"TSS={_fmt(tss)} (排列:{_fmt(align_s)} 斜率:{_fmt(slope_s)} 距离:{_fmt(distance_s)} "
+        f"持续:{_fmt(persist_s)} 量能:{_fmt(vol_s)} 动能:{_fmt(mom_s)} ATR:{_fmt(atr_s)}) | "
+        f"mom={_fmt(mom_pct, '%')} vol={_fmt(vol_ratio, 'x')}")
 
     # 条件0：3分钟内同方向刚平仓则拒绝 (查交易所历史成交, 实时准确)
     if not check_recent_close(symbol, direction):
