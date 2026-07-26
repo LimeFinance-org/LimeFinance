@@ -132,12 +132,30 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 999px;
-            padding: 3px;
+            padding: 0 3px;
             gap: 2px;
-            margin-left: auto;
         }
+        .tg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-3);
+            text-decoration: none;
+            transition: all .2s;
+            margin-left: 8px;
+        }
+        .tg-btn:hover { color: var(--brand); border-color: var(--brand); }
+        .nav-right { display: flex; align-items: center; margin-left: auto; }
         .lang-btn {
-            padding: 6px 14px;
+            padding: 6px 0;
+            width: 30px;
+            text-align: center;
             background: transparent;
             color: var(--text-3);
             border: none;
@@ -917,7 +935,18 @@
             position: relative;
             width: 36px; height: 36px;
             flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 50%;
         }
+        .symbol-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        .symbol-link:hover .symbol-name { color: var(--brand); }
         .symbol-info {
             display: flex;
             flex-direction: column;
@@ -1219,6 +1248,8 @@
             .stat-label { font-size: .7rem; }
             .pnl-amount { font-size: 22px; }
             .fields { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+            .tg-btn span { display: none; }
+            .tg-btn { padding: 6px 10px; }
         }
 
         /* 超窄屏(<400):单列字段 + 更紧凑 */
@@ -1248,10 +1279,16 @@
                 </div>
                 <span class="brand-text">Lime<span class="brand-accent">Finance</span></span>
             </a>
+            <div class="nav-right">
             <div class="lang-switcher" id="langSwitcher">
                 <button class="lang-btn active" data-lang="zh-TW" title="繁體中文">繁</button>
                 <button class="lang-btn" data-lang="en" title="English">EN</button>
                 <button class="lang-btn" data-lang="ja" title="日本語">日</button>
+            </div>
+            <a class="tg-btn" href="https://t.me/LimeFinance_org" target="_blank" rel="noopener" title="Telegram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.46-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.441-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.139.121.098.154.228.171.32.016.094.036.306.02.473z"/></svg>
+                <span>Telegram</span>
+            </a>
             </div>
         </nav>
 
@@ -1849,9 +1886,11 @@
                     <div class="card-top">
                         <div class="card-head-row">
                             <div class="card-head">
+                                <a class="symbol-link" href="https://www.binance.com/zh-CN/futures/${escHtml(encodeURIComponent(p.symbol))}" target="_blank" rel="noopener">
                                 <div class="symbol-icon-wrap"><img class="symbol-icon" src="/api/asset-logo-img?asset=${escHtml(encodeURIComponent(base))}" alt="${escHtml(base)}"></div>
                                 <div class="symbol-info">
                                     <span class="symbol-name">${escHtml(p.symbol)}</span>
+                                </a>
                                     <div class="symbol-tags">
                                         <span class="tag dir">${escHtml(dirTag)}</span>
                                         <span class="tag meta">${p.leverage}x</span>

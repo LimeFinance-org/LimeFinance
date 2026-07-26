@@ -1,0 +1,11 @@
+{
+  "api_key": "sRHvqwaTdyuI0YZ3EBqF9alGfKM8hOOs5nlLYAVJjyShUs88ZRUtGMF6MTMEnugX",
+  "api_secret": "EwFOyyMHEb6lnLpo0rwRImJyDidT21U4h0TY1FbrQzzKHPUWYpSAWfswMX33LxVc",
+  "order_amount": 50,
+  "auto_order_amount": true,
+  "initial_balance": 100,
+  "auto_tp_sl": false,
+  "tp_pct": 0.038,
+  "sl_pct": 0.05,
+  "force_close_enabled": true
+}

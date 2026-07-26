@@ -1,5 +1,5 @@
 //@version=6
-indicator("Crypto EMA TSS v3 (量能+动能+ADX+ATR)", shorttitle="EMA TSS v3", overlay=true, max_bars_back=500)
+indicator("Crypto EMA TSS v3 (量能+动能+ATR)", shorttitle="EMA TSS v3", overlay=true, max_bars_back=500)
 
 // ============================================================
 // 1. EMA 参数
@@ -83,18 +83,7 @@ macdSignal = input.int(9, "MACD 信号线", minval=1, group=groupMomentum)
 
 
 // ============================================================
-// 8. ADX 趋势强度参数（新增）
-// ============================================================
-
-groupADX = "ADX 趋势强度参数"
-
-adxLen = input.int(14, "ADX 周期", minval=1, group=groupADX)
-adxStrong = input.float(25.0, "ADX 强趋势阈值", minval=1, maxval=50, step=1.0, group=groupADX)
-adxWeak   = input.float(20.0, "ADX 弱趋势阈值", minval=1, maxval=50, step=1.0, group=groupADX)
-
-
-// ============================================================
-// 9. ATR 波动率过滤参数（新增）
+// 8. ATR 波动率过滤参数
 // ============================================================
 
 groupATRFilter = "ATR 波动率过滤参数"
@@ -104,23 +93,22 @@ atrRatioDeadzone = input.float(0.10, "ATR/价格 死区阈值 (%)", minval=0.0, 
 
 
 // ============================================================
-// 10. 权重
+// 9. 权重
 // ============================================================
 
 groupWeight = "评分权重"
 
-alignmentWeight    = input.float(15.0, "排列权重", minval=0, maxval=100, group=groupWeight)
-slopeWeight        = input.float(15.0, "斜率权重", minval=0, maxval=100, group=groupWeight)
-distanceWeight     = input.float(15.0, "距离权重", minval=0, maxval=100, group=groupWeight)
-persistenceWeight  = input.float(10.0, "持续性权重", minval=0, maxval=100, group=groupWeight)
+alignmentWeight    = input.float(20.0, "排列权重", minval=0, maxval=100, group=groupWeight)
+slopeWeight        = input.float(20.0, "斜率权重", minval=0, maxval=100, group=groupWeight)
+distanceWeight     = input.float(20.0, "距离权重", minval=0, maxval=100, group=groupWeight)
+persistenceWeight  = input.float(15.0, "持续性权重", minval=0, maxval=100, group=groupWeight)
 volumeWeight       = input.float(15.0, "量能确认权重", minval=0, maxval=100, group=groupWeight)
-momentumWeight     = input.float(10.0, "动能确认权重", minval=0, maxval=100, group=groupWeight)
-adxWeight          = input.float(15.0, "ADX趋势强度权重", minval=0, maxval=100, group=groupWeight)
+momentumWeight     = input.float(5.0,  "动能确认权重", minval=0, maxval=100, group=groupWeight)
 atrWeight          = input.float(5.0,  "ATR波动率权重", minval=0, maxval=100, group=groupWeight)
 
 
 // ============================================================
-// 11. 趋势阈值
+// 10. 趋势阈值
 // ============================================================
 
 groupThreshold = "趋势阈值"
@@ -131,7 +119,7 @@ weakThreshold   = input.float(40, "弱趋势阈值", minval=1, maxval=100, group
 
 
 // ============================================================
-// 12. 基础指标计算
+// 11. 基础指标计算
 // ============================================================
 
 ema1 = ta.ema(close, emaLen1)
@@ -149,9 +137,6 @@ volRatio = volSma > 0 ? volume / volSma : 1.0
 rsi = ta.rsi(close, rsiLen)
 [macdLine, macdSignalLine, macdHist] = ta.macd(close, macdFast, macdSlow, macdSignal)
 macdHistNorm = atr != 0 ? macdHist / atr : 0
-
-// ADX 趋势强度（方向无关）
-[diPlus, diMinus, adxValue] = ta.dmi(adxLen, adxLen)
 
 // ATR 波动率（ATR 占价格的百分比）
 atrRatio = close != 0 ? (atr / close) * 100.0 : 0.0
@@ -271,9 +256,9 @@ volDirection = close > open ? 1.0 : close < open ? -1.0 : 0.0
 
 volAlignment = 0.0
 if trendDirection != 0 and volDirection == trendDirection
-    volAlignment := volRatioScore
+    volAlignment := volRatioScore * trendDirection
 else if trendDirection != 0 and volDirection == -trendDirection
-    volAlignment := -volRatioScore * 0.5
+    volAlignment := -volRatioScore * 0.5 * trendDirection
 
 volumeScore = volAlignment * volumeWeight
 
@@ -299,41 +284,7 @@ momentumScore = momentumRaw * momentumWeight
 
 
 // ============================================================
-// 20. 第七部分：ADX 趋势强度确认（新增）
-// ============================================================
-
-// ADX 无方向，仅衡量趋势强度。
-// 用趋势方向（排列分符号）赋予 ADX 正负号，使其增强或削弱当前趋势分。
-// ADX >= adxStrong -> 强趋势确认；ADX <= adxWeak -> 横盘惩罚。
-adxStrengthScore = 0.0
-if adxValue >= adxStrong
-    adxStrengthScore := 1.0
-else if adxValue <= adxWeak
-    adxStrengthScore := -0.5
-else
-    // 在 adxWeak ~ adxStrong 之间线性映射到 0 ~ 1
-    adxStrengthScore := (adxValue - adxWeak) / (adxStrong - adxWeak)
-
-// 用 +DI / -DI 关系判断方向，与排列方向一致加分，不一致减分
-diDirection = diPlus > diMinus ? 1.0 : diPlus < diMinus ? -1.0 : 0.0
-
-adxSignedScore = 0.0
-if trendDirection != 0
-    if diDirection == trendDirection
-        adxSignedScore := adxStrengthScore
-    else if diDirection == -trendDirection
-        adxSignedScore := -adxStrengthScore * 0.5
-    else
-        adxSignedScore := adxStrengthScore * 0.5
-else
-    // 无明确趋势方向时，ADX 强度仅作中性确认
-    adxSignedScore := adxStrengthScore * 0.3
-
-adxScore = adxSignedScore * adxWeight
-
-
-// ============================================================
-// 21. 第八部分：ATR 波动率过滤（新增）
+// 19. 第七部分：ATR 波动率过滤
 // ============================================================
 
 // ATR/价格 比率：过低代表市场沉寂（横盘），适度波动才有趋势价值。
@@ -357,7 +308,7 @@ atrScore := atrScore * atrWeight
 
 
 // ============================================================
-// 22. 最终 Trend Strength Score
+// 20. 最终 Trend Strength Score
 // ============================================================
 
 trendStrengthScore =
@@ -367,14 +318,13 @@ trendStrengthScore =
      persistenceScore +
      volumeScore +
      momentumScore +
-     adxScore +
      atrScore
 
 trendStrengthScore := math.max(-100, math.min(100, trendStrengthScore))
 
 
 // ============================================================
-// 23. 趋势状态
+// 21. 趋势状态
 // ============================================================
 
 strongBull = trendStrengthScore >= strongThreshold
@@ -397,7 +347,7 @@ strongBear =
 
 
 // ============================================================
-// 24. EMA 显示
+// 22. EMA 显示
 // ============================================================
 
 plot(ema1, "EMA 34", color=color.new(color.blue, 0), linewidth=1)
@@ -407,7 +357,7 @@ plot(ema4, "EMA 200", color=color.new(color.red, 0), linewidth=1)
 
 
 // ============================================================
-// 25. 趋势状态背景
+// 23. 趋势状态背景
 // ============================================================
 
 bgcolor(
@@ -421,7 +371,7 @@ bgcolor(
 
 
 // ============================================================
-// 26. Score 标签
+// 24. Score 标签
 // ============================================================
 
 var label scoreLabel = na
@@ -458,8 +408,6 @@ if barstate.islast
          str.tostring(volumeScore, "#.0") +
          "\n动能分: " +
          str.tostring(momentumScore, "#.0") +
-         "\nADX分: " +
-         str.tostring(adxScore, "#.0") +
          "\nATR分: " +
          str.tostring(atrScore, "#.0"),
          style=label.style_label_down,
@@ -469,7 +417,7 @@ if barstate.islast
 
 
 // ============================================================
-// 27. 交易信号条件
+// 25. 交易信号条件
 // ============================================================
 
 bullAlignNow = ema1 > ema2 and ema2 > ema3 and ema3 > ema4
@@ -489,7 +437,7 @@ strongBearSignal = ta.crossunder(trendStrengthScore, -strongThreshold) and bearR
 
 
 // ============================================================
-// 28. 信号
+// 26. 信号
 // ============================================================
 
 plotshape(
@@ -514,7 +462,7 @@ plotshape(
 
 
 // ============================================================
-// 29. Alerts
+// 27. Alerts
 // ============================================================
 
 alertcondition(
