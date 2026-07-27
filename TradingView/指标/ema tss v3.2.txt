@@ -166,12 +166,11 @@ pacU = ta.ema(high,  pacLen)
 // 13. 稳定趋势方向 (核心移植逻辑)
 // ============================================================
 // 用 fastEMA(ema1) + PAC 与 mediumEMA(ema4) 的双重同步确认
-//   - fastEMA(EMA34) 与 PAC(EMA34 of Low) 都在 mediumEMA(EMA200) 之上 → 多头
-//   - fastEMA(EMA34) 与 PAC(EMA34 of High) 都在 mediumEMA(EMA200) 之下 → 空头
-//   - 否则 → 震荡/转换
+//   - fastEMA(EMA34) 与 PAC(EMA34 of Low) 都在 mediumEMA(EMA200) 之上 -> 多头
+//   - fastEMA(EMA34) 与 PAC(EMA34 of High) 都在 mediumEMA(EMA200) 之下 -> 空头
+//   - 否则 -> 震荡/转换
 // EMA 之间相对位置变化缓慢，所以背景非常集中稳定
-stableTrendDirection = ema1 > ema4 and pacL > ema4 ? 1 :
-                        ema1 < ema4 and pacU < ema4 ? -1 : 0
+stableTrendDirection = ema1 > ema4 and pacL > ema4 ? 1 : ema1 < ema4 and pacU < ema4 ? -1 : 0
 
 
 // ============================================================
@@ -202,7 +201,7 @@ normalizePositive(value, deadzone, fullValue) =>
 
 
 // ============================================================
-// 15. 第一部分：EMA 排列
+// 14. 第一部分：EMA 排列
 // ============================================================
 
 alignment12 = ema1 > ema2 ? 1.0 : ema1 < ema2 ? -1.0 : 0.0
@@ -214,7 +213,7 @@ alignmentScore = alignmentRaw / 3.0 * alignmentWeight
 
 
 // ============================================================
-// 16. 第二部分：EMA 斜率
+// 15. 第二部分：EMA 斜率
 // ============================================================
 
 slope1 = atr != 0 ? (ema1 - ema1[slopeLookback1]) / atr : 0
@@ -237,7 +236,7 @@ slopeScore = slopeWeighted * slopeWeight
 
 
 // ============================================================
-// 17. 第三部分：EMA 之间距离
+// 16. 第三部分：EMA 之间距离
 // ============================================================
 
 distance12 = atr != 0 ? (ema1 - ema2) / atr : 0
@@ -257,7 +256,7 @@ distanceScore = distanceWeighted * distanceWeight
 
 
 // ============================================================
-// 18. 第四部分：EMA 排列持续性
+// 17. 第四部分：EMA 排列持续性
 // ============================================================
 
 bullAlignment = ema1 > ema2 and ema2 > ema3 and ema3 > ema4
@@ -278,7 +277,7 @@ persistenceScore = persistenceRaw * persistenceWeight
 
 
 // ============================================================
-// 19. 第五部分：量能确认
+// 18. 第五部分：量能确认
 // ============================================================
 
 volRatioScore = normalizePositive(volRatio, volRatioDeadzone, volRatioFull)
@@ -296,7 +295,7 @@ volumeScore = volAlignment * volumeWeight
 
 
 // ============================================================
-// 20. 第六部分：动能确认
+// 19. 第六部分：动能确认
 // ============================================================
 
 rsiSignal = 0.0
@@ -401,12 +400,13 @@ plot(showPAC ? pacC : na, "PAC 中轨", color=color.new(color.gray, 0),  linewid
 // 24. 背景色：稳定趋势背景 (核心移植)
 // ============================================================
 // 移植自 JustUncleL Scalping Tool：
-//   - fastEMA(EMA34) 与 PAC(EMA34 of Low) 都在 mediumEMA(EMA200) 之上 → 绿色
-//   - fastEMA(EMA34) 与 PAC(EMA34 of High) 都在 mediumEMA(EMA200) 之下 → 红色
-//   - 否则 → 黄色 (震荡/转换)
-stableBGcolor = stableTrendDirection == 1  ? color.new(color.green,  stableTransp) :
-                 stableTrendDirection == -1 ? color.new(color.red,    stableTransp) :
-                                              color.new(color.yellow, stableTransp)
+//   - fastEMA(EMA34) 与 PAC(EMA34 of Low) 都在 mediumEMA(EMA200) 之上 -> 绿色
+//   - fastEMA(EMA34) 与 PAC(EMA34 of High) 都在 mediumEMA(EMA200) 之下 -> 红色
+//   - 否则 -> 黄色 (震荡/转换)
+stableBGcolor =
+     stableTrendDirection == 1  ? color.new(color.green,  stableTransp) :
+     stableTrendDirection == -1 ? color.new(color.red,    stableTransp) :
+                                  color.new(color.yellow, stableTransp)
 
 bgcolor(showStableBG ? stableBGcolor : na, title="稳定趋势背景")
 
@@ -415,12 +415,13 @@ bgcolor(showStableBG ? stableBGcolor : na, title="稳定趋势背景")
 // 25. 背景色：TSS 强度背景 (可选叠加)
 // ============================================================
 
-tssBGcolor = strongBull ? color.new(color.green, 88) :
-             bullTrend  ? color.new(color.green, 93) :
-             strongBear ? color.new(color.red,   88) :
-             bearTrend  ? color.new(color.red,   93) :
-             neutral    ? color.new(color.gray,  96) :
-             na
+tssBGcolor =
+     strongBull ? color.new(color.green, 88) :
+     bullTrend  ? color.new(color.green, 93) :
+     strongBear ? color.new(color.red,   88) :
+     bearTrend  ? color.new(color.red,   93) :
+     neutral    ? color.new(color.gray,  96) :
+     na
 
 bgcolor(showTSSBG ? tssBGcolor : na, title="TSS 强度背景")
 
@@ -434,9 +435,10 @@ var label scoreLabel = na
 if barstate.islast
     label.delete(scoreLabel)
 
-    stableTrendText = stableTrendDirection == 1  ? "稳定多头" :
-                       stableTrendDirection == -1 ? "稳定空头" :
-                                                    "震荡转换"
+    stableTrendText =
+         stableTrendDirection == 1  ? "稳定多头" :
+         stableTrendDirection == -1 ? "稳定空头" :
+                                      "震荡转换"
 
     trendText =
          strongBull ? "强多头" :

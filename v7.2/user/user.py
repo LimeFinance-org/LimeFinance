@@ -29,7 +29,7 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(BASE_DIR, "config.json")
 INIT_STATE_FILE = os.path.join(BASE_DIR, "init_state.json")
-LOG_FILE = os.path.join(BASE_DIR, "receiver.log")
+LOG_FILE = os.path.join(BASE_DIR, "user.log")
 
 FAPI = "https://fapi.binance.com"
 PORT = 18888

@@ -43,9 +43,11 @@ PUSHER_IP_FILE = os.path.join(BASE_DIR, "pusher_ip.txt")
 BLACKLIST_FILE = os.path.join(BASE_DIR, "blacklist.txt")
 
 SCAN_INTERVAL = 60              # 扫描间隔 (秒)
-MIN_QUOTE_VOLUME = 30_000_000  # 24h 最低成交额 (USDT)
+MIN_QUOTE_VOLUME = 30_000_000  # 24h 最低成交额 (USDT) - 涨跌幅榜候选币过滤
 SIGNAL_COOLDOWN = 300          # 同币种同方向信号冷却 (秒), 避免重复推送
 MAX_KLINE_WORKERS = 20         # 并发拉取 K线 的线程数
+TOP_N = 20                     # 涨幅/跌幅前 N 名 (单方向候选币数)
+MOVERS_REFRESH_INTERVAL = 600  # 涨跌幅榜刷新间隔 (秒, 10 分钟)
 
 # ==================== EMA TSS v3 指标参数 (与 Pine 脚本默认值一致) ====================
 # EMA 周期
@@ -119,6 +121,14 @@ BLACKLIST = set()
 
 # symbol+direction -> 上次推送时间戳
 last_pushed = {}
+
+# 涨跌幅榜缓存 (10 分钟刷新一次, 期间扫描间隔仍 1 分钟, 用此缓存作为候选币):
+#   _movers_allowed: {symbol: "LONG" 或 "SHORT"}  涨幅榜只允许做多, 跌幅榜只允许做空
+#   _movers_tickers: {symbol: ticker_dict}        缓存 24hr ticker, 取 lastPrice 用于推送
+#   _movers_last_refresh: 上次刷新时间戳
+_movers_allowed = {}
+_movers_tickers = {}
+_movers_last_refresh = 0.0
 
 
 # ---- 日志: 同时输出到终端和 push.log ----
@@ -196,6 +206,87 @@ def load_blacklist():
         return
     BLACKLIST = syms
     log(f"黑名单加载完成: {len(BLACKLIST)} 个 -> {', '.join(sorted(BLACKLIST)) if BLACKLIST else '(空)'}")
+
+
+# ==================== 涨跌幅榜刷新 (10 分钟一次) ====================
+
+def refresh_top_movers(force=False):
+    """从 24hr ticker 拉取涨幅前 N + 跌幅前 N, 每个币种标记允许的交易方向。
+
+    memory 经验: 做空涨幅榜必亏 (-301%), 做空跌幅榜盈利 (+9%~+108%);
+    对称地, 做多跌幅榜同样易亏。故:
+    - 涨幅榜前 N: 只允许 LONG 信号
+    - 跌幅榜前 N: 只允许 SHORT 信号
+
+    缓存在 _movers_allowed / _movers_tickers, MOVERS_REFRESH_INTERVAL 秒内复用。
+    force=True 时强制刷新 (用于启动初始化)。
+    """
+    global _movers_allowed, _movers_tickers, _movers_last_refresh
+    now = time.time()
+    if not force and (now - _movers_last_refresh) < MOVERS_REFRESH_INTERVAL:
+        return  # 缓存未过期
+
+    try:
+        tickers = requests.get(f"{FAPI}/fapi/v1/ticker/24hr", timeout=10).json()
+    except Exception as e:
+        log(f"获取 24hr 行情刷新涨跌幅榜失败: {e}")
+        return
+
+    if not isinstance(tickers, list):
+        log(f"24hr 行情响应异常, 跳过刷新: {type(tickers)}")
+        return
+
+    # 第1步: 过滤出候选币 (USDT 永续 + 非杠杆代币 + TRADING + 非黑名单 + 成交额达标)
+    filtered = []
+    for t in tickers:
+        sym = t.get("symbol", "")
+        if not sym.endswith("USDT"):
+            continue
+        if any(x in sym for x in ("BULL", "BEAR", "DOWN", "UP")):
+            continue
+        if VALID_SYMBOLS and sym not in VALID_SYMBOLS:
+            continue
+        if sym in BLACKLIST:
+            continue
+        try:
+            pct = float(t.get("priceChangePercent", 0))
+            qv = float(t.get("quoteVolume", 0))
+        except (TypeError, ValueError):
+            continue
+        if qv < MIN_QUOTE_VOLUME:
+            continue
+        filtered.append((sym, pct, t))
+
+    if not filtered:
+        log(f"涨跌幅榜刷新: 无候选币 (24hr 行情={len(tickers)})")
+        _movers_allowed = {}
+        _movers_tickers = {}
+        _movers_last_refresh = now
+        return
+
+    # 第2步: 按 24h 涨跌幅排序, 取涨幅前 N (做多候选) + 跌幅前 N (做空候选)
+    filtered.sort(key=lambda x: x[1], reverse=True)  # 涨幅从高到低
+    gainers = filtered[:TOP_N]                       # 涨幅前 N
+    losers = filtered[-TOP_N:]                       # 跌幅前 N (取末尾 N 个)
+
+    new_allowed = {}
+    new_tickers = {}
+    for sym, pct, t in gainers:
+        new_allowed[sym] = "LONG"
+        new_tickers[sym] = t
+    for sym, pct, t in losers:
+        # 涨幅榜与跌幅榜可能有重叠 (候选币数 < 2*TOP_N 时), 跌幅榜优先 (做空跌幅榜更稳健)
+        new_allowed[sym] = "SHORT"
+        new_tickers[sym] = t
+
+    _movers_allowed = new_allowed
+    _movers_tickers = new_tickers
+    _movers_last_refresh = now
+
+    gainers_disp = ", ".join(f"{s}({p:+.2f}%)" for s, p, _ in gainers[:5])
+    losers_disp = ", ".join(f"{s}({p:+.2f}%)" for s, p, _ in losers[-5:])
+    log(f"涨跌幅榜刷新: 涨幅前{TOP_N}(仅LONG) + 跌幅前{TOP_N}(仅SHORT) = {len(new_allowed)} 个候选币 "
+        f"| 涨幅Top5: {gainers_disp} | 跌幅Top5: {losers_disp}")
 
 
 # ==================== 指标计算 (Pine -> numpy 向量化) ====================
@@ -649,39 +740,16 @@ def push_signal(symbol, direction, price, sig_extra):
 # ==================== 扫描 ====================
 
 def scan_once():
-    try:
-        tickers = requests.get(f"{FAPI}/fapi/v1/ticker/24hr", timeout=10).json()
-    except Exception as e:
-        log(f"获取 24hr 行情失败: {e}")
-        return
-
     now = time.time()
 
-    # 第1步: 过滤候选币 (USDT 永续 + 24h 成交额 + 非杠杆代币 + TRADING + 非黑名单)
-    ticker_by_sym = {}
-    candidates = []
-    for t in tickers:
-        sym = t.get("symbol", "")
-        if not sym.endswith("USDT"):
-            continue
-        try:
-            qv = float(t.get("quoteVolume", 0))
-        except (TypeError, ValueError):
-            continue
-        if qv < MIN_QUOTE_VOLUME:
-            continue
-        if any(x in sym for x in ("BULL", "BEAR", "DOWN", "UP")):
-            continue
-        if VALID_SYMBOLS and sym not in VALID_SYMBOLS:
-            continue
-        if sym in BLACKLIST:
-            continue
-        candidates.append(sym)
-        ticker_by_sym[sym] = t
+    # 第1步: 刷新涨跌幅榜 (10 分钟一次, 期间复用缓存)
+    refresh_top_movers()
 
-    if not candidates:
-        log(f"#扫描完成: 无候选币 (24hr行情={len(tickers)})")
+    if not _movers_allowed:
+        log("#扫描完成: 涨跌幅榜为空, 跳过本轮")
         return
+
+    candidates = list(_movers_allowed.keys())
 
     # 第2步: 并发拉取 K线
     klines_cache = {}
@@ -698,7 +766,7 @@ def scan_once():
 
     # 第3步: 串行计算信号并推送 (CPU 计算快, 串行足够)
     stats = {"total": len(candidates), "kline_fail": 0, "no_signal": 0,
-             "cooldown": 0, "pushed": 0}
+             "direction_filtered": 0, "cooldown": 0, "pushed": 0}
     for sym in candidates:
         k = klines_cache.get(sym)
         if not k:
@@ -715,6 +783,13 @@ def scan_once():
             stats["no_signal"] += 1
             continue
 
+        # 方向过滤: 涨幅榜只允许 LONG, 跌幅榜只允许 SHORT
+        # (memory 经验: 做空涨幅榜必亏, 做空跌幅榜盈利; 对称地, 做多跌幅榜易亏)
+        allowed_dir = _movers_allowed.get(sym)
+        if allowed_dir and direction != allowed_dir:
+            stats["direction_filtered"] += 1
+            continue
+
         # 冷却: 同币种同方向 SIGNAL_COOLDOWN 秒内不重复推送
         key = f"{sym}_{direction}"
         if now - last_pushed.get(key, 0) < SIGNAL_COOLDOWN:
@@ -722,7 +797,7 @@ def scan_once():
             continue
         last_pushed[key] = now
 
-        t = ticker_by_sym[sym]
+        t = _movers_tickers.get(sym, {})
         try:
             price = float(t["lastPrice"])
         except (KeyError, TypeError, ValueError):
@@ -733,7 +808,7 @@ def scan_once():
 
     log(f"#扫描完成: 候选={stats['total']} K线拉取={fetch_elapsed:.1f}s "
         f"K线失败={stats['kline_fail']} 无信号={stats['no_signal']} "
-        f"冷却中={stats['cooldown']} 推送={stats['pushed']}")
+        f"方向过滤={stats['direction_filtered']} 冷却中={stats['cooldown']} 推送={stats['pushed']}")
 
 
 # ==================== MAIN ====================
@@ -742,6 +817,7 @@ def main():
     log("=" * 78)
     log(f"EMA TSS v3 推送端启动 | 扫描间隔: {SCAN_INTERVAL}s | K线: {KLINE_INTERVAL}×{KLINE_LIMIT} | "
         f"K线并发: {MAX_KLINE_WORKERS}线程")
+    log(f"候选币: 涨幅前{TOP_N}(仅LONG) + 跌幅前{TOP_N}(仅SHORT) | 刷新间隔: {MOVERS_REFRESH_INTERVAL}s")
     log(f"信号阈值: TSS±{TREND_THRESHOLD} (强趋势±{STRONG_THRESHOLD}) | 排列近期窗口: {RECENT_CROSS_LOOKBACK}根 | "
         f"信号冷却: {SIGNAL_COOLDOWN}s")
     log(f"成交额门槛: {MIN_QUOTE_VOLUME/1e6:.0f}M USDT | EMA: {EMA_LEN_1}/{EMA_LEN_2}/{EMA_LEN_3}/{EMA_LEN_4} | "
@@ -750,6 +826,7 @@ def main():
     load_ips()
     load_blacklist()
     load_symbols()
+    refresh_top_movers(force=True)  # 启动时立即拉取涨跌幅榜
 
     round_num = 0
     while True:

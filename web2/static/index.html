@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">LIVE · 幣安 直播 -LimeFinance</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        :root {
+            /* LimeFinance 真实品牌色 */
+            --lime: #1cbf61;
+            --lime-bright: #e0ff5e;
+            --lime-dark: #a8d800;
+            --lime-soft: rgba(28, 191, 97, 0.12);
+            --lime-border: rgba(28, 191, 97, 0.30);
+            --lime-glow: rgba(28, 191, 97, 0.50);
+
+            --green: #00d68f;
+            --green-soft: rgba(0, 214, 143, 0.14);
+            --green-border: rgba(0, 214, 143, 0.32);
+            --red: #ff3b5c;
+            --red-soft: rgba(255, 59, 92, 0.14);
+            --red-border: rgba(255, 59, 92, 0.32);
+            --orange: #ff9f0a;
+
+            /* LimeFinance 品牌深色背景 */
+            --bg-0: #000000;
+            --bg-1: #0a0a0a;
+            --bg-2: #111114;
+            --bg-3: #18181c;
+
+            --card-bg: #0e0e12;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-border-hover: rgba(28, 191, 97, 0.45);
+
+            --text: #ffffff;
+            --text-2: rgba(255, 255, 255, 0.72);
+            --text-3: rgba(255, 255, 255, 0.50);
+            --text-4: rgba(255, 255, 255, 0.30);
+
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+
+            /* LimeFinance 真实品牌色（取自 limefinance.org 实际渲染） */
+            --lf-primary-200: #bbf7d0;  /* Finance 文字色 */
+            --lf-lime-shadow: rgba(187, 247, 208, 0.30);
+        }
+
+        html, body { height: 100%; }
+
+        body {
+            font-family: 'Mulish', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            background: var(--bg-0);
+            min-height: 100vh;
+            overflow-x: hidden;
+            letter-spacing: -0.005em;
+        }
+
+        /* Hero 区深色渐变（limefinance.org 风格） */
+        .hero-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 720px;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 0%, rgba(28, 191, 97, 0.12), transparent 70%),
+                radial-gradient(ellipse 40% 40% at 85% 20%, rgba(79, 91, 255, 0.10), transparent 60%),
+                radial-gradient(ellipse 50% 40% at 15% 30%, rgba(28, 191, 97, 0.06), transparent 70%),
+                linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Nav ===== */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            position: fixed;
+            top: 22px;
+            left: 24px;
+            z-index: 1000;
+        }
+        .brand-logo-wrap {
+            width: 36px;
+            height: 36px;
+            transition: transform .3s ease;
+        }
+        .brand:hover .brand-logo-wrap {
+            transform: scale(1.1) rotate(3deg);
+        }
+        .brand-logo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px var(--lf-lime-shadow));
+        }
+        .brand-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            transition: color .3s;
+        }
+        .brand-accent {
+            color: #22c55e;
+        }
+        .brand:hover .brand-text { color: #22c55e; }
+        .brand:hover .brand-accent { color: #ffffff; }
+
+        /* 语言切换器（替代原导航栏） */
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 0 3px;
+            gap: 2px;
+        }
+        .tg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-3);
+            text-decoration: none;
+            transition: all .2s;
+            margin-left: 8px;
+        }
+        .tg-btn:hover { color: var(--brand); border-color: var(--brand); }
+        .nav-right { display: flex; align-items: center; margin-left: auto; }
+        .lang-btn {
+            padding: 6px 0;
+            width: 30px;
+            text-align: center;
+            background: transparent;
+            color: var(--text-3);
+            border: none;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+        }
+        .lang-btn:hover { color: var(--text); }
+        .lang-btn.active {
+            background: var(--lime);
+            color: #000;
+            box-shadow: 0 2px 8px rgba(28, 191, 97, 0.35);
+        }
+        .lang-btn[data-lang="ja"] { font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; }
+
+        /* ===== Hero ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(28, 191, 97, 0.08);
+            border: 1px solid var(--lime-border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--lime);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .eyebrow .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 8px var(--lime-glow);
+            animation: pulse 1.6s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.6); }
+        }
+
+        /* ===== Live 切换器 ===== */
+        .live-switcher-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .live-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .live-btn {
+            padding: 6px 16px;
+            background: transparent;
+            color: var(--text-3);
+            border: none;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .live-btn:hover { color: var(--text); }
+        .live-btn.active {
+            background: var(--lime);
+            color: #000;
+            box-shadow: 0 2px 8px rgba(28, 191, 97, 0.35);
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5.5vw, 64px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+            margin-bottom: 22px;
+        }
+        .hero h1 .lime {
+            color: var(--lime);
+            position: relative;
+            display: inline-block;
+        }
+        .hero h1 .lime::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: 4px;
+            height: 8px;
+            background: rgba(28, 191, 97, 0.25);
+            z-index: -1;
+            border-radius: 4px;
+        }
+        .hero p {
+            font-size: 17px;
+            color: var(--text-2);
+            max-width: 580px;
+            margin: 0 auto 32px;
+            line-height: 1.55;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--lime);
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all .2s;
+            box-shadow: 0 4px 20px rgba(28, 191, 97, 0.35);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(28, 191, 97, 0.55);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid var(--card-border);
+            transition: all .2s;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            border-color: var(--lime);
+            color: var(--lime);
+        }
+
+        /* ===== Contact Modal ===== */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: rgba(0,0,0,0.55);
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px;
+            animation: fadeIn .2s;
+        }
+        .modal-overlay.hidden { display: none; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .modal-box {
+            background: #fff;
+            border-radius: 16px;
+            width: 100%; max-width: 400px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: scaleIn .25s;
+        }
+        @keyframes scaleIn { from{transform:scale(0.92);opacity:0} to{transform:scale(1);opacity:1} }
+        .modal-header {
+            background: linear-gradient(135deg, #f0fdf4 0%, #fff 50%, #f0fdf4 100%);
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid #dcfce7;
+            display: flex; align-items: flex-start; gap: 12px;
+        }
+        .modal-header-icon {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem; color: #fff;
+            box-shadow: 0 4px 6px -1px rgba(34,197,94,0.3);
+        }
+        .modal-header-info { flex:1; min-width:0; }
+        .modal-header h3 { font-size: 1.125rem; font-weight: 800; color:#14532d; margin:0; }
+        @media (min-width: 640px) { .modal-header h3 { font-size: 1.25rem; } }
+        .modal-header p { font-size: .75rem; color:#6b7280; margin:2px 0 0; }
+        @media (min-width: 640px) { .modal-header p { font-size: .875rem; } }
+        .modal-close-btn {
+            width: 32px; height: 32px; border-radius: 8px;
+            border: none; background: transparent;
+            color: #9ca3af; font-size: 1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .modal-close-btn:hover { background:#f3f4f6; color:#374151; }
+        .modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+        .modal-contact-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #f3f4f6;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all .15s;
+            text-decoration: none; color: inherit;
+        }
+        @media (min-width: 640px) { .modal-contact-item { padding: 14px; } }
+        .modal-contact-item:hover { border-color:#d1d5db; background:#fff; }
+        .modal-contact-icon {
+            width: 40px; height: 40px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.125rem; flex-shrink: 0;
+        }
+        @media (min-width: 640px) { .modal-contact-icon { width: 44px; height: 44px; } }
+        .modal-contact-icon.wx { background:#ecfdf5; color:#16a34a; }
+        .modal-contact-icon.tg { background:#f0f9ff; color:#0ea5e9; }
+        .modal-contact-icon.em { background:#f5f3ff; color:#7c3aed; }
+        .modal-contact-item:hover .modal-contact-icon.wx { background:#d1fae5; }
+        .modal-contact-item:hover .modal-contact-icon.tg { background:#e0f2fe; }
+        .modal-contact-item:hover .modal-contact-icon.em { background:#ede9fe; }
+        .modal-contact-body { flex:1; min-width:0; }
+        .modal-contact-label { font-size:.75rem; font-weight:500; color:#6b7280; }
+        .modal-contact-value { font-size:.875rem; font-weight:700; color:#111827; }
+        @media (min-width: 640px) { .modal-contact-value { font-size:1rem; } }
+        .modal-contact-action { font-size:.6875rem; color:#4f46e5; font-weight:500; white-space:nowrap; }
+        .modal-contact-badge {
+            position: absolute; top: -8px; right: -8px;
+            background: #22c55e; color: #fff;
+            font-size: .625rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 9999px;
+            line-height: 1.4;
+            z-index: 1;
+        }
+        .modal-footer { padding: 8px 24px 20px; }
+        .modal-footer button {
+            width: 100%; padding: 10px; border-radius: 8px;
+            border: 1px solid #e5e7eb; background: #fff;
+            font-size: .85rem; font-weight: 600; color:#6b7280;
+            cursor: pointer; transition: all .15s;
+        }
+        .modal-footer button:hover { background:#f9faf9; color:#374151; }
+
+        .contact-modal .modal-close-btn,
+        .plans-modal .modal-close-btn {
+            background: rgba(255, 255, 255, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #4b5563;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.75),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+        }
+        .contact-modal .modal-close-btn:hover,
+        .plans-modal .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.58);
+            color: #1f2937;
+            border-color: rgba(28, 191, 97, 0.5);
+        }
+
+        /* ===== Contact Modal (Apple Liquid Glass) ===== */
+        /* 遮罩层带彩色光晕 */
+        .contact-modal {
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 20%, rgba(28, 191, 97, 0.28), transparent 60%),
+                radial-gradient(ellipse 50% 50% at 80% 80%, rgba(79, 91, 255, 0.22), transparent 60%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 159, 10, 0.10), transparent 70%),
+                rgba(0, 0, 0, 0.55);
+        }
+        /* 弹窗主体玻璃层 */
+        .contact-modal .modal-box {
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+            -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 28px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.35),
+                0 10px 24px rgba(0, 0, 0, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+                inset 1px 0 1px rgba(255, 255, 255, 0.5),
+                inset -1px 0 1px rgba(255, 255, 255, 0.5);
+        }
+        .contact-modal .modal-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .contact-modal .modal-header-icon {
+            background: linear-gradient(135deg, #1cbf61, #16a34a);
+            box-shadow:
+                0 6px 16px rgba(28, 191, 97, 0.50),
+                inset 0 1px 1px rgba(255, 255, 255, 0.5),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.15);
+        }
+        .contact-modal .modal-header h3 { color: #14532d; }
+        .contact-modal .modal-header p { color: #4b5563; }
+        .contact-modal .modal-body {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: transparent;
+        }
+        /* 联系方式条目玻璃卡片 */
+        .contact-modal .modal-contact-item {
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.75),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+        }
+        .contact-modal .modal-contact-item:hover {
+            border-color: rgba(28, 191, 97, 0.55);
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-1px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 6px 16px rgba(28, 191, 97, 0.18);
+        }
+        .contact-modal .modal-contact-icon {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+        .contact-modal .modal-contact-label { color: #6b7280; }
+        .contact-modal .modal-contact-value { color: #0f172a; }
+        .contact-modal .modal-contact-action { color: #1cbf61; }
+        .contact-modal .modal-contact-badge {
+            background: linear-gradient(135deg, #1cbf61, #16a34a);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 3px 10px rgba(28, 191, 97, 0.50),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+        /* Footer 玻璃容器 + 胶囊按钮 */
+        .contact-modal .modal-footer {
+            padding: 16px 24px 22px;
+            background: transparent;
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .contact-modal .modal-footer button {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.38);
+            color: #1f2937;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+            font-family: inherit;
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.75),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .contact-modal .modal-footer button:hover {
+            background: rgba(255, 255, 255, 0.58);
+            color: #1f2937;
+            border-color: rgba(28, 191, 97, 0.5);
+            transform: translateY(-1px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 4px 12px rgba(28, 191, 97, 0.18);
+        }
+
+        /* ===== Plans Modal (Apple Liquid Glass) ===== */
+        /* 遮罩层带彩色光晕，让玻璃折射效果更明显 */
+        .plans-modal {
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 20%, rgba(28, 191, 97, 0.28), transparent 60%),
+                radial-gradient(ellipse 50% 50% at 80% 80%, rgba(79, 91, 255, 0.22), transparent 60%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 159, 10, 0.10), transparent 70%),
+                rgba(0, 0, 0, 0.55);
+        }
+        /* 弹窗主体玻璃层 */
+        .plans-modal .modal-box {
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+            -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.05);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 28px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.35),
+                0 10px 24px rgba(0, 0, 0, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+                inset 1px 0 1px rgba(255, 255, 255, 0.5),
+                inset -1px 0 1px rgba(255, 255, 255, 0.5);
+        }
+        .plans-modal .modal-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        .plans-modal .modal-header-icon {
+            background: linear-gradient(135deg, #1cbf61, #16a34a);
+            box-shadow:
+                0 6px 16px rgba(28,191,97,0.50),
+                inset 0 1px 1px rgba(255,255,255,0.5),
+                inset 0 -1px 1px rgba(0,0,0,0.15);
+        }
+        .plans-modal .modal-header h3 { color: #14532d; }
+        .plans-modal .modal-header p { color: #4b5563; }
+        /* Tab 导航（液态玻璃胶囊） */
+        .plans-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 18px 22px 14px;
+            background: transparent;
+        }
+        .plans-tab {
+            flex: 1;
+            padding: 10px 8px;
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+            font-family: inherit;
+            text-align: center;
+            line-height: 1.3;
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.7),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .plans-tab:hover {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: rgba(28, 191, 97, 0.5);
+            transform: translateY(-1px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.85),
+                0 4px 12px rgba(28, 191, 97, 0.18);
+        }
+        .plans-tab.active {
+            background: linear-gradient(135deg, rgba(28, 191, 97, 0.92), rgba(22, 163, 74, 0.92));
+            color: #fff;
+            border-color: rgba(28, 191, 97, 0.6);
+            box-shadow:
+                0 6px 18px rgba(28, 191, 97, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.15);
+        }
+        /* Tab 内容面板 */
+        .plans-body { padding: 0; }
+        .plan-pane {
+            display: none;
+            padding: 20px 24px;
+            background: transparent;
+        }
+        .plan-pane.active { display: block; }
+        .plan-pane-subtitle {
+            font-size: 12px;
+            color: #4b5563;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .plan-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        /* 价格选项玻璃卡片 */
+        .plan-option {
+            padding: 13px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.38);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.75),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .plan-option:hover {
+            border-color: rgba(28, 191, 97, 0.55);
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-1px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 6px 16px rgba(28, 191, 97, 0.18);
+        }
+        .plan-option-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .plan-option-tag {
+            font-size: 13px; font-weight: 700; color: #1f2937;
+            white-space: nowrap;
+            display: flex; align-items: center;
+        }
+        /* 徽章玻璃层 */
+        .plan-option-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .plan-option-badge.recommend {
+            background: linear-gradient(135deg, rgba(28, 191, 97, 0.95), rgba(22, 163, 74, 0.95));
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 3px 10px rgba(28, 191, 97, 0.50),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.15);
+        }
+        .plan-option-badge.discount {
+            background: rgba(28, 191, 97, 0.18);
+            color: #14532d;
+            border: 1px solid rgba(28, 191, 97, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+        .plan-option-price {
+            font-size: 17px; font-weight: 800; color: #0f172a;
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            white-space: nowrap;
+        }
+        .plan-option-price .cycle {
+            font-size: 11px; color: #6b7280; font-weight: 600;
+            margin-left: 2px;
+        }
+        .plan-option-price.big { font-size: 26px; }
+        .plan-features {
+            list-style: none;
+            margin: 0 0 16px; padding: 0;
+            display: flex; flex-direction: column;
+            gap: 9px;
+        }
+        .plan-features li {
+            font-size: 13px; color: #1f2937;
+            display: flex; align-items: flex-start; gap: 8px;
+            line-height: 1.5;
+        }
+        .plan-features li::before {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            color: #1cbf61;
+            font-size: 11px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        /* 主 CTA 按钮：液态玻璃 + 绿色发光 */
+        .plan-cta {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #1cbf61 0%, #16a34a 100%);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            box-shadow:
+                0 6px 18px rgba(28, 191, 97, 0.45),
+                0 0 24px rgba(28, 191, 97, 0.28),
+                inset 0 1px 1px rgba(255, 255, 255, 0.5),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.15);
+        }
+        .plan-cta:hover {
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            transform: translateY(-2px);
+            box-shadow:
+                0 10px 28px rgba(28, 191, 97, 0.55),
+                0 0 36px rgba(28, 191, 97, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.18);
+        }
+        /* Footer 玻璃容器 */
+        .plans-footer {
+            display: flex;
+            gap: 10px;
+            padding: 16px 24px 22px;
+            background: transparent;
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
+        }
+        /* 次要按钮：纯液态玻璃风 */
+        .plans-close-btn {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.38);
+            color: #1f2937;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(.4,.0,.2,1);
+            font-family: inherit;
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.75),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+                0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .plans-close-btn:hover {
+            background: rgba(255, 255, 255, 0.58);
+            transform: translateY(-1px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+            background: #1f2937; color:#fff; padding: 10px 20px; border-radius: 8px;
+            font-size: .85rem; z-index: 99999; animation: fadeIn .2s;
+            pointer-events: none;
+        }
+
+        /* ===== Stats Strip ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin: 32px 0 60px;
+        }
+        .stat {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 22px 24px;
+            transition: all .25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--lime);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s;
+        }
+        .stat:hover { border-color: var(--card-border-hover); transform: translateY(-2px); }
+        .stat:hover::before { transform: scaleX(1); }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-bottom: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+        }
+        .stat-value .unit {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-left: 4px;
+            font-weight: 600;
+        }
+        .stat.positive .stat-value { color: var(--green); }
+        .stat.negative .stat-value { color: var(--red); }
+        .stat.warn .stat-value { color: var(--orange); }
+
+        /* ===== Section ===== */
+        .section {
+            margin-bottom: 48px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding: 0 4px;
+        }
+        .section-head h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+        .section-head .count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--text-2);
+            font-weight: 600;
+        }
+        .section-head .count .num { color: var(--lime); font-family: 'SF Mono', monospace; }
+
+        /* ===== Position Grid · 币安移动端风格 ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 0;
+            transition: border-color .25s;
+            min-width: 0;
+        }
+        .card:hover { border-color: var(--card-border-hover); }
+        .card.long { --accent: var(--green); --accent-soft: var(--green-soft); }
+        .card.short { --accent: var(--red); --accent-soft: var(--red-soft); }
+
+        /* 顶部：币种 + PnL */
+        .card-top {
+            padding: 18px 18px 0;
+        }
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .symbol-icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .symbol-icon-wrap {
+            position: relative;
+            width: 36px; height: 36px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+        .symbol-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        .symbol-link:hover .symbol-name { color: var(--brand); }
+        .symbol-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            min-width: 0;
+        }
+        .symbol-tags {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .symbol-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            line-height: 1.4;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .tag.dir {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .tag.meta {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-3);
+        }
+
+        /* PnL 区（币安风格：大号居中） */
+        .card-pnl {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .card-head-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .pnl-section {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .pnl-label-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .pnl-label {
+            font-size: 11px;
+            color: var(--text-3);
+            font-weight: 600;
+        }
+        .pnl-amount {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            line-height: 1.1;
+        }
+        .pnl-amount.positive { color: var(--green); }
+        .pnl-amount.negative { color: var(--red); }
+        .pnl-amount .unit {
+            font-size: 11px;
+            color: var(--text-3);
+            margin-left: 3px;
+            font-weight: 600;
+        }
+        .pnl-roi {
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', monospace;
+            font-weight: 600;
+        }
+        .pnl-roi.positive { color: var(--green); }
+        .pnl-roi.negative { color: var(--red); }
+
+        .divider {
+            height: 1px;
+            background: var(--card-border);
+            margin: 14px 18px;
+        }
+
+        /* 字段区：2 列网格 */
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 10px;
+            padding: 0 18px;
+        }
+        .field {
+            min-width: 0;
+        }
+        .field-label {
+            font-size: 10.5px;
+            color: var(--text-4);
+            margin-bottom: 3px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .field-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .field-value.accent { color: var(--lime); }
+        .field-value.positive { color: var(--green); }
+        .field-value.negative { color: var(--red); }
+
+        /* 风险条（底部） */
+        .risk-bar-wrap {
+            padding: 14px 18px 18px;
+        }
+        .risk-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: var(--text-4);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .risk-bar-track {
+            position: relative;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 2px;
+        }
+        .risk-bar-fill {
+            position: absolute;
+            top: 0; bottom: 0;
+            border-radius: 2px;
+            transition: left .5s ease, width .5s ease;
+        }
+        .risk-bar-fill.long { background: var(--green); box-shadow: 0 0 6px rgba(0,214,143,0.4); }
+        .risk-bar-fill.short { background: var(--red); box-shadow: 0 0 6px rgba(255,59,92,0.4); }
+        .risk-bar-marker {
+            position: absolute;
+            top: -2px; bottom: -2px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 1px;
+        }
+        .risk-liq {
+            position: absolute;
+            top: -3px; bottom: -3px;
+            width: 2px;
+            background: var(--red);
+            border-radius: 1px;
+            opacity: 0.75;
+        }
+
+        /* 持仓时间 */
+        .hold-time {
+            padding: 0 18px 16px;
+            font-size: 11px;
+            color: var(--text-4);
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .hold-time .hold-val {
+            color: var(--text-2);
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+        }
+
+        /* ===== Empty / Error ===== */
+        .empty {
+            grid-column: 1 / -1;
+            padding: 100px 24px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px dashed var(--card-border);
+            border-radius: var(--radius-lg);
+        }
+        .empty .glyph { font-size: 56px; margin-bottom: 20px; opacity: 0.5; }
+        .empty .title { font-size: 18px; color: var(--text); margin-bottom: 8px; font-weight: 600; }
+        .empty .sub { font-size: 14px; color: var(--text-3); }
+
+        .error {
+            grid-column: 1 / -1;
+            padding: 32px;
+            text-align: center;
+            background: var(--red-soft);
+            border: 1px solid var(--red-border);
+            border-radius: var(--radius-lg);
+            color: var(--red);
+            font-size: 14px;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            margin-top: 80px;
+            padding: 32px 0 24px;
+            border-top: 1px solid var(--card-border);
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-3);
+            font-size: 13px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-links a {
+            color: var(--text-3);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color .2s;
+        }
+        .footer-links a:hover { color: var(--lime); }
+        .footer-tag {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-4);
+        }
+
+        /* ===== 盈亏图表 ===== */
+        .chart-section { margin-bottom: 24px; }
+        .chart-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 20px 16px 12px;
+        }
+        .chart-container svg {
+            width: 100%; height: auto;
+            display: block;
+        }
+        .chart-summary {
+            font-size: .85rem; font-weight: 600;
+            color: var(--text-3);
+        }
+        .chart-summary.up { color: #16a34a; }
+        .chart-summary.down { color: #dc2626; }
+        .chart-grid-line { stroke: var(--card-border); stroke-width: 1; }
+        .chart-zero-line { stroke: #818184; stroke-width: 1.5; stroke-dasharray: 6 4; }
+        .chart-area { fill: url(#chartGrad); }
+        .chart-line { fill: none; stroke: #22c55e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .chart-dot { fill: #22c55e; }
+        .chart-dot-outer { fill: #fff; stroke: #22c55e; stroke-width: 2; }
+
+        /* ===== Responsive ===== */
+        /* 中等屏:统计数据 2 列 */
+        @media (max-width: 1024px) {
+            .stats { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* 平板/小桌面:hero 压缩 */
+        @media (max-width: 720px) {
+            .container { padding: 0 16px; }
+            .brand { left: 16px; }
+            .hero { padding: 50px 0 40px; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 15px; }
+            .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-value { font-size: 20px; }
+            .grid { grid-template-columns: 1fr; gap: 14px; }
+            .section-head h2 { font-size: 22px; }
+        }
+
+        /* 窄屏手机:卡片头改为上下两行 */
+        @media (max-width: 540px) {
+            .stat { padding: 14px 12px; }
+            .stat-value { font-size: 16px; }
+            .stat-label { font-size: .7rem; }
+            .pnl-amount { font-size: 22px; }
+            .fields { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+            .tg-btn span { display: none; }
+            .tg-btn { padding: 6px 10px; }
+        }
+
+        /* 超窄屏(<400):单列字段 + 更紧凑 */
+        @media (max-width: 400px) {
+            .stat { padding: 10px 10px; }
+            .stat-value { font-size: 14px; }
+            .stat-label { font-size: .65rem; }
+            .card-top { padding: 14px 14px 0; }
+            .symbol-icon, .symbol-icon-wrap { width: 32px; height: 32px; }
+            .symbol-name { font-size: 14px; }
+            .fields { grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
+            .divider { margin: 12px 14px; }
+            .risk-bar-wrap { padding: 12px 14px 14px; }
+            .pnl-amount { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-bg"></div>
+
+    <div class="container">
+        <!-- 顶栏 -->
+        <nav class="nav">
+            <a class="brand" href="https://limefinance.org/" target="_blank">
+                <div class="brand-logo-wrap">
+                    <img src="/logo.png" alt="LimeFinance Logo" class="brand-logo">
+                </div>
+                <span class="brand-text">Lime<span class="brand-accent">Finance</span></span>
+            </a>
+            <div class="nav-right">
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-btn active" data-lang="zh-TW" title="繁體中文">繁</button>
+                <button class="lang-btn" data-lang="en" title="English">EN</button>
+                <button class="lang-btn" data-lang="ja" title="日本語">日</button>
+            </div>
+            <a class="tg-btn" href="https://t.me/LimeFinance_org" target="_blank" rel="noopener" title="Telegram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.46-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.441-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.139.121.098.154.228.171.32.016.094.036.306.02.473z"/></svg>
+                <span>Telegram</span>
+            </a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="live-switcher-wrap" id="liveSwitcherWrap" style="display:none;">
+                <div class="live-switcher" id="liveSwitcher"></div>
+            </div>
+            <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">LIVE · Binance USDT Perpetual</span></div>
+            <h1 data-i18n="heroTitle1">Eliminate emotion<br><span class="lime">Maximize profit</span> with AI</h1>
+            <p data-i18n="heroDesc">Real-time position monitoring for automated crypto trading. Track hundreds of pairs with millisecond execution and AI-driven strategies.</p>
+            <div class="hero-actions">
+                <button class="btn-secondary" onclick="openPlans()" data-i18n="btnPlans">View Plans</button>
+                <button class="btn-primary" onclick="openContact()" data-i18n="btnContact">Contact Us</button>
+            </div>
+        </section>
+
+        <!-- 账户概览 -->
+        <div class="stats" id="stats"></div>
+
+        <!-- 盈亏图表 -->
+        <section class="section chart-section">
+            <div class="section-head">
+                <h2 data-i18n="chartTitle">Profit / Loss Trend</h2>
+                <span class="chart-summary" id="chartSummary">—</span>
+            </div>
+            <div class="chart-container">
+                <svg id="chartSvg" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+        </section>
+
+        <!-- 持仓 -->
+        <section class="section">
+            <div class="section-head">
+                <h2 data-i18n="sectionTitle">Current Positions</h2>
+                <span class="count"><span class="num" id="count">0</span> <span data-i18n="active">active</span></span>
+            </div>
+            <div class="grid" id="grid">
+                <div class="empty">
+                    <div class="glyph">⏳</div>
+                    <div class="title" data-i18n="loadingTitle">Loading positions…</div>
+                    <div class="sub" data-i18n="loadingSub">Fetching data from Binance</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <img src="/logo.png" alt="LimeFinance" style="height:22px;width:auto;opacity:.7">
+                    <span data-i18n="footerCopy">© 2020-2026 LimeFinance</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://limefinance.org/#business" target="_blank" data-i18n="navBusiness">Business</a>
+                    <a href="https://limefinance.org/#team" target="_blank" data-i18n="navTeam">Team</a>
+                    <a href="https://limefinance.org/#pricing" target="_blank" data-i18n="navPricing">Pricing</a>
+                    <a href="https://limefinance.org/#contact" target="_blank" data-i18n="navContact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-tag" data-i18n="footerTag">Auto-refresh every 5 seconds · Data via Binance Futures API</div>
+        </footer>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay contact-modal hidden" id="contactModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fa fa-comments"></i></div>
+                <div class="modal-header-info">
+                    <h3 data-i18n="contact.title">Contact Us</h3>
+                    <p data-i18n="contact.sub">Choose your preferred contact method — we usually reply within 24 hours.</p>
+                </div>
+                <button class="modal-close-btn" onclick="closeContact()" aria-label="Close"><i class="fa fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-contact-item" onclick="copyContact('TaiWan_not_China','wechat')">
+                    <div class="modal-contact-icon wx"><i class="fa fa-weixin"></i></div>
+                    <div class="modal-contact-body">
+                        <div class="modal-contact-label" data-i18n="contact.wechat">WeChat</div>
+                        <div class="modal-contact-value">TaiWan_not_China</div>
+                    </div>
+                    <div class="modal-contact-action"><i class="fa fa-clone"></i> <span data-i18n="contact.copy">Copy</span></div>
+                </div>
+                <a class="modal-contact-item" href="https://t.me/m/_Qmg_IlGNGUx" target="_blank" rel="noopener" onclick="closeContact()" style="position:relative;">
+                    <span class="modal-contact-badge">推薦</span>
+                    <div class="modal-contact-icon tg"><i class="fa fa-telegram"></i></div>
+                    <div class="modal-contact-body">
+                        <div class="modal-contact-value">Telegram</div>
+                    </div>
+                    <div class="modal-contact-action"><i class="fa fa-external-link"></i> <span data-i18n="contact.open">Open</span></div>
+                </a>
+                <div class="modal-contact-item" onclick="copyContact('e@limefinance.org','email')">
+                    <div class="modal-contact-icon em"><i class="fa fa-envelope"></i></div>
+                    <div class="modal-contact-body">
+                        <div class="modal-contact-label" data-i18n="contact.email">Email</div>
+                        <div class="modal-contact-value">e@limefinance.org</div>
+                    </div>
+                    <div class="modal-contact-action"><i class="fa fa-clone"></i> <span data-i18n="contact.copy">Copy</span></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeContact()" data-i18n="contact.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Plans Modal ===== -->
+    <div class="modal-overlay plans-modal hidden" id="plansModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-header-icon"><i class="fa fa-handshake-o"></i></div>
+                <div class="modal-header-info">
+                    <h3 data-i18n="plans.title">合作方案</h3>
+                    <p data-i18n="plans.sub">選擇最適合您的合作方式，靈活搭配，共創長期收益。</p>
+                </div>
+                <button class="modal-close-btn" onclick="closePlans()" aria-label="Close"><i class="fa fa-times"></i></button>
+            </div>
+            <!-- Tab 导航 -->
+            <div class="plans-tabs">
+                <button class="plans-tab active" data-plan-tab="subscription" onclick="switchPlanTab('subscription')">
+                    <span data-i18n="plans.subscription">訂閱版</span>
+                </button>
+                <button class="plans-tab" data-plan-tab="profit" onclick="switchPlanTab('profit')">
+                    <span data-i18n="plans.profitShare">利潤分成</span>
+                </button>
+                <button class="plans-tab" data-plan-tab="dealer" onclick="switchPlanTab('dealer')">
+                    <span data-i18n="plans.dealer">成為經銷商</span>
+                </button>
+            </div>
+            <div class="plans-body">
+                <!-- 訂閱版 -->
+                <div class="plan-pane active" data-plan-pane="subscription">
+                    <div class="plan-pane-subtitle" data-i18n="plans.subscriptionDesc">固定月費，穩定可用，適合長期策略使用者。</div>
+                    <div class="plan-options">
+                        <div class="plan-option">
+                            <span class="plan-option-tag" data-i18n="plans.monthly">月付</span>
+                            <div class="plan-option-right">
+                                <span class="plan-option-price">$500<span class="cycle" data-i18n="plans.perMonth">/月</span></span>
+                                <span class="plan-option-badge recommend" data-i18n="plans.recommended">推薦</span>
+                            </div>
+                        </div>
+                        <div class="plan-option">
+                            <span class="plan-option-tag" data-i18n="plans.quarterly">季付</span>
+                            <div class="plan-option-right">
+                                <span class="plan-option-price">$1200<span class="cycle" data-i18n="plans.perQuarter">/季</span></span>
+                                <span class="plan-option-badge discount" data-i18n="plans.quarterlyOff">優惠 20%</span>
+                            </div>
+                        </div>
+                        <div class="plan-option">
+                            <span class="plan-option-tag" data-i18n="plans.yearly">年付</span>
+                            <div class="plan-option-right">
+                                <span class="plan-option-price">$3000<span class="cycle" data-i18n="plans.perYear">/年</span></span>
+                                <span class="plan-option-badge discount" data-i18n="plans.yearlyOff">優惠 50%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li data-i18n="plans.subFeat1">完整策略庫實時同步</li>
+                        <li data-i18n="plans.subFeat2">毫秒級執行下單</li>
+                        <li data-i18n="plans.subFeat3">即時持倉監控面板</li>
+                    </ul>
+                </div>
+
+                <!-- 利潤分成 -->
+                <div class="plan-pane" data-plan-pane="profit">
+                    <div class="plan-pane-subtitle" data-i18n="plans.profitShareDesc">零前期成本，盈利後才付費，虧損無需支付。</div>
+                    <div class="plan-options">
+                        <div class="plan-option" style="justify-content: center; padding: 18px 14px;">
+                            <span class="plan-option-price big">50%<span class="cycle" data-i18n="plans.ofProfit" style="font-size: 12px; margin-left: 4px;">/盈利</span></span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li data-i18n="plans.profitFeat1">盈利後僅收取 50% 分成</li>
+                        <li data-i18n="plans.profitFeat2">虧損無需支付任何費用</li>
+                        <li data-i18n="plans.profitFeat3">收益對賬透明可查</li>
+                    </ul>
+                </div>
+
+                <!-- 成為經銷商 -->
+                <div class="plan-pane" data-plan-pane="dealer">
+                    <div class="plan-pane-subtitle" data-i18n="plans.dealerDesc">年度授權，享受專屬代理價格與返佣體系。</div>
+                    <div class="plan-options">
+                        <div class="plan-option" style="justify-content: center; padding: 18px 14px;">
+                            <span class="plan-option-price big">$18000<span class="cycle" data-i18n="plans.perYear">/年</span></span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li data-i18n="plans.dealerFeat1">享專屬代理價格</li>
+                        <li data-i18n="plans.dealerFeat2">推廣返佣</li>
+                        <li data-i18n="plans.dealerFeat3">代理後台</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="plans-footer">
+                <button class="plan-cta" onclick="closePlans(); openContact();" data-i18n="plans.cta">立即聯繫</button>
+                <button class="plans-close-btn" onclick="closePlans()" data-i18n="contact.close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const REFRESH_INTERVAL = 5000;
+
+        // ========== i18n ==========
+        const I18N = {
+            'zh-TW': {
+                pageTitle: 'LIVE · 幣安 直播 -LimeFinance',
+                eyebrow: 'LIVE · 幣安 USDT 永續合約',
+                heroTitle1: '告別情緒化<br><span class="lime">讓 AI 助您</span>最大化收益',
+                heroDesc: '自動化加密貨幣交易的即時持倉監控。毫秒級執行與 AI 驅動策略，跨交易所追蹤數百個交易對。',
+                btnRefresh: '↻ 立即刷新',
+                btnPlans: '查看方案',
+                btnContact: '聯繫我們',
+                chartTitle: '盈虧趨勢',
+                sectionTitle: '當前持倉',
+                active: '個活躍',
+                loadingTitle: '載入持倉中…',
+                loadingSub: '正在從幣安獲取數據',
+                emptyTitle: '目前無持倉',
+                emptySub: '等待接收端開倉信號',
+                errorPrefix: '⚠ 連接失敗: ',
+                errorApi: '⚠ ',
+
+                statInitialBalance: '初始資金',
+                statRealizedPnl: '已實現盈虧',
+                statMargin: '保證金餘額',
+                statPnl: '未實現盈虧',
+                statRatio: '保證金率',
+
+                dirLong: '多 LONG',
+                dirShort: '空 SHORT',
+                marginIsolated: '逐倉',
+                marginCross: '全倉',
+                fldQuantity: '持倉數量',
+                fldEntry: '開倉均價',
+                fldMark: '標記價格',
+                fldPriceDelta: '價格偏移',
+                fldLiq: '強平價格',
+                fldInitMargin: '持倉保證金',
+                fldNotional: '名義價值',
+                fldMaint: '維持保證金',
+                fldRoi: 'ROI 投資回報率',
+                barPriceDelta: '價格偏移',
+                barToLiq: '距強平',
+                holdTime: '持倉時間',
+
+                footerCopy: '© 2020-{YEAR} LimeFinance',
+                footerTag: '每 5 秒自動刷新 · 數據來自幣安期貨 API',
+                navBusiness: '業務',
+                navTeam: '團隊',
+                navPricing: '價格',
+                navContact: '聯繫',
+                'contact.title': '聯繫我們',
+                'contact.sub': '選擇您方便的联系方式 — 我們通常在 24 小時內回覆。',
+                'contact.wechat': '微信',
+                'contact.telegram': 'Telegram',
+                'contact.email': '郵箱',
+                'contact.copy': '點擊複製',
+                'contact.open': '打開',
+                'contact.close': '關閉',
+                'contact.copied': '已複製: ',
+                'contact.copiedWechat': '微信號已複製: ',
+                'plans.title': '合作的方式',
+                'plans.sub': '選擇最適合您的合作方式，靈活搭配，共創長期收益。',
+                'plans.recommended': '新人推薦',
+                'plans.subscription': '訂閱版',
+                'plans.subscriptionDesc': '固定月費，穩定可用，適合長期策略使用者。',
+                'plans.monthly': '月付',
+                'plans.quarterly': '季付',
+                'plans.yearly': '年付',
+                'plans.quarterlyOff': '優惠 20%',
+                'plans.yearlyOff': '優惠 50%',
+                'plans.perMonth': '/月',
+                'plans.perQuarter': '/季',
+                'plans.perYear': '/年',
+                'plans.ofProfit': '/盈利分成',
+                'plans.subFeat1': '完整策略庫實時同步',
+                'plans.subFeat2': '毫秒級執行下單',
+                'plans.subFeat3': '即時持倉監控面板',
+                'plans.profitShare': '利潤分成',
+                'plans.profitShareDesc': '零前期成本，盈利後才付費，虧損無需支付。',
+                'plans.profitFeat1': '盈利後僅收取 50% 分成',
+                'plans.profitFeat2': '虧損無需支付任何費用',
+                'plans.profitFeat3': '收益對賬透明可查',
+                'plans.dealer': '成為經銷商',
+                'plans.dealerDesc': '年度授權，享受專屬代理價格與返佣體系。',
+                'plans.dealerFeat1': '享專屬代理價格',
+                'plans.dealerFeat2': '推廣返佣',
+                'plans.dealerFeat3': '代理後台',
+                'plans.cta': '立即聯繫',
+            },
+            'en': {
+                pageTitle: 'LIVE · Binance Live -LimeFinance',
+                eyebrow: 'LIVE · Binance USDT Perpetual',
+                heroTitle1: 'Eliminate emotion<br><span class="lime">Maximize profit</span> with AI',
+                heroDesc: 'Real-time position monitoring for automated crypto trading. Track hundreds of pairs with millisecond execution and AI-driven strategies.',
+                btnRefresh: '↻ Refresh Now',
+                btnPlans: 'View Plans',
+                btnContact: 'Contact Us',
+                chartTitle: 'P&amp;L Trend',
+                sectionTitle: 'Current Positions',
+                active: 'active',
+                loadingTitle: 'Loading positions…',
+                loadingSub: 'Fetching data from Binance',
+                emptyTitle: 'No active positions',
+                emptySub: 'Waiting for signals from the receiver',
+                errorPrefix: '⚠ Connection failed: ',
+                errorApi: '⚠ ',
+
+                statInitialBalance: 'Initial Balance',
+                statRealizedPnl: 'Realized PnL',
+                statMargin: 'Margin Balance',
+                statPnl: 'Unrealized PnL',
+                statRatio: 'Margin Ratio',
+
+                dirLong: 'LONG',
+                dirShort: 'SHORT',
+                marginIsolated: 'Isolated',
+                marginCross: 'Cross',
+                fldQuantity: 'Quantity',
+                fldEntry: 'Entry Price',
+                fldMark: 'Mark Price',
+                fldPriceDelta: 'Price Δ',
+                fldLiq: 'Liq. Price',
+                fldInitMargin: 'Initial Margin',
+                fldNotional: 'Notional',
+                fldMaint: 'Maint. Margin',
+                fldRoi: 'ROI',
+                barPriceDelta: 'Price Δ',
+                barToLiq: 'To Liquidation',
+                holdTime: 'Hold Time',
+
+                footerCopy: '© 2020-{YEAR} LimeFinance',
+                footerTag: 'Auto-refresh every 5 seconds · Data via Binance Futures API',
+                navBusiness: 'Business',
+                navTeam: 'Team',
+                navPricing: 'Pricing',
+                navContact: 'Contact',
+                'contact.title': 'Contact Us',
+                'contact.sub': 'Choose your preferred contact method — we usually reply within 24 hours.',
+                'contact.wechat': 'WeChat',
+                'contact.telegram': 'Telegram',
+                'contact.email': 'Email',
+                'contact.copy': 'Copy',
+                'contact.open': 'Open',
+                'contact.close': 'Close',
+                'contact.copied': 'Copied: ',
+                'contact.copiedWechat': 'WeChat ID copied: ',
+                'plans.title': 'Ways to Partner',
+                'plans.sub': 'Choose the partnership model that fits you best — flexible combinations for long-term returns.',
+                'plans.recommended': 'For New Users',
+                'plans.subscription': 'Subscription',
+                'plans.subscriptionDesc': 'Fixed monthly fee, stable access, ideal for long-term strategy users.',
+                'plans.monthly': 'Monthly',
+                'plans.quarterly': 'Quarterly',
+                'plans.yearly': 'Yearly',
+                'plans.quarterlyOff': 'Save 20%',
+                'plans.yearlyOff': 'Save 50%',
+                'plans.perMonth': '/mo',
+                'plans.perQuarter': '/qtr',
+                'plans.perYear': '/yr',
+                'plans.ofProfit': '/profit share',
+                'plans.subFeat1': 'Full strategy library, real-time sync',
+                'plans.subFeat2': 'Millisecond order execution',
+                'plans.subFeat3': 'Real-time position dashboard',
+                'plans.profitShare': 'Profit Sharing',
+                'plans.profitShareDesc': 'Zero upfront cost — pay only after profit, no charge on losses.',
+                'plans.profitFeat1': 'Only 50% share on profit',
+                'plans.profitFeat2': 'No fee on any losses',
+                'plans.profitFeat3': 'Transparent revenue reconciliation',
+                'plans.dealer': 'Become a Dealer',
+                'plans.dealerDesc': 'Annual authorization with exclusive agency pricing and rebate system.',
+                'plans.dealerFeat1': 'Exclusive agency pricing',
+                'plans.dealerFeat2': 'Promotional rebate',
+                'plans.dealerFeat3': 'Dealer dashboard',
+                'plans.cta': 'Contact Now',
+            },
+            'ja': {
+                pageTitle: 'LIVE · Binance ライブ -LimeFinance',
+                eyebrow: 'LIVE · Binance USDT 無期限契約',
+                heroTitle1: '感情を排除<br><span class="lime">AIで利益</span>を最大化',
+                heroDesc: '自動暗号通貨取引のリアルタイムポジション監視。ミリ秒単位の執行とAI駆動戦略で数百のペアを追跡。',
+                btnRefresh: '↻ 今すぐ更新',
+                btnPlans: 'プランを見る',
+                btnContact: 'お問い合わせ',
+                chartTitle: '損益トレンド',
+                sectionTitle: '現在のポジション',
+                active: 'アクティブ',
+                loadingTitle: 'ポジション読み込み中…',
+                loadingSub: 'Binanceからデータ取得中',
+                emptyTitle: '現在ポジションなし',
+                emptySub: '受信側からのシグナル待機中',
+                errorPrefix: '⚠ 接続失敗: ',
+                errorApi: '⚠ ',
+
+                statInitialBalance: '初期資金',
+                statRealizedPnl: '実現損益',
+                statMargin: '証拠金残高',
+                statPnl: '未実現損益',
+                statRatio: '証拠金率',
+
+                dirLong: 'ロング LONG',
+                dirShort: 'ショート SHORT',
+                marginIsolated: '分離',
+                marginCross: 'クロス',
+                fldQuantity: '数量',
+                fldEntry: 'エントリー価格',
+                fldMark: 'マーク価格',
+                fldPriceDelta: '価格変動',
+                fldLiq: '清算価格',
+                fldInitMargin: '必要証拠金',
+                fldNotional: '名目価値',
+                fldMaint: '維持証拠金',
+                fldRoi: 'ROI',
+                barPriceDelta: '価格変動',
+                barToLiq: '清算まで',
+                holdTime: '保有時間',
+
+                footerCopy: '© 2020-{YEAR} LimeFinance',
+                footerTag: '5秒ごとに自動更新 · データはBinance先物API',
+                navBusiness: 'サービス',
+                navTeam: 'チーム',
+                navPricing: '価格',
+                navContact: 'お問い合わせ',
+                'contact.title': 'お問い合わせ',
+                'contact.sub': 'お好みの連絡方法をお選びください — 通常24時間以内に返信します。',
+                'contact.wechat': 'WeChat',
+                'contact.telegram': 'Telegram',
+                'contact.email': 'メール',
+                'contact.copy': 'コピー',
+                'contact.open': '開く',
+                'contact.close': '閉じる',
+                'contact.copied': 'コピー済み: ',
+                'contact.copiedWechat': 'WeChat IDをコピー: ',
+                'plans.title': '提携の方式',
+                'plans.sub': '最適な提携方法をお選びください。柔軟な組み合わせで長期的な収益を共创します。',
+                'plans.recommended': '新人推奨',
+                'plans.subscription': 'サブスクリプション',
+                'plans.subscriptionDesc': '定額月額、安定的に利用可能、長期戦略ユーザーに最適。',
+                'plans.monthly': '月額',
+                'plans.quarterly': '四半期',
+                'plans.yearly': '年額',
+                'plans.quarterlyOff': '20% OFF',
+                'plans.yearlyOff': '50% OFF',
+                'plans.perMonth': '/月',
+                'plans.perQuarter': '/四半期',
+                'plans.perYear': '/年',
+                'plans.ofProfit': '/利益分配',
+                'plans.subFeat1': '全戦略ライブラリをリアルタイム同期',
+                'plans.subFeat2': 'ミリ秒単位の発注執行',
+                'plans.subFeat3': 'リアルタイムポジションダッシュボード',
+                'plans.profitShare': '利益分配',
+                'plans.profitShareDesc': '初期費用ゼロ — 利益が出た時のみ支払い、損失時は無料。',
+                'plans.profitFeat1': '利益の50%のみ分配',
+                'plans.profitFeat2': '損失時は一切費用なし',
+                'plans.profitFeat3': '透明な収益照合',
+                'plans.dealer': '代理店になる',
+                'plans.dealerDesc': '年間認証、専用代理価格とリベートシステム。',
+                'plans.dealerFeat1': '専用代理価格',
+                'plans.dealerFeat2': '販促リベート',
+                'plans.dealerFeat3': '代理店ダッシュボード',
+                'plans.cta': '今すぐ連絡',
+            }
+        };
+
+        const SAVED_LANG = (() => { try { return localStorage.getItem('lf_lang') || 'zh-TW'; } catch { return 'zh-TW'; } })();
+        let currentLang = I18N[SAVED_LANG] ? SAVED_LANG : 'zh-TW';
+
+        function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N['en'][key] || key; }
+
+        function applyI18n() {
+            // 页面标题
+            if (I18N[currentLang] && I18N[currentLang].pageTitle) {
+                document.title = I18N[currentLang].pageTitle;
+            }
+            // 静态 data-i18n 元素
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[currentLang] && I18N[currentLang][key] !== undefined) {
+                    el.innerHTML = I18N[currentLang][key].replace('{YEAR}', new Date().getFullYear());
+                }
+            });
+            // 更新 html lang
+            document.documentElement.lang = currentLang === 'zh-TW' ? 'zh-Hant' : currentLang;
+            // 切换按钮 active
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.lang === currentLang);
+            });
+            // 持久化
+            try { localStorage.setItem('lf_lang', currentLang); } catch {}
+        }
+
+        // ========== 工具函数 ==========
+        function fmtNum(n, d = 2) {
+            if (n === null || n === undefined || isNaN(n)) return '—';
+            return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+        }
+        function fmtPrice(n) {
+            if (isNaN(n) || n === 0) return '—';
+            if (n >= 1000) return fmtNum(n, 2);
+            if (n >= 1) return fmtNum(n, 4);
+            return fmtNum(n, 6);
+        }
+        function fmtPct(n) {
+            if (isNaN(n)) return '—';
+            return (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+        }
+        function fmtSigned(n, d = 2) {
+            if (isNaN(n)) return '—';
+            return (n >= 0 ? '+' : '') + fmtNum(n, d);
+        }
+        function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+        function baseAsset(sym) {
+            if (!sym) return '';
+            if (sym.endsWith('USDT')) return sym.slice(0, -4);
+            if (sym.endsWith('BUSD')) return sym.slice(0, -4);
+            if (sym.endsWith('USD')) return sym.slice(0, -3);
+            return sym;
+        }
+
+        // ========== 渲染 ==========
+        // 缓存上次拉取的数据，便于切换语言时立即重渲染
+        let lastData = null;
+
+        function renderStats(acc) {
+            const pnlCls = acc.totalUnrealizedProfit >= 0 ? 'positive' : 'negative';
+            const realizedCls = (acc.realizedPnl || 0) >= 0 ? 'positive' : 'negative';
+            const ratioCls = acc.marginRatio >= 30 ? 'warn' : (acc.marginRatio >= 12 ? '' : 'positive');
+
+            const cards = [
+                { label: t('statInitialBalance'), value: fmtNum(acc.initialBalance), unit: 'USDT' },
+                { label: t('statRealizedPnl'),     value: fmtSigned(acc.realizedPnl), unit: 'USDT', cls: realizedCls },
+                { label: t('statMargin'),          value: fmtNum(acc.totalMarginBalance), unit: 'USDT' },
+                { label: t('statPnl'),             value: fmtSigned(acc.totalUnrealizedProfit), unit: 'USDT', cls: pnlCls },
+                { label: t('statRatio'),           value: fmtNum(acc.marginRatio, 4) + '%', cls: ratioCls }
+            ];
+
+            document.getElementById('stats').innerHTML = cards.map(c => `
+                <div class="stat ${c.cls || ''}">
+                    <div class="stat-label">${escHtml(c.label)}</div>
+                    <div class="stat-value">${c.value}<span class="unit">${c.unit || ''}</span></div>
+                </div>
+            `).join('');
+
+            // 同步更新盈亏图表摘要（使用实时保证金余额）
+            updateChartSummary(acc);
+        }
+
+        function renderCard(p) {
+            const isLong = p.positionSide === 'LONG';
+            const sideCls = isLong ? 'long' : 'short';
+            const pnlCls = p.unRealizedProfit >= 0 ? 'positive' : 'negative';
+            const dirTag = isLong ? t('dirLong') : t('dirShort');
+            const marginTag = p.marginType === 'isolated' ? t('marginIsolated') : t('marginCross');
+            const base = baseAsset(p.symbol);
+            const iconSym = base.replace(/^[0-9]+/, '').toLowerCase();
+
+            const qty = Math.abs(p.positionAmt);
+            const priceDiff = p.markPrice - p.entryPrice;
+            const pricePct = p.entryPrice > 0 ? (priceDiff / p.entryPrice) * 100 : 0;
+
+            // 风险条
+            let riskBar = '';
+            if (p.liquidationPrice > 0 && p.entryPrice > 0) {
+                const liqDist = isLong
+                    ? ((p.entryPrice - p.liquidationPrice) / p.entryPrice) * 100
+                    : ((p.liquidationPrice - p.entryPrice) / p.entryPrice) * 100;
+                riskBar = `
+                    <div class="risk-bar-wrap">
+                        <div class="risk-bar-label">
+                            <span>${escHtml(t('barPriceDelta'))} ${fmtPct(pricePct)}</span>
+                            <span>${escHtml(t('barToLiq'))} ${fmtNum(Math.abs(liqDist), 2)}%</span>
+                        </div>
+                        <div class="risk-bar-track">
+                            <div class="risk-bar-marker" style="left:50%"></div>
+                            <div class="risk-liq" style="left:${isLong ? 5 : 95}%"></div>
+                        </div>
+                    </div>`;
+            }
+
+            // 持仓时间
+            let holdTimeHtml = '';
+            if (p.updateTime && p.updateTime > 0) {
+                const elapsedMs = Date.now() - p.updateTime;
+                const totalSec = Math.floor(elapsedMs / 1000);
+                const min = Math.floor(totalSec / 60);
+                const sec = totalSec % 60;
+                holdTimeHtml = `<div class="hold-time">${escHtml(t('holdTime'))}：<span class="hold-val">${min}${currentLang==='ja'?'分':'分'}${sec}${currentLang==='ja'?'秒':'秒'}</span></div>`;
+            }
+
+            return `
+                <div class="card ${sideCls}">
+                    <div class="card-top">
+                        <div class="card-head-row">
+                            <div class="card-head">
+                                <a class="symbol-link" href="https://www.binance.com/zh-CN/futures/${escHtml(encodeURIComponent(p.symbol))}" target="_blank" rel="noopener">
+                                <div class="symbol-icon-wrap"><img class="symbol-icon" src="/api/asset-logo-img?asset=${escHtml(encodeURIComponent(base))}" alt="${escHtml(base)}"></div>
+                                <div class="symbol-info">
+                                    <span class="symbol-name">${escHtml(p.symbol)}</span>
+                                </a>
+                                    <div class="symbol-tags">
+                                        <span class="tag dir">${escHtml(dirTag)}</span>
+                                        <span class="tag meta">${p.leverage}x</span>
+                                        <span class="tag meta">${escHtml(marginTag)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pnl-section">
+                                <div class="pnl-label-row">
+                                    <span class="pnl-label">${escHtml(t('statPnl'))}</span>
+                                    <span class="pnl-roi ${pnlCls}">${fmtPct(p.roi)}</span>
+                                </div>
+                                <div class="pnl-amount ${pnlCls}">${fmtSigned(p.unRealizedProfit)}<span class="unit">USDT</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="fields">
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldQuantity'))}</div>
+                            <div class="field-value">${fmtNum(qty, 4)}</div>
+                        </div>
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldEntry'))}</div>
+                            <div class="field-value">${fmtPrice(p.entryPrice)}</div>
+                        </div>
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldMark'))}</div>
+                            <div class="field-value accent">${fmtPrice(p.markPrice)}</div>
+                        </div>
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldLiq'))}</div>
+                            <div class="field-value">${fmtPrice(p.liquidationPrice)}</div>
+                        </div>
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldInitMargin'))}</div>
+                            <div class="field-value">$${fmtNum(p.initialMargin)}</div>
+                        </div>
+                        <div class="field">
+                            <div class="field-label">${escHtml(t('fldNotional'))}</div>
+                            <div class="field-value">$${fmtNum(Math.abs(p.notionalValue))}</div>
+                        </div>
+                    </div>
+                    ${riskBar}
+                    ${holdTimeHtml}
+                </div>
+            `;
+        }
+
+        function renderFromCache() {
+            if (!lastData) return;
+            if (lastData.error) {
+                document.getElementById('grid').innerHTML = `<div class="error">${escHtml(t('errorApi'))}${escHtml(lastData.error)}</div>`;
+                return;
+            }
+            renderStats(lastData.account);
+            const grid = document.getElementById('grid');
+            if (!lastData.positions || lastData.positions.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty">
+                        <div class="glyph">📭</div>
+                        <div class="title">${escHtml(t('emptyTitle'))}</div>
+                        <div class="sub">${escHtml(t('emptySub'))}</div>
+                    </div>`;
+            } else {
+                grid.innerHTML = lastData.positions.map(renderCard).join('');
+            }
+            document.getElementById('count').textContent = (lastData.positions || []).length;
+        }
+
+        async function fetchPositions() {
+            if (!currentUser) return;
+            try {
+                const resp = await fetch('/api/positions?user=' + encodeURIComponent(currentUser), { cache: 'no-store' });
+                const data = await resp.json();
+                lastData = data;
+                if (data.error) {
+                    document.getElementById('grid').innerHTML = `<div class="error">${escHtml(t('errorApi'))}${escHtml(data.error)}</div>`;
+                    return;
+                }
+                renderStats(data.account);
+                const grid = document.getElementById('grid');
+                if (!data.positions || data.positions.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty">
+                            <div class="glyph">📭</div>
+                            <div class="title">${escHtml(t('emptyTitle'))}</div>
+                            <div class="sub">${escHtml(t('emptySub'))}</div>
+                        </div>`;
+                } else {
+                    grid.innerHTML = data.positions.map(renderCard).join('');
+                }
+                document.getElementById('count').textContent = (data.positions || []).length;
+            } catch (e) {
+                document.getElementById('grid').innerHTML = `<div class="error">${escHtml(t('errorPrefix'))}${escHtml(e.message)}</div>`;
+            }
+        }
+
+        // ===== 盈亏图表 =====
+        const CHART_MAX_SAMPLES = 1440; // API 请求上限，避免响应过大
+
+        let lastAccount = null; // 缓存实时账户数据，用于盈亏计算
+
+        function updateChartSummary(acc) {
+            if (!acc || acc.initialBalance == null || acc.totalMarginBalance == null) return;
+            lastAccount = acc;
+            const pnl = acc.totalMarginBalance - acc.initialBalance;
+            const pnlPct = acc.initialBalance > 0 ? (pnl / acc.initialBalance * 100) : 0;
+            const summary = document.getElementById('chartSummary');
+            const sign = pnl >= 0 ? '+' : '';
+            summary.textContent = `${sign}${pnl.toFixed(2)} USDT (${sign}${pnlPct.toFixed(2)}%)`;
+            summary.className = 'chart-summary ' + (pnl >= 0 ? 'up' : 'down');
+        }
+        async function fetchChart() {
+            if (!currentUser) return;
+            try {
+                const resp = await fetch('/api/balance-history?user=' + encodeURIComponent(currentUser) + '&samples=' + CHART_MAX_SAMPLES, { cache: 'no-store' });
+                const data = await resp.json();
+                if (!data || !data.history || data.history.length === 0) return;
+                renderChart(data.history, data.initial_balance);
+            } catch (e) {
+                // 静默失败，图表区域保持原样
+            }
+        }
+
+        // LTTB 降采样：保留曲线视觉形态（起点、拐点、终点）
+        function lttb(data, threshold) {
+            if (data.length <= threshold) return data;
+            const result = [];
+            const bucketSize = (data.length - 2) / (threshold - 2);
+            result.push(data[0]); // 始终保留起点
+            let prevIdx = 0;
+            for (let i = 0; i < threshold - 2; i++) {
+                // 钳制上界，避免最后一个 bucket 越界访问 data[data.length]
+                const bucketStart = Math.min(Math.floor((i + 0) * bucketSize) + 1, data.length - 1);
+                const bucketEnd   = Math.min(Math.floor((i + 1) * bucketSize) + 1, data.length);
+                const nextBucketStart = Math.min(Math.floor((i + 1) * bucketSize) + 1, data.length - 1);
+                const nextBucketEnd   = Math.min(Math.floor((i + 2) * bucketSize) + 1, data.length);
+                // 下一桶的平均点
+                let avgX = 0, avgY = 0;
+                const nextCount = Math.max(1, nextBucketEnd - nextBucketStart);
+                for (let j = nextBucketStart; j < nextBucketEnd; j++) {
+                    avgX += j; avgY += data[j].balance;
+                }
+                avgX /= nextCount; avgY /= nextCount;
+                // 在当前桶中找最大三角形面积的点
+                let maxArea = -1, maxIdx = bucketStart;
+                const Ax = prevIdx, Ay = data[prevIdx].balance;
+                const Cx = avgX, Cy = avgY;
+                for (let j = bucketStart; j < bucketEnd; j++) {
+                    const Bx = j, By = data[j].balance;
+                    const area = Math.abs((Ax - Cx) * (By - Ay) - (Ax - Bx) * (Cy - Ay));
+                    if (area > maxArea) { maxArea = area; maxIdx = j; }
+                }
+                result.push(data[maxIdx]);
+                prevIdx = maxIdx;
+            }
+            result.push(data[data.length - 1]); // 始终保留终点
+            return result;
+        }
+
+        function renderChart(history, initialBalance) {
+            const W = 780, H = 240, PAD_T = 25, PAD_B = 35, PAD_L = 60, PAD_R = 10;
+            const plotW = W - PAD_L - PAD_R;
+            const plotH = H - PAD_T - PAD_B;
+            const svg = document.getElementById('chartSvg');
+
+            // LTTB 降采样到 SVG 可视分辨率，保形
+            const plotData = lttb(history, Math.min(plotW, history.length));
+
+            const balances = plotData.map(h => h.balance);
+            const times = plotData.map(h => h.time);
+            const minVal = Math.min(...balances);
+            const maxVal = Math.max(...balances);
+
+            // 确定 Y 轴范围：以初始余额为中心，上下留余量
+            const ib = initialBalance || balances[0];
+            const top = Math.max(maxVal, ib * 1.05);
+            const bottom = Math.min(minVal, ib * 0.92);
+            const range = top - bottom || 1;
+
+            function x(i) { return PAD_L + (i / Math.max(plotData.length - 1, 1)) * plotW; }
+            function y(v) { return PAD_T + plotH - ((v - bottom) / range) * plotH; }
+
+            // 构建分段路径：高于初始资金绿色，低于红色
+            const ibY = y(ib);
+            let greenLine = '', redLine = '', greenArea = '', redArea = '';
+
+            // 找到与初始资金线的交点
+            function findCross(i, j) {
+                const v1 = balances[i], v2 = balances[j];
+                if (Math.abs(v2 - v1) < 1e-12) return null;
+                const t = (ib - v1) / (v2 - v1);
+                if (t <= 0 || t >= 1) return null;
+                return { cx: x(i) + t * (x(j) - x(i)), cy: ibY };
+            }
+
+            // 添加线段和区域段
+            function startSeg(i) {
+                const xi = x(i), yi = y(balances[i]);
+                const above = balances[i] >= ib;
+                return { above, line: `M ${xi} ${yi}`, area: `M ${xi} ${ibY} L ${xi} ${yi}`, points: [[xi, yi, i]] };
+            }
+
+            let seg = startSeg(0);
+
+            for (let i = 1; i < plotData.length; i++) {
+                const xi = x(i), yi = y(balances[i]);
+                const above = balances[i] >= ib;
+
+                if (above === seg.above) {
+                    // 同侧，继续延伸
+                    seg.line += ` L ${xi} ${yi}`;
+                    seg.area += ` L ${xi} ${yi}`;
+                    seg.points.push([xi, yi, i]);
+                } else {
+                    // 跨过初始资金线，找交点分段
+                    const cr = findCross(i - 1, i);
+                    if (cr) {
+                        seg.line += ` L ${cr.cx} ${cr.cy}`;
+                        seg.area += ` L ${cr.cx} ${cr.cy}`;
+                    }
+                    // 闭合当前 area
+                    seg.area += ` L ${seg.points[seg.points.length - 1][0]} ${ibY} Z`;
+                    // 归档
+                    if (seg.above) { greenLine += seg.line; greenArea += seg.area; }
+                    else            { redLine   += seg.line; redArea   += seg.area; }
+                    // 开始新段
+                    if (cr) {
+                        seg = { above: above, line: `M ${cr.cx} ${cr.cy}`, area: `M ${cr.cx} ${ibY} L ${cr.cx} ${cr.cy}`, points: [[cr.cx, cr.cy, -1]] };
+                    } else {
+                        seg = startSeg(i);
+                    }
+                }
+            }
+            // 收尾最后一个段
+            seg.area += ` L ${seg.points[seg.points.length - 1][0]} ${ibY} Z`;
+            if (seg.above) { greenLine += seg.line; greenArea += seg.area; }
+            else           { redLine   += seg.line; redArea   += seg.area; }
+
+            // 最后一个点的圆点
+            const lastIdx = plotData.length - 1;
+            const lx = x(lastIdx), ly = y(balances[lastIdx]);
+            const dotColor = balances[lastIdx] >= ib ? '#22c55e' : '#ef4444';
+
+            // 网格线
+            let gridLines = '';
+            for (let i = 0; i <= 4; i++) {
+                const gy = PAD_T + (i / 4) * plotH;
+                const gval = top - (i / 4) * range;
+                gridLines += `<line x1="${PAD_L}" x2="${PAD_L + plotW}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}" class="chart-grid-line"/>`;
+                gridLines += `<text x="${PAD_L - 4}" y="${gy.toFixed(1) + 3}" text-anchor="end" font-size="9" fill="#6b7280">${gval.toFixed(2)}</text>`;
+            }
+
+            // 时间轴标签：不超过 8 个，最后一个单独处理（右对齐）；保证最小像素间距避免重叠
+            // 当时间标签跨越新一天时，在时间上面显示日期（MM-DD）
+            let timeLabels = '', dateLabels = '';
+            const minLabelGap = 60; // 最小像素间距
+            const lastPx = PAD_L + plotW;
+            const lastShowTime = history[history.length - 1].time;
+            const lastShort = history.length > 1440 ? lastShowTime.slice(5, 16) : lastShowTime.slice(-8);
+            const lastDate = lastShowTime.slice(5, 10);
+
+            const labelCount = Math.min(8, history.length);
+            const labelStep = Math.max(1, Math.floor((history.length - 1) / (labelCount - 1)));
+            let prevPx = -Infinity;
+            let prevDate = '';
+            for (let i = 0; i < history.length - 1; i += labelStep) {
+                const px = PAD_L + (i / Math.max(history.length - 1, 1)) * plotW;
+                // 与上一个标签太近 → 跳过；与最后一个标签太近 → 跳过
+                if (px - prevPx < minLabelGap) continue;
+                if (lastPx - px < minLabelGap) continue;
+                const showTime = history[i].time;
+                const short = history.length > 1440 ? showTime.slice(5, 16) : showTime.slice(-8);
+                const datePart = showTime.slice(5, 10);
+                if (datePart !== prevDate) {
+                    dateLabels += `<text x="${px.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="9" fill="#818184" font-weight="600">${datePart}</text>`;
+                    prevDate = datePart;
+                }
+                timeLabels += `<text x="${px.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#6b7280">${short}</text>`;
+                prevPx = px;
+            }
+            // 最后一个时间标签：如果日期不同也加日期
+            if (lastDate !== prevDate) {
+                dateLabels += `<text x="${lastPx}" y="${H - 18}" text-anchor="end" font-size="9" fill="#818184" font-weight="600">${lastDate}</text>`;
+            }
+            // 最后一个时间标签（右对齐避免溢出）
+            timeLabels += `<text x="${lastPx}" y="${H - 6}" text-anchor="end" font-size="9" fill="#6b7280">${lastShort}</text>`;
+
+            // 盈亏摘要（由 updateChartSummary 实时更新，此处不重复计算）
+
+            // 线颜色
+            const GREEN = '#22c55e', RED = '#ef4444';
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="chartGradGreen" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${GREEN}" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="${GREEN}" stop-opacity="0.02"/>
+                    </linearGradient>
+                    <linearGradient id="chartGradRed" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="${RED}" stop-opacity="0.02"/>
+                        <stop offset="100%" stop-color="${RED}" stop-opacity="0.25"/>
+                    </linearGradient>
+                </defs>
+                ${gridLines}
+                <line x1="${PAD_L}" x2="${PAD_L + plotW}" y1="${ibY.toFixed(1)}" y2="${ibY.toFixed(1)}" class="chart-zero-line"/>
+                <text x="${PAD_L + plotW}" y="${ibY.toFixed(1) - 4}" text-anchor="end" font-size="9" fill="#818184">初始資金: ${ib.toFixed(2)}</text>
+                ${greenArea ? `<path d="${greenArea}" fill="url(#chartGradGreen)"/>` : ''}
+                ${redArea   ? `<path d="${redArea}"   fill="url(#chartGradRed)"/>`   : ''}
+                ${greenLine ? `<path d="${greenLine}" stroke="${GREEN}" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+                ${redLine   ? `<path d="${redLine}"   stroke="${RED}"   fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+                <circle cx="${lx}" cy="${ly}" r="4" fill="#fff" stroke="${dotColor}" stroke-width="2.5"/>
+                ${dateLabels}
+                ${timeLabels}
+            `;
+        }
+
+        function openContact() { document.getElementById('contactModal').classList.remove('hidden'); }
+        function closeContact() { document.getElementById('contactModal').classList.add('hidden'); }
+        function openPlans() { document.getElementById('plansModal').classList.remove('hidden'); }
+        function closePlans() { document.getElementById('plansModal').classList.add('hidden'); }
+        function switchPlanTab(name) {
+            document.querySelectorAll('#plansModal .plans-tab').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-plan-tab') === name);
+            });
+            document.querySelectorAll('#plansModal .plan-pane').forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-plan-pane') === name);
+            });
+        }
+        // 点击遮罩层关闭弹窗
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.add('hidden');
+            });
+        });
+        // ESC 关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal-overlay').forEach(o => o.classList.add('hidden'));
+        });
+        function copyContact(text, type) {
+            navigator.clipboard.writeText(text).then(() => {
+                const t = document.createElement('div'); t.className = 'toast';
+                t.textContent = (type==='wechat' ? (I18N[currentLang]?.contact?.copiedWechat || 'Copied: ') : (I18N[currentLang]?.contact?.copied || 'Copied: ')) + text;
+                document.body.appendChild(t);
+                setTimeout(() => t.remove(), 2000);
+            }).catch(() => alert(text));
+        }
+
+        // ========== 用户切换器 ==========
+        let currentUser = null;    // 用户名（用于 API 调用）
+        let currentSlug = null;    // 拼音 slug（用于 URL）
+        let userList = [];         // [{name, slug}]
+        let slugToName = {};       // slug → name
+
+        function getCurrentUserFromURL() {
+            const q = window.location.search.slice(1);
+            if (!q) return null;
+            return decodeURIComponent(q);
+        }
+
+        async function fetchUsers() {
+            try {
+                const resp = await fetch('/api/users', { cache: 'no-store' });
+                const data = await resp.json();
+                userList = data.users || [];
+                if (userList.length === 0) return;
+
+                // 构建 slug → name 映射
+                slugToName = {};
+                userList.forEach(u => { slugToName[u.slug] = u.name; });
+
+                // 从 URL 确定当前用户（按 slug 匹配）
+                let urlSlug = getCurrentUserFromURL();
+                let entry;
+                if (urlSlug && slugToName[urlSlug]) {
+                    entry = userList.find(u => u.slug === urlSlug);
+                }
+                if (!entry) {
+                    entry = userList[0]; // 默认第一个
+                    history.replaceState(null, '', '?' + encodeURIComponent(entry.slug));
+                }
+                currentUser = entry.name;
+                currentSlug = entry.slug;
+
+                renderUserSwitcher();
+            } catch (e) {
+                // 静默失败
+            }
+        }
+
+        function renderUserSwitcher() {
+            if (userList.length <= 1) {
+                document.getElementById('liveSwitcherWrap').style.display = 'none';
+                return;
+            }
+            const container = document.getElementById('liveSwitcher');
+            container.innerHTML = userList.map(u => {
+                const active = u.slug === currentSlug;
+                return `<a class="live-btn${active ? ' active' : ''}" href="?${encodeURIComponent(u.slug)}" data-slug="${escHtml(u.slug)}">${escHtml(u.name)}</a>`;
+            }).join('');
+            document.getElementById('liveSwitcherWrap').style.display = 'flex';
+        }
+
+        function switchUser(slug) {
+            if (slug === currentSlug) return;
+            const name = slugToName[slug];
+            if (!name) return;
+            currentUser = name;
+            currentSlug = slug;
+            lastData = null;
+            lastAccount = null;
+            history.replaceState(null, '', '?' + encodeURIComponent(slug));
+            // 更新切换器高亮
+            document.querySelectorAll('#liveSwitcher .live-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.slug === slug);
+            });
+            // 清空图表和网格
+            document.getElementById('grid').innerHTML = '';
+            document.getElementById('chartSvg').innerHTML = '';
+            // 重新拉取数据
+            fetchPositions();
+            fetchChart();
+        }
+
+        // ========== 初始化 ==========
+        // 语言切换
+        document.getElementById('langSwitcher').addEventListener('click', (e) => {
+            const btn = e.target.closest('.lang-btn');
+            if (!btn) return;
+            const lang = btn.dataset.lang;
+            if (!I18N[lang] || lang === currentLang) return;
+            currentLang = lang;
+            applyI18n();
+            renderFromCache();
+        });
+
+        // 用户切换器点击事件
+        document.getElementById('liveSwitcher').addEventListener('click', (e) => {
+            e.preventDefault();
+            const btn = e.target.closest('.live-btn');
+            if (!btn) return;
+            switchUser(btn.dataset.slug);
+        });
+
+        // 浏览器前进/后退按钮
+        window.addEventListener('popstate', () => {
+            const slug = getCurrentUserFromURL();
+            if (slug && slug !== currentSlug) {
+                switchUser(slug);
+            }
+        });
+
+        // 初始化
+        applyI18n();
+        (async () => {
+            await fetchUsers();
+            if (currentUser) {
+                fetchPositions();
+                fetchChart();
+                setInterval(fetchPositions, REFRESH_INTERVAL);
+                setInterval(fetchChart, 60000);
+            } else {
+                document.getElementById('grid').innerHTML = `<div class="error">${escHtml(t('errorApi'))}没有可用的用户配置</div>`;
+            }
+        })();
+    </script>
+</body>
+</html>
