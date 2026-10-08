@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EMA200 回测查看器</title>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei",system-ui,sans-serif; background:#0e1117; color:#e6e6e6; }
+  #topbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 16px;
+            background:#161b22; border-bottom:1px solid #2d333b; position:sticky; top:0; z-index:10; }
+  #topbar h1 { font-size:16px; margin:0 8px 0 0; color:#58a6ff; }
+  label.sel { font-size:13px; color:#8b949e; }
+  select, input[list] { background:#0d1117; color:#e6e6e6; border:1px solid #30363d; border-radius:6px;
+            padding:5px 8px; font-size:13px; max-width:220px; }
+  button { background:#21262d; color:#e6e6e6; border:1px solid #30363d; border-radius:6px;
+            padding:5px 10px; font-size:13px; cursor:pointer; }
+  button:hover { background:#30363d; }
+  #stats { display:flex; gap:14px; margin-left:auto; flex-wrap:wrap; font-size:13px; }
+  .stat .k { color:#8b949e; margin-right:4px; }
+  .stat .v { font-weight:600; }
+  .pos { color:#3fb950; } .neg { color:#f85149; }
+  #chartwrap { padding:8px 12px 0 12px; }
+  #chart { width:100%; height:70vh; }
+  #chart2 { width:100%; height:20vh; margin-top:6px; }
+  #legend { font-size:12px; color:#8b949e; padding:4px 12px; }
+  #legend b { color:#58a6ff; }
+  .hint { font-size:12px; color:#8b949e; padding:4px 12px 8px; }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <h1>EMA200 回测</h1>
+  <label class="sel">周期
+    <select id="tf"></select>
+  </label>
+  <label class="sel">币种
+    <input id="coin" list="coinlist" placeholder="输入/选择币种" autocomplete="off"/>
+    <datalist id="coinlist"></datalist>
+  </label>
+  <button id="btnPrev">◀</button>
+  <button id="btnNext">▶</button>
+  <button id="btnReset">重置视图</button>
+  <button id="btnZoomIn">＋放大</button>
+  <button id="btnZoomOut">－缩小</button>
+  <div id="stats"></div>
+</div>
+<div id="legend"></div>
+<div class="hint">滚轮放大缩小 · 拖动平移 · 切换币/周期自动加载 · 绿色下方=开多/平空，红色上方=开空/平多</div>
+<div id="chartwrap"><div id="chart"></div><div id="chart2"></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let chart, series, emaSeries, equityChart, equitySeries;
+let current = { tf:"15m", sym:"TUTUSDT" };
+let coinsSort = [];   // 当前周期排序后的币列表
+
+const fmt = (v, d=6) => {
+  if (v==null || isNaN(v)) return "-";
+  return v.toLocaleString("en-US",{minimumFractionDigits:d, maximumFractionDigits:d});
+};
+
+function color(v){ return (v!==undefined && v<0) ? " neg":" pos"; }
+
+async function loadTfs(){
+  const r = await fetch("/api/tfs").then(x=>x.json());
+  const sel = $("#tf");
+  sel.innerHTML = r.tfs.map(t=>`<option value="${t}" ${t==="15m"?"selected":""}>${t}</option>`).join("");
+  sel.onchange = ()=> loadCoins();
+  await loadCoins();
+}
+
+async function loadCoins(){
+  const tf = $("#tf").value;
+  const r = await fetch(`/api/coins?tf=${tf}`).then(x=>x.json());
+  coinsSort = r.coins;
+  $("#coinlist").innerHTML = r.coins.map(c=>`<option value="${c.coin}">`).join("");
+  // 默认选中第一个
+  $("#coin").value = r.coins.length ? r.coins[0].coin : "";
+  await loadData();
+  renderStats(r.coins[0]);
+}
+
+function renderStats(meta){
+  const s = meta;
+  const html = `
+    <span class="stat"><span class="k">净利</span><span class="v ${s.net<0?'neg':'pos'}">${s.net.toFixed(2)}%</span></span>
+    <span class="stat"><span class="k">胜率</span><span class="v">${(s.winrate||0).toFixed(1)}%</span></span>
+    <span class="stat"><span class="k">笔数</span><span class="v">${s.trades}</span></span>
+    <span class="stat"><span class="k">盈利/亏损</span><span class="v">${s.win}/${s.loss}</span></span>`;
+  $("#stats").innerHTML = html;
+}
+
+function initCharts(){
+  const opt = {
+    layout:{ background:{type:"solid",color:"#0e1117"}, textColor:"#e6e6e6" },
+    grid:{ vertLines:{color:"#1c2128"}, horzLines:{color:"#1c2128"} },
+    rightPriceScale:{ borderColor:"#2d333b" },
+    timeScale:{ borderColor:"#2d333b", timeVisible:true, secondsVisible:false, rightOffset:2 },
+    crosshair:{ mode:0 },
+    localization:{ priceFormatter:(p)=>p>=1000||p<0.01? p.toFixed(6): p.toFixed(4) },
+  };
+  chart = LightweightCharts.createChart($("#chart"), {...opt, height: window.innerHeight*0.70});
+  series = chart.addCandlestickSeries({
+    upColor:"#3fb950", downColor:"#f85149", borderUpColor:"#3fb950", borderDownColor:"#f85149",
+    wickUpColor:"#3fb950", wickDownColor:"#f85149",
+  });
+  emaSeries = chart.addLineSeries({ color:"#f0b429", lineWidth:2, priceLineVisible:false, crosshairMarkerVisible:false });
+  equityChart = LightweightCharts.createChart($("#chart2"), {...opt, height: window.innerHeight*0.20, rightPriceScale:{scaleMargins:{top:0.2,bottom:0.2}}});
+  equitySeries = equityChart.addLineSeries({ color:"#58a6ff", lineWidth:1, priceLineVisible:false });
+  equitySeries.createPriceLine({ price:0, color:"#8b949e", lineWidth:1, lineStyle:2, axisLabelVisible:false });
+  chart.timeScale().fitContent();
+}
+
+async function loadData(){
+  const tf = $("#tf").value, sym = $("#coin").value.trim();
+  if(!sym) return;
+  current = { tf, sym };
+  const r = await fetch(`/api/data?tf=${tf}&sym=${sym}`).then(x=>x.json());
+  series.setData(r.ohlc);
+
+  // EMA200
+  emaSeries.setData(r.ema200);
+
+  // 交易标注
+  const markers = r.markers.map(m=>{
+    const isExit = m.type==="exit";
+    const isLong = m.side==="L";
+    let position = "belowBar", shape="arrowUp", color="#3fb950", text = isExit?(isLong?"平多":"平空"):(isLong?"开多":"开空");
+    if(!isLong) { position="aboveBar"; shape="arrowDown"; color="#f85149"; }
+    if(isExit){ shape="circle"; if(isLong){position="aboveBar";} else {position="belowBar";} text = `${text} ${m.ret>=0?'+':''}${m.ret.toFixed(1)}%`; }
+    return { time:m.time, position, color, shape, text };
+  });
+  series.setMarkers(markers);
+
+  // 累计收益
+  equitySeries.setData(r.equity);
+
+  // 图例
+  const s = r.stats;
+  $("#legend").innerHTML = `<b>${r.sym} ${r.tf}</b> &nbsp;止损${(r.sl*100).toFixed(0)}% / 止盈${(r.tp*100).toFixed(0)}% &nbsp;`+
+    `净利 <span class="${s.net<0?'neg':'pos'}">${s.net.toFixed(2)}%</span> &nbsp;胜率 ${s.winrate.toFixed(1)}% &nbsp;笔数 ${s.trades} &nbsp;`+
+    `盈亏比 ${s.profit_factor==Infinity?'∞':s.profit_factor} &nbsp;最大回撤 ${s.max_dd.toFixed(2)}%`;
+  chart.timeScale().fitContent();
+  renderStats({net:s.net, winrate:s.winrate, trades:s.trades, win:s.win, loss:s.loss});
+}
+
+// 切换币种
+async function switchCoin(delta){
+  const idx = coinsSort.findIndex(c=>c.coin===$("#coin").value);
+  const ni = (idx + delta + coinsSort.length) % coinsSort.length;
+  $("#coin").value = coinsSort[ni].coin;
+  await loadData();
+}
+$("#coin").addEventListener("change", loadData);
+$("#coin").addEventListener("keydown", e=>{ if(e.key==="Enter") loadData(); });
+$("#btnPrev").onclick = ()=> switchCoin(-1);
+$("#btnNext").onclick = ()=> switchCoin(1);
+$("#btnReset").onclick = ()=> chart.timeScale().fitContent();
+$("#btnZoomIn").onclick = ()=> chart.timeScale().zoomIn();
+$("#btnZoomOut").onclick = ()=> chart.timeScale().zoomOut();
+
+window.addEventListener("resize", ()=>{
+  chart.applyOptions({height: window.innerHeight*0.70});
+  equityChart.applyOptions({height: window.innerHeight*0.20});
+});
+
+initCharts();
+loadTfs();
+</script>
+</body>
+</html>

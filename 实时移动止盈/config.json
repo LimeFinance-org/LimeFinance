@@ -1,8 +1,0 @@
-{
-  "api_key": "dhKsWKZxMHdJbzUVUGFeqIYIq1O5yLacFGN7N9t54dYyeMJDI2nGwhBigGm3vbxc",
-  "secret_key": "2la1vavqFzUvdd8DUnhFp1HdLxyDsxjnDdHGqB7hf1AO81HFtKivS8uw1F6ivjeH",
-  "activate_profit_pct": 3,
-  "callback_rate_pct": 1,
-  "stop_loss_pct": 10,
-  "base_url": "https://fapi.binance.com"
-}

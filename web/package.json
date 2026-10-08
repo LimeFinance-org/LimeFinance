@@ -1,0 +1,10 @@
+{
+  "name": "limesite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "pinyin-pro": "^3.29.1"
+  }
+}

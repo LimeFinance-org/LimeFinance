@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "FOMO 监控跟单",
+  "version": "0.3.0",
+  "minimum_chrome_version": "120",
+  "description": "FOMO侧边栏监控与GMGN跟单：新买入、比例/固定金额、多链钱包余额、Telegram及本地日志。",
+  "permissions": ["sidePanel", "storage", "alarms", "webRequest", "downloads"],
+  "host_permissions": ["https://fomo.family/*", "https://prod-api.fomo.family/*", "https://api.telegram.org/*", "https://openapi.gmgn.ai/*", "https://api.mainnet-beta.solana.com/*"],
+  "icons": {"16": "assets/lime-logo.png", "32": "assets/lime-logo.png", "48": "assets/lime-logo.png", "128": "assets/lime-logo.png"},
+  "action": {"default_title": "打开 FOMO 监控跟单", "default_icon": {"16": "assets/lime-logo.png", "32": "assets/lime-logo.png"}},
+  "side_panel": {"default_path": "panel.html"},
+  "background": {"service_worker": "background.js", "type": "module"}
+}

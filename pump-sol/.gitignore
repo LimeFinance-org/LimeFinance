@@ -1,0 +1,14 @@
+node_modules/
+
+# Local wallet/configuration material
+config.local.json
+.env
+*.key
+*.pem
+*.json.key
+
+# Local output
+reports/
+*.log
+monitor-startup-error.log
+monitor-state.json

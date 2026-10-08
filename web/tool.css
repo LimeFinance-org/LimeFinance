@@ -1,0 +1,14 @@
+.tool-header { background: var(--forest); color: white; padding: 22px 0; }
+.tool-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.tool-header nav { display: flex; gap: 28px; font-weight: 700; }
+.tool-header a[aria-current] { color: var(--lime); }
+.tool-main { max-width: 880px; }
+.tool-card { margin-top: 36px; padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.tool-card h2 { margin: 0 0 24px; font-size: 22px; }
+.tool-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tool-fields label { display: grid; gap: 8px; font-weight: 600; }
+.tool-fields input { width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+.tool-fields input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tool-note { color: var(--muted); font-size: 14px; margin: 24px 0; }
+.tool-status { margin: 20px 0 0; color: var(--teal); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .tool-fields { grid-template-columns: 1fr; } .tool-card { padding: 22px; } .tool-header-inner { flex-wrap: wrap; } .tool-header nav { gap: 20px; } }

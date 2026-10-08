@@ -1,0 +1,128 @@
+/* Lime controls on a pure white background with translucent white glass. */
+:root {
+  --lime: #99d83e;
+  --lime-light: #c1f15d;
+  --ink: #293326;
+  --muted: #687262;
+  --accent-ink: #446d22;
+  --line: #ffffffed;
+  color: var(--ink);
+  accent-color: #79ad2c;
+  scrollbar-color: #cdd9bf #ffffff;
+}
+body {
+  background: #fff;
+}
+::selection { background: #c1f15d66; color: #293326; }
+.topbar {
+  background: #fffffff2;
+  border: 1px solid #fffffff2;
+  box-shadow: 0 3px 16px #314b1410, inset 0 1px 0 #fff;
+  backdrop-filter: blur(22px) saturate(145%);
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.brand { gap: 6px; }
+.brand-logo { width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; }
+.brand > strong { letter-spacing: -.5px; }
+.section-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; font: inherit; font-weight: 600; white-space: nowrap; }
+.section-toggle svg { flex: 0 0 12px; }
+.section-toggle[aria-expanded=false] svg { transform: rotate(-90deg); }
+.session-times { color: #687262; }
+.glass {
+  background: linear-gradient(135deg, #ffffffed, #ffffffc7);
+  border: 1px solid #fffffff2;
+  box-shadow: 0 4px 18px #3048140c, 0 0 0 1px #e8ede280, inset 0 1px 0 #fff;
+  backdrop-filter: blur(24px) saturate(145%);
+}
+button {
+  background: linear-gradient(160deg, #fff, #fbfdf8dc);
+  color: #475c37;
+  border-color: #e2ead8;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px #3a511207;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
+}
+button:hover:not(:disabled) { background: #f5faed; border-color: #c6dfaa; }
+button:active:not(:disabled) { box-shadow: inset 0 1px 3px #47681418; }
+button:focus-visible, input:focus-visible, select:focus-visible, .headline-scroll:focus-visible, summary:focus-visible {
+  outline: 2px solid #76a635;
+  outline-offset: 2px;
+}
+.primary {
+  color: #2b4517;
+  background: linear-gradient(145deg, #d2f88c, var(--lime-light) 56%, #a9e14c);
+  border-color: #a1d250;
+  box-shadow: inset 0 1px 0 #f0ffcd, 0 3px 9px #90bf3626;
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) { background: linear-gradient(145deg, #d9fb9f, #b9ee57); border-color: #8fbe40; }
+button.stop { color: #a55347; background: #fff8f5e6; border-color: #eedbd2; }
+button.stop:hover:not(:disabled) { background: #fff0e9; border-color: #e2bdb2; }
+button:disabled { opacity: .42; box-shadow: none; }
+.pill { color: #527135; background: #f5faedbd; border-color: #e5eed9; }
+.navigation {
+  background: #fff;
+  border: 1px solid #e8edde;
+  box-shadow: inset 0 1px 3px #56762508;
+  backdrop-filter: blur(18px);
+}
+/* Full pill rounding, including compact token-view and icon controls. */
+:root button, :root .navigation, :root .navigation button {
+  border-radius: 9999px;
+}
+.navigation button { color: #68775b; box-shadow: none; }
+.navigation .active {
+  color: #3f661d;
+  background: linear-gradient(150deg, #fff, #f3fadd);
+  border-color: #dceabf;
+  box-shadow: 0 2px 6px #52701b12, inset 0 1px 0 #fff;
+  font-weight: 600;
+}
+input:not([type=checkbox]), select {
+  background: #ffffffd9;
+  border-color: #e0e7d8;
+  box-shadow: inset 0 1px 3px #43572806;
+}
+input::placeholder { color: #89907f; }
+.profile, .position, .signal, .log { border-bottom-color: #e6ecde; }
+.avatar { background: linear-gradient(145deg, #f5fbeb, #dfefc1); color: #52792b; box-shadow: inset 0 0 0 1px #d7e7c080; }
+.headline .owner-avatar { width: 18px; height: 18px; flex: 0 0 18px; font-size: 9px; }
+.headline-scroll { gap: 5px; min-height: 25px; }
+.headline-action { flex: 0 0 auto; font-size: 12px; white-space: nowrap; }
+.address-line .address { color: #4e7828; background: transparent; border: 0; box-shadow: none; display: flex; align-items: baseline; gap: 0; }
+.address-line .address:hover:not(:disabled) { color: #355713; background: #eef7de7a; }
+.chain-prefix { flex: 0 0 auto; font-weight: 600; color: #526b3c; }
+.address-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.token-view { background: #ffffffc7; color: #53782f; border-color: #e3ecd8; }
+.buy { color: #437b25; }
+.swap-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sell, .error, .log.ERROR { color: #b45044; }
+.log.WARN, .session-warning.waiting { color: #98702e; }
+.session-light.ready { background: #76b72b; }
+@keyframes session-breathe {
+  0%, 100% { box-shadow: 0 0 0 2px #99d83e20; opacity: .8; }
+  50% { box-shadow: 0 0 0 5px #99d83e35; opacity: 1; }
+}
+#notice { color: #435e2a; border-color: #d8e8bd; background: #f6fbedf5; box-shadow: 0 3px 12px #5771220d; }
+footer, .empty { color: #77816e; }
+@media(max-width:340px) {
+  .brand { gap: 4px; }
+  .brand-logo { width: 21px; height: 21px; flex-basis: 21px; }
+  .topbar { padding-left: 3px; padding-right: 3px; }
+}
+@media(prefers-reduced-motion:reduce) { button { transition: none; } }
+.telegram-push-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.telegram-push-row > .telegram-enabled { flex: 0 0 auto; margin: 8px 0; }
+.telegram-chain-filter { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.telegram-chain-option { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; padding: 3px; border: 1px solid #e2ead8; border-radius: 9999px; background: #fff; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.telegram-chain-option input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.telegram-chain-option img { width: 24px; height: 24px; display: block; object-fit: contain; }
+.telegram-chain-option input:not(:checked) + img { opacity: .32; filter: grayscale(.7); }
+.telegram-chain-option:has(input:checked) { border-color: #79ad2c; background: #f6fbe9; box-shadow: 0 0 0 2px #79ad2c66, 0 3px 8px #79ad2c26; }
+.telegram-chain-option:focus-within { outline: 2px solid #76a635; outline-offset: 2px; }
+@media(max-width:340px) {
+  .telegram-push-row { gap: 6px; }
+  .telegram-chain-filter { gap: 3px; }
+  .telegram-chain-option { width: 31px; height: 31px; padding: 2px; }
+  .telegram-chain-option img { width: 22px; height: 22px; }
+}

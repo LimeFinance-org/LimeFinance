@@ -1,0 +1,41 @@
+{
+  "framework": null,
+  "git": {
+    "deploymentEnabled": true
+  },
+  "rewrites": [
+    {
+      "source": "/api/positions",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/balance-history",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/users",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/asset-logo",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/asset-logo-img",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "static/**"
+    }
+  },
+  "regions": [
+    "hnd1"
+  ]
+}

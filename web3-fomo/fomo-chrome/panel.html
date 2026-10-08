@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOMO 监控跟单</title><link rel="icon" href="assets/lime-logo.png" type="image/png"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="gmgn-panel.css"></head>
+<body>
+  <header class="topbar"><div class="header-row"><div class="brand"><img class="brand-logo" src="assets/lime-logo.png" width="24" height="24" alt="Lime"><strong>FOMO 监控跟单</strong><span id="session-light" class="session-light waiting" role="img" aria-label="等待网页登录" title="等待网页登录"></span></div><div class="header-tools"><span id="run-state" class="pill">未运行</span><button id="run-toggle" class="primary" type="button" disabled>开始</button><button id="settings-toggle" class="icon-button" type="button" title="设置" aria-label="设置" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button></div></div><div id="session-times" class="session-times muted" title="北京时间；刷新页面会重新读取凭证，只有网页换发新Token后到期时间才会变化。"><span id="session-captured">最近读取：--</span><span id="session-expires">到期：--</span></div><small id="session-warning" class="session-warning" hidden></small></header>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div class="navigation"><button class="active" data-view="monitor">监控</button><button data-view="signals">信号</button><button data-view="orders">跟单</button></div>
+  <p id="retry-state" class="muted" role="status" hidden></p>
+  <section id="settings" class="glass" hidden><h3>监控设置</h3><details class="session-settings"><summary>网页登录与刷新</summary><p class="muted">在Chrome登录FOMO，无需粘贴Cookie或Token。每3分钟刷新选定FOMO标签页并读取当前凭证，不刷新Google登录页；到期时间以网页取得的新Token为准，不会每次刷新都延长。</p><div class="actions"><button data-command="open-fomo">打开FOMO</button><button data-command="select-fomo">使用当前页面</button><button data-command="refresh">刷新页面</button></div></details><form id="settings-form">
+    <label>交易请求间隔（秒）<input name="interval" type="number" min="1" max="60" value="3" required></label>
+    <details open><summary>Telegram 推送</summary><div class="telegram-push-row"><label class="check telegram-enabled"><input name="tgEnabled" type="checkbox">启用推送</label><div id="telegram-chain-filter" class="telegram-chain-filter" role="group" aria-label="Telegram 推送链筛选"></div></div><label>Bot Token<input name="tgToken" type="password" autocomplete="off"></label><button id="show-token" type="button">显示 / 隐藏密钥</button><label>群组ID<input name="tgChat" value="-1004446627093"></label><label>话题ID<input name="tgTopic" value="1369"></label><small>启用后只推送启动基线之后的新交易；超时结果未知时不自动重复发送。</small></details>
+    <button class="primary" type="submit">保存设置</button><small>保存在此Chrome扩展的本地存储。卸载会删除配置。</small>
+  </form></section>
+  <main>
+    <div id="monitor-view">
+      <section class="glass"><div class="section-head"><h3>监控主页</h3><span id="profile-count" class="pill">0</span></div><form id="add-form" class="add"><input id="profile-input" placeholder="粘贴FOMO主页链接或用户名" aria-label="主页链接" required><button type="submit" class="primary">添加</button></form><div id="profiles" class="profiles"></div></section>
+      <section class="glass"><div class="section-head"><h3><button id="toggle-positions" class="section-toggle" type="button" aria-expanded="true" aria-controls="positions-content" title="展开或收起最新持仓"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>最新持仓</button></h3><div class="quick-filter"><label class="check compact"><input id="quick-filter" type="checkbox" checked>过滤低价值</label><input id="quick-minimum" type="number" min="0" step="any" value="1000" aria-label="最低持仓价值（美元）" title="最低持仓价值（美元），修改后自动保存"><span class="muted">$</span></div></div><div id="positions-content"><p id="filter-summary" class="muted">最低1000美元 · 占比按各用户账户计算</p><div id="positions"></div></div></section>
+      <section class="glass"><div class="section-head"><h3>运行日志</h3><button data-command="export">导出</button></div><p id="log-summary" class="muted">本地最多5000条，界面显示最新100条</p><div class="log-tools"><select id="log-level" aria-label="日志级别"><option value="">全部级别</option><option value="ERROR">错误</option><option value="WARN">警告</option></select><button data-command="clear-logs">清空日志</button></div><div id="logs"></div></section>
+    </div>
+    <div id="signals-view" hidden><section class="glass"><div class="section-head"><h3>新交易信号</h3><div class="actions"><span class="pill">/swaps</span><button id="clear-events" type="button" data-command="clear-events" aria-label="清空新交易信号" title="仅清空本地新交易信号，不影响监控和最近历史交易" disabled>清空</button></div></div><small>仅FOMO买入/卖出；忽略转入、转出和站外交易。方向未明确先等待确认，首次请求不推送历史。</small><div id="events"></div></section><section class="glass"><h3>最近历史交易</h3><small>仅显示买入/卖出，保留API顺序；历史记录不推送。</small><div id="recent"></div></section></div>
+    <div id="orders-view" hidden>
+      <div class="navigation copy-tabs" aria-label="跟单平台"><button data-copy-view="gmgn" class="active" type="button">Gmgn</button><button data-copy-view="fomo" type="button">Fomo</button></div>
+      <div id="copy-gmgn">
+        <section class="glass">
+          <div class="section-head"><h3>我的钱包 <span class="muted">≈ <span id="gmgn-total">-- USDT</span></span></h3><div class="actions"><button id="gmgn-refresh" type="button">刷新余额</button><button id="gmgn-settings-toggle" class="icon-button" type="button" title="GMGN API 设置" aria-label="GMGN API 设置" aria-expanded="false" aria-controls="gmgn-settings">⚙</button></div></div>
+          <div id="gmgn-balances" class="chain-balances"></div>
+          <small id="gmgn-balance-note" class="copy-disclaimer error" hidden></small>
+          <details id="gmgn-wallet-details"><summary>钱包与资产明细</summary><div id="gmgn-wallet-list"></div></details>
+          <p id="gmgn-error" class="error" role="status" hidden></p>
+        </section>
+        <section id="gmgn-settings" class="glass" hidden>
+          <h3>GMGN API 设置</h3>
+          <form id="gmgn-auth-form">
+            <label>API Key<input name="apiKey" type="password" autocomplete="off" placeholder="粘贴 GMGN Agent API Key"></label>
+            <small id="gmgn-key-state">API Key 未设置</small>
+            <label>API 签名私钥（PKCS#8 PEM）<textarea name="pem" rows="3" spellcheck="false" autocomplete="off" placeholder="-----BEGIN PRIVATE KEY-----"></textarea></label>
+            <label class="pem-file">或选择签名文件<input id="gmgn-pem-file" type="file" accept=".pem,text/plain"></label>
+            <small>不是钱包私钥或助记词。此签名密钥须与申请 API Key 时绑定的公钥匹配。API Key 本机保存；签名私钥仅保存在本次 Chrome 会话，重启浏览器需重新导入。凭证不进入日志。</small>
+            <div class="actions"><button type="submit" class="primary">保存认证</button><button id="gmgn-clear-key" type="button">清除认证</button></div>
+          </form>
+        </section>
+        <section class="glass">
+          <div class="section-head"><h3>新买入跟单</h3><span id="gmgn-run-state" class="pill">未启用</span></div>
+          <form id="gmgn-rules-form">
+            <div class="copy-mode"><label><input type="radio" name="mode" value="ratio" checked> 按比例</label><label><input type="radio" name="mode" value="fixed"> 固定金额</label></div>
+            <label id="gmgn-fixed-field" hidden>每笔金额（USDT估值）<input name="fixedUsd" type="number" min="0.01" step="any" value="20" required></label>
+            <div class="copy-grid"><label>单笔上限（USDT）<input name="maxOrderUsd" type="number" min="0.01" step="any" value="100" required></label><label>每日预算（USDT）<input name="dailyBudgetUsd" type="number" min="0.01" step="any" value="500" required></label><label>滑点上限（%）<input name="slippage" type="number" min="1" max="50" step="1" value="1" required></label><label>每钱包预留 Gas（USDT）<input name="gasReserveUsd" type="number" min="0.01" step="any" value="5" required></label></div>
+            <div class="copy-bridge-note"><span class="pill">跨链调资 · 待接入</span><p>目标链不够 → 其他链现金兑换 / 跨链 → 到账确认 → 买入目标币。</p><small>尚缺跨链接口。当前目标链资金不足时记录“待调资”并跳过，不会发送跨链或转账指令。</small></div>
+            <button class="primary" type="submit">保存跟单规则</button>
+          </form>
+          <div class="copy-controls"><button id="gmgn-arm" class="primary" type="button">启用真实跟单</button><button id="gmgn-sound-test" type="button">试听成交提示</button></div>
+          <small>只跟新买入，不跟卖出 / 转账 / 启用前历史。提交不等于成交；确认成功才播放提示音。停止监控、关闭侧栏或重启后均需重新启用。</small>
+        </section>
+        <section class="glass"><div class="section-head"><h3>跟单记录</h3><span id="gmgn-order-count" class="pill">0</span></div><div id="gmgn-orders"></div><small>保留防重复台账；超时结果未知不重发。清空“信号”不影响此台账。</small></section>
+      </div>
+      <section id="copy-fomo" class="glass" hidden><h3>Fomo 跟单</h3><p class="muted">暂未接入，先使用 Gmgn 跟单。</p></section>
+    </div>
+  </main>
+  <footer>侧边栏保持打开时执行秒级监控；关闭后暂停。<br>Chrome / 电脑休眠会影响定时。右侧位置由Chrome侧边栏设置控制。</footer>
+  <script type="module" src="panel.js"></script>
+</body></html>

@@ -1,0 +1,27 @@
+{
+  "name": "limefinance",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-09-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "placement": {
+    "region": "aws:ap-northeast-1"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "limefinance-accounts",
+      "database_id": "d37580b6-f30a-48f0-881a-eda7d68e9980",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "env": {
+    "preview": {
+      "d1_databases": [{
+        "binding": "DB",
+        "database_name": "limefinance-accounts-preview",
+        "database_id": "c93b60ba-0f6f-4126-a854-3665e547329c",
+        "migrations_dir": "migrations"
+      }]
+    }
+  }
+}

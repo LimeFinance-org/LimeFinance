@@ -1,0 +1,10 @@
+# Local credentials — never commit these files.
+github.config.json
+.git-askpass.cmd
+.env
+.env.*
+!.env.example
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*

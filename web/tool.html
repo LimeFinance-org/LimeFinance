@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tool | LimeFinance</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./tool.css" />
+  <script src="./tool.js" defer></script>
+</head>
+<body>
+  <header class="tool-header">
+    <div class="container tool-header-inner">
+      <a class="brand" href="./">LimeFinance</a>
+      <nav aria-label="导航">
+        <a href="./b">Business</a>
+        <a href="./tool.html" aria-current="page">Tool</a>
+        <a href="./#token">$LIME</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container section tool-main">
+    <p class="eyebrow">LIMEFINANCE / TOOL</p>
+    <h1 class="section-title">服务器部署工具</h1>
+    <p class="section-lead">填写服务器 SSH 连接信息，使用回车或下方按钮提交。</p>
+    <section class="tool-card" aria-labelledby="connection-title">
+      <h2 id="connection-title">连接服务器</h2>
+      <form id="server-form">
+        <div class="tool-fields">
+          <label>服务器 IP<input id="server-ip" name="host" type="text" placeholder="192.168.10.160" required autocomplete="off" spellcheck="false" /></label>
+          <label>SSH 端口<input id="server-port" name="port" type="number" value="22" min="1" max="65535" required /></label>
+          <label>用户名<input id="server-user" name="username" type="text" value="root" required autocomplete="off" spellcheck="false" /></label>
+          <label>密码<input id="server-password" name="password" type="password" required autocomplete="off" /></label>
+        </div>
+        <p class="tool-note">部署任务待配置。当前仅校验表单，密码不会保存或发送。</p>
+        <button class="button button-primary" type="submit">连接服务器 <span aria-hidden="true">→</span></button>
+        <button class="button button-ghost" type="reset">清空信息</button>
+        <p id="deployment-status" class="tool-status" role="status" aria-live="polite">等待填写服务器信息。</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "limefinance-pump-sol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Solana wallet position scanner with safe quote and unsigned transaction tests",
+  "type": "module",
+  "scripts": {
+    "scan": "node src/cli.mjs scan",
+    "trade:quote": "node src/trade-cli.mjs quote",
+    "trade:test": "node src/trade-cli.mjs test",
+    "sell-all": "node src/trade-cli.mjs sell-all",
+    "monitor": "node src/monitor-cli.mjs",
+    "build:exe": "pkg src/monitor-cli.mjs --targets node24-win-x64 --output release/LimeFinanceMonitor.exe",
+    "build:exe:live": "pkg src/monitor-live-cli.mjs --targets node24-win-x64 --output release/LimeFinanceMonitorLive.exe",
+    "build:exe:live:server2012": "npx --yes esbuild src/monitor-live-legacy-cli.mjs --bundle --platform=node --format=cjs --target=node16 --outfile=release/monitor-live-legacy.cjs && npx --yes pkg@5.8.1 release/monitor-live-legacy.cjs --targets node16-win-x64 --output release/LimeFinanceMonitorLive.exe",
+    "test": "node --test",
+    "check": "node --check src/cli.mjs && node --check src/config.mjs && node --check src/format.mjs && node --check src/keypair.mjs && node --check src/portfolio.mjs && node --check src/trading.mjs && node --check src/trade-cli.mjs && node --check src/quote-loop-cli.mjs && node --check src/monitor.mjs && node --check src/monitor-cli.mjs && node --check src/monitor-live-cli.mjs && node --check src/monitor-live-legacy-cli.mjs"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "undici": "^5.29.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.22.0"
+  }
+}

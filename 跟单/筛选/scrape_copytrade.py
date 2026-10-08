@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from PIL import Image, ImageDraw
 from openpyxl.drawing.image import Image as XLImage
 from openpyxl.utils import get_column_letter
+from openpyxl.styles import Alignment, Font, PatternFill
 
 # ============ 配置 ============
 LIST_API = "https://www.binance.com/bapi/futures/v1/friendly/future/copy-trade/home-page/query-list"
@@ -31,6 +32,12 @@ SPARK_W = 300
 SPARK_H = 100
 SPARK_COL_WIDTH = 43
 SPARK_ROW_HEIGHT = 75
+
+# 全量手动筛选表有一万多行，使用用户指定的紧凑曲线尺寸。
+FULL_SPARK_W = 200
+FULL_SPARK_H = 80
+FULL_SPARK_COL_WIDTH = 29
+FULL_SPARK_ROW_HEIGHT = 60
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
@@ -51,6 +58,17 @@ COLUMN_ORDER = [
     "API标签", "TradFi标签", "徽章", "徽章修改时间", "徽章跟随人数",
     "开始时间", "带单时长(天)", "AI摘要", "涨跌幅曲线",
     "平均持仓时长", "平均每单收益率", "平均每单盈亏(100元)", "每单金额占账户比例",
+]
+
+# 全量带单列表字段。保留列表接口中的所有标量字段、嵌入式 365 天曲线及可筛选摘要。
+ALL_COLUMN_ORDER = [
+    "组合ID", "组合类型", "组合类型代码", "主页", "昵称", "头像URL",
+    "当前跟随", "最大跟随", "收益率%", "盈亏额", "资产管理规模",
+    "最大回撤%", "胜率%", "跟随者盈亏", "夏普比率",
+    "API标签", "TradFi标签", "徽章", "徽章修改时间", "徽章跟随人数",
+    "开始时间", "带单时长(天)", "AI摘要", "涨跌幅曲线",
+    "365D曲线类型", "365D曲线点数", "365D曲线起点值", "365D曲线最新值",
+    "365D曲线最低值", "365D曲线最高值",
 ]
 
 # 原始字段 → 中文
@@ -101,6 +119,22 @@ def fetch_list_page(portfolio_type, page_number):
     return None
 
 
+def deduplicate_portfolios(items):
+    """按组合 ID 去重，避免实时榜单分页时因排名变化产生重复账号。"""
+    seen_ids = set()
+    unique_items = []
+    duplicate_count = 0
+    for item in items:
+        portfolio_id = item.get("leadPortfolioId")
+        if portfolio_id and portfolio_id in seen_ids:
+            duplicate_count += 1
+            continue
+        if portfolio_id:
+            seen_ids.add(portfolio_id)
+        unique_items.append(item)
+    return unique_items, duplicate_count
+
+
 def scrape_list(portfolio_type, name):
     log(f"=== 抓取 {name} ({portfolio_type}) ===")
     first = fetch_list_page(portfolio_type, 1)
@@ -121,8 +155,13 @@ def scrape_list(portfolio_type, name):
                     all_items.extend(data["list"])
                 if done % 50 == 0 or done == pages - 1:
                     log(f"  进度 {done}/{pages - 1}，累计 {len(all_items)}")
-    log(f"=== {name} 完成，共 {len(all_items)} 条 ===")
-    return all_items
+    unique_items, duplicate_count = deduplicate_portfolios(all_items)
+    if duplicate_count:
+        log(f"  分页期间发现 {duplicate_count} 条重复组合，已按组合ID去重")
+    if total and len(unique_items) != total:
+        log(f"  注意：接口初始 total={total}，实际唯一组合={len(unique_items)}；实时榜单在分页期间可能发生变化")
+    log(f"=== {name} 完成，原始 {len(all_items)} 条，唯一组合 {len(unique_items)} 条 ===")
+    return unique_items
 
 
 # ============ 过滤 ============
@@ -130,6 +169,20 @@ def calc_days(start_time_ms):
     if not start_time_ms or start_time_ms <= 0:
         return 0
     return (datetime.now().timestamp() * 1000 - start_time_ms) / 86400000
+
+
+def format_time(timestamp_ms):
+    """接口毫秒时间戳转本地可读时间。"""
+    if not timestamp_ms:
+        return None
+    try:
+        return datetime.fromtimestamp(timestamp_ms / 1000).strftime("%Y-%m-%d %H:%M:%S")
+    except (TypeError, ValueError, OSError):
+        return None
+
+
+def lead_url(portfolio_id):
+    return LEAD_URL_TPL.format(leadPortfolioId=portfolio_id) if portfolio_id else None
 
 
 def filter_items(items):
@@ -386,16 +439,16 @@ def is_grid_martin(orders):
 
 
 # ============ 涨跌幅曲线 ============
-def make_sparkline(chart_items):
+def make_sparkline(chart_items, width=SPARK_W, height=SPARK_H):
     pts = [p for p in (chart_items or []) if isinstance(p, dict)]
     pts.sort(key=lambda p: p.get("dateTime", 0))
     values = [float(p.get("value", 0) or 0) for p in pts]
 
-    img = Image.new("RGB", (SPARK_W, SPARK_H), "white")
+    img = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(img)
 
     if not values:
-        draw.text((10, SPARK_H // 2 - 8), "无数据", fill="gray")
+        draw.text((10, height // 2 - 8), "无数据", fill="gray")
         buf = io.BytesIO()
         img.save(buf, format="PNG")
         return buf.getvalue()
@@ -404,8 +457,8 @@ def make_sparkline(chart_items):
     rng = (mx - mn) if mx != mn else 1.0
     n = len(values)
     pad = 2
-    usable_h = SPARK_H - 2 * pad
-    usable_w = SPARK_W - 2 * pad
+    usable_h = height - 2 * pad
+    usable_w = width - 2 * pad
 
     points = []
     for i, v in enumerate(values):
@@ -414,7 +467,7 @@ def make_sparkline(chart_items):
         points.append((x, y))
 
     if len(points) >= 2:
-        fill_pts = points + [(points[-1][0], SPARK_H - pad), (points[0][0], SPARK_H - pad)]
+        fill_pts = points + [(points[-1][0], height - pad), (points[0][0], height - pad)]
         draw.polygon(fill_pts, fill=(220, 235, 255))
         draw.line(points, fill=(30, 90, 200), width=2)
         draw.ellipse([points[0][0] - 2, points[0][1] - 2, points[0][0] + 2, points[0][1] + 2], fill="green")
@@ -426,6 +479,84 @@ def make_sparkline(chart_items):
 
 
 # ============ 构建DataFrame ============
+def summarize_chart(chart_items):
+    """提取 365 天曲线的可筛选摘要；完整曲线可通过主页查看。"""
+    points = [p for p in (chart_items or []) if isinstance(p, dict)]
+    points.sort(key=lambda p: p.get("dateTime", 0))
+
+    values = []
+    types = []
+    for point in points:
+        try:
+            values.append(float(point.get("value", 0) or 0))
+        except (TypeError, ValueError):
+            continue
+        data_type = point.get("dataType")
+        if data_type and data_type not in types:
+            types.append(data_type)
+
+    return {
+        "365D曲线类型": ", ".join(types) if types else None,
+        "365D曲线点数": len(values),
+        "365D曲线起点值": values[0] if values else None,
+        "365D曲线最新值": values[-1] if values else None,
+        "365D曲线最低值": min(values) if values else None,
+        "365D曲线最高值": max(values) if values else None,
+    }
+
+
+def build_all_df(items):
+    """构建供人工筛选的全量带单列表。"""
+    rows = []
+    charts = []
+    for it in items:
+        portfolio_id = it.get("leadPortfolioId")
+        portfolio_type = it.get("portfolioType", "")
+        row = {
+            "组合ID": portfolio_id,
+            "组合类型": PORTFOLIO_TYPE_MAP.get(portfolio_type, portfolio_type or "未知"),
+            "组合类型代码": portfolio_type,
+            "主页": lead_url(portfolio_id),
+            "昵称": it.get("nickname"),
+            "头像URL": it.get("avatarUrl"),
+            "当前跟随": it.get("currentCopyCount"),
+            "最大跟随": it.get("maxCopyCount"),
+            "收益率%": it.get("roi"),
+            "盈亏额": it.get("pnl"),
+            "资产管理规模": it.get("aum"),
+            "最大回撤%": it.get("mdd"),
+            "胜率%": it.get("winRate"),
+            "跟随者盈亏": it.get("copierPnl"),
+            "夏普比率": it.get("sharpRatio"),
+            "API标签": it.get("apiKeyTag"),
+            "TradFi标签": it.get("tradFiTag"),
+            "徽章": it.get("badgeName"),
+            "徽章修改时间": format_time(it.get("badgeModifyTime")),
+            "徽章跟随人数": it.get("badgeCopierCount"),
+            "开始时间": format_time(it.get("startTime")),
+            "带单时长(天)": int(calc_days(it.get("startTime", 0))),
+            "AI摘要": it.get("aiSummary"),
+            "涨跌幅曲线": "",
+        }
+        row.update(summarize_chart(it.get("chartItems")))
+        rows.append(row)
+        charts.append(it.get("chartItems") or [])
+
+    df = pd.DataFrame(rows, columns=ALL_COLUMN_ORDER)
+    if not df.empty:
+        # 排序后同步重排曲线，确保每张图仍对应同一位带单者。
+        df["_chart_order"] = range(len(df))
+        df = df.sort_values(
+            by=["收益率%", "最大回撤%"],
+            ascending=[False, True],
+            na_position="last",
+            kind="stable",
+        ).reset_index(drop=True)
+        chart_order = df.pop("_chart_order").tolist()
+        charts = [charts[index] for index in chart_order]
+    return df, charts
+
+
 def build_df(items_with_stats):
     rows = []
     charts = []
@@ -434,12 +565,12 @@ def build_df(items_with_stats):
         for en, cn in FIELD_MAP.items():
             v = it.get(en)
             if en == "leadPortfolioId" and v:
-                row[cn] = LEAD_URL_TPL.format(leadPortfolioId=v)
+                row[cn] = lead_url(v)
             elif en == "startTime" and v:
-                row[cn] = datetime.fromtimestamp(v / 1000).strftime("%Y-%m-%d %H:%M:%S")
+                row[cn] = format_time(v)
                 row["带单时长(天)"] = it.get("_带单时长", 0)
             elif en == "badgeModifyTime" and v:
-                row[cn] = datetime.fromtimestamp(v / 1000).strftime("%Y-%m-%d %H:%M:%S")
+                row[cn] = format_time(v)
             elif isinstance(v, (dict, list)):
                 row[cn] = json.dumps(v, ensure_ascii=False)
             else:
@@ -450,52 +581,163 @@ def build_df(items_with_stats):
         rows.append(row)
         charts.append(it.get("chartItems") or [])
 
-    df = pd.DataFrame(rows)
-    # 按指定顺序排列列
-    cols = [c for c in COLUMN_ORDER if c in df.columns]
-    extra = [c for c in df.columns if c not in cols]
-    df = df[cols + extra]
+    df = pd.DataFrame(rows, columns=COLUMN_ORDER)
+    if not df.empty:
+        # DataFrame 排序后同步重排曲线，确保图片仍对应同一位带单者。
+        df["_chart_order"] = range(len(df))
+        df = df.sort_values(
+            by=["收益率%", "最大回撤%"],
+            ascending=[False, True],
+            na_position="last",
+            kind="stable",
+        ).reset_index(drop=True)
+        chart_order = df.pop("_chart_order").tolist()
+        charts = [charts[index] for index in chart_order]
     return df, charts
 
 
 # ============ 写Excel ============
-def write_excel(df, charts, output_file):
+def apply_manual_filter_layout(ws, df, fixed_widths=None):
+    """设置冻结首行、自动筛选、超链接和易于人工筛选的列宽。"""
+    fixed_widths = fixed_widths or {}
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(ws.max_column)}{ws.max_row}"
+    ws.sheet_view.showGridLines = False
+    ws.row_dimensions[1].height = 24
+
+    header_fill = PatternFill("solid", fgColor="1F4E78")
+    for cell in ws[1]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = header_fill
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+
+    for col_idx, column_name in enumerate(df.columns, start=1):
+        letter = get_column_letter(col_idx)
+        if column_name in fixed_widths:
+            width = fixed_widths[column_name]
+        else:
+            max_len = max(
+                [len(str(column_name))]
+                + [len(str(value)) for value in df[column_name] if value is not None]
+            )
+            width = min(max_len + 2, 24)
+        ws.column_dimensions[letter].width = width
+
+    if "主页" in df.columns:
+        home_col = list(df.columns).index("主页") + 1
+        for row_num in range(2, ws.max_row + 1):
+            cell = ws.cell(row=row_num, column=home_col)
+            if cell.value:
+                cell.hyperlink = str(cell.value)
+                cell.style = "Hyperlink"
+
+    numeric_formats = {
+        "当前跟随": "#,##0",
+        "最大跟随": "#,##0",
+        "徽章跟随人数": "#,##0",
+        "带单时长(天)": "#,##0",
+        "收益率%": "0.00",
+        "最大回撤%": "0.00",
+        "胜率%": "0.00",
+        "夏普比率": "0.00",
+        "盈亏额": "#,##0.00",
+        "资产管理规模": "#,##0.00",
+        "跟随者盈亏": "#,##0.00",
+        "平均每单盈亏(100元)": "#,##0.00",
+        "365D曲线点数": "#,##0",
+        "365D曲线起点值": "0.00",
+        "365D曲线最新值": "0.00",
+        "365D曲线最低值": "0.00",
+        "365D曲线最高值": "0.00",
+    }
+    for column_name, number_format in numeric_formats.items():
+        if column_name not in df.columns:
+            continue
+        col_idx = list(df.columns).index(column_name) + 1
+        for row_num in range(2, ws.max_row + 1):
+            ws.cell(row=row_num, column=col_idx).number_format = number_format
+
+
+def add_sparklines(
+    ws,
+    df,
+    charts,
+    width=SPARK_W,
+    height=SPARK_H,
+    column_width=SPARK_COL_WIDTH,
+    row_height=SPARK_ROW_HEIGHT,
+    progress_every=20,
+):
+    """为每一行插入与其排序结果对应的曲线图片。"""
+    if "涨跌幅曲线" not in df.columns or not charts:
+        return
+
+    col_idx = list(df.columns).index("涨跌幅曲线") + 1
+    spark_col_letter = get_column_letter(col_idx)
+    ws.column_dimensions[spark_col_letter].width = column_width
+
+    total = len(charts)
+    t0 = time.time()
+    for i, chart in enumerate(charts):
+        row_num = i + 2
+        ws.row_dimensions[row_num].height = row_height
+        try:
+            img_bytes = make_sparkline(chart, width=width, height=height)
+            xl_img = XLImage(io.BytesIO(img_bytes))
+            xl_img.width = width
+            xl_img.height = height
+            ws.add_image(xl_img, f"{spark_col_letter}{row_num}")
+        except Exception:
+            pass
+        if (i + 1) % progress_every == 0 or i + 1 == total:
+            log(f"  插入曲线 {i + 1}/{total} ({time.time() - t0:.1f}s)")
+
+
+def write_excel(all_df, all_charts, filtered_df, filtered_charts, output_file):
     log(f"=== 写入 Excel: {output_file} ===")
     with pd.ExcelWriter(output_file, engine="openpyxl") as writer:
-        df.to_excel(writer, sheet_name="筛选结果", index=False)
-        ws = writer.sheets["筛选结果"]
+        all_df.to_excel(writer, sheet_name="全部带单数据", index=False)
+        filtered_df.to_excel(writer, sheet_name="自动筛选结果", index=False)
 
-        spark_col_letter = None
-        if "涨跌幅曲线" in df.columns:
-            col_idx = list(df.columns).index("涨跌幅曲线") + 1
-            spark_col_letter = get_column_letter(col_idx)
-            ws.column_dimensions[spark_col_letter].width = SPARK_COL_WIDTH
-
-        # 其他列宽自适应
-        for col in ws.columns:
-            letter = col[0].column_letter
-            if letter == spark_col_letter:
-                continue
-            max_len = max((len(str(c.value)) if c.value is not None else 0) for c in col)
-            ws.column_dimensions[letter].width = min(max_len + 2, 60)
-
-        # 插入 sparkline 图片
-        if spark_col_letter and charts:
-            total = len(charts)
-            t0 = time.time()
-            for i, chart in enumerate(charts):
-                row_num = i + 2
-                ws.row_dimensions[row_num].height = SPARK_ROW_HEIGHT
-                try:
-                    img_bytes = make_sparkline(chart)
-                    xl_img = XLImage(io.BytesIO(img_bytes))
-                    xl_img.width = SPARK_W
-                    xl_img.height = SPARK_H
-                    ws.add_image(xl_img, f"{spark_col_letter}{row_num}")
-                except Exception:
-                    pass
-                if (i + 1) % 20 == 0 or i + 1 == total:
-                    log(f"  插入曲线 {i + 1}/{total} ({time.time() - t0:.1f}s)")
+        all_ws = writer.sheets["全部带单数据"]
+        filtered_ws = writer.sheets["自动筛选结果"]
+        apply_manual_filter_layout(
+            all_ws,
+            all_df,
+            fixed_widths={
+                "组合ID": 23,
+                "主页": 58,
+                "头像URL": 45,
+                "AI摘要": 42,
+                "涨跌幅曲线": FULL_SPARK_COL_WIDTH,
+            },
+        )
+        apply_manual_filter_layout(
+            filtered_ws,
+            filtered_df,
+            fixed_widths={"主页": 58, "AI摘要": 42, "涨跌幅曲线": SPARK_COL_WIDTH},
+        )
+        log("=== 在全量表插入 200×80 曲线 ===")
+        add_sparklines(
+            all_ws,
+            all_df,
+            all_charts,
+            width=FULL_SPARK_W,
+            height=FULL_SPARK_H,
+            column_width=FULL_SPARK_COL_WIDTH,
+            row_height=FULL_SPARK_ROW_HEIGHT,
+            progress_every=500,
+        )
+        log("=== 在自动筛选表插入 200×80 曲线 ===")
+        add_sparklines(
+            filtered_ws,
+            filtered_df,
+            filtered_charts,
+            width=FULL_SPARK_W,
+            height=FULL_SPARK_H,
+            column_width=FULL_SPARK_COL_WIDTH,
+            row_height=FULL_SPARK_ROW_HEIGHT,
+        )
 
     size_mb = os.path.getsize(output_file) / 1024 / 1024
     log(f"=== 已保存: {output_file} ({size_mb:.1f} MB) ===")
@@ -509,57 +751,60 @@ def main():
     all_items = scrape_list("ALL", "带单列表")
     log(f"抓取总数: {len(all_items)}")
 
+    # 全量表始终导出，供后续在 Excel 中手动筛选。
+    all_df, all_charts = build_all_df(all_items)
+    log(f"全量手动筛选表行数: {len(all_df)}")
+
     # 2. 过滤
     filtered = filter_items(all_items)
-    log(f"过滤后（非私有+时长≥90天+ROI>100%+回撤≤15%）: {len(filtered)}")
-
-    if not filtered:
-        log("无符合条件的数据，退出")
-        return
+    log(f"过滤后（非私有+时长≥60天+ROI>100%+回撤≤15%）: {len(filtered)}")
 
     # 3. 抓取仓位历史 + 操作记录（并发）
-    log(f"=== 开始抓取 {len(filtered)} 个带单者的仓位+操作记录 ===")
     items_with_stats = []
-    t0 = time.time()
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futures = {ex.submit(fetch_and_analyze, it): it for it in filtered}
-        done = 0
-        skipped_no_pos = 0
-        skipped_gm = 0
-        skipped_neg_roi = 0
-        for fut in as_completed(futures):
-            it = futures[fut]
-            done += 1
-            nick = it.get('nickname', '?')
-            try:
-                stats, pos_count, is_gm, gm_reason, avg_roi = fut.result()
-                if pos_count == 0:
+    skipped_no_pos = 0
+    skipped_gm = 0
+    skipped_neg_roi = 0
+    if filtered:
+        log(f"=== 开始抓取 {len(filtered)} 个带单者的仓位+操作记录 ===")
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+            futures = {ex.submit(fetch_and_analyze, it): it for it in filtered}
+            done = 0
+            for fut in as_completed(futures):
+                it = futures[fut]
+                done += 1
+                nick = it.get('nickname', '?')
+                try:
+                    stats, pos_count, is_gm, gm_reason, avg_roi = fut.result()
+                    if pos_count == 0:
+                        skipped_no_pos += 1
+                        log(f"  跳过 {nick}（无仓位数据）")
+                    elif is_gm:
+                        skipped_gm += 1
+                        log(f"  排除 {nick}（网格/马丁: {gm_reason}）")
+                    elif avg_roi < 0:
+                        skipped_neg_roi += 1
+                        log(f"  排除 {nick}（平均每单收益率: {avg_roi:.2f}%）")
+                    else:
+                        items_with_stats.append((it, stats))
+                    if done % 10 == 0 or done == len(filtered):
+                        log(f"  进度 {done}/{len(filtered)}，排除网格/马丁 {skipped_gm}，负收益 {skipped_neg_roi}，无数据 {skipped_no_pos}")
+                except Exception as e:
+                    log(f"  {nick} 抓取失败: {e}")
                     skipped_no_pos += 1
-                    log(f"  跳过 {nick}（无仓位数据）")
-                elif is_gm:
-                    skipped_gm += 1
-                    log(f"  排除 {nick}（网格/马丁: {gm_reason}）")
-                elif avg_roi < 0:
-                    skipped_neg_roi += 1
-                    log(f"  排除 {nick}（平均每单收益率: {avg_roi:.2f}%）")
-                else:
-                    items_with_stats.append((it, stats))
-                if done % 10 == 0 or done == len(filtered):
-                    log(f"  进度 {done}/{len(filtered)}，排除网格/马丁 {skipped_gm}，负收益 {skipped_neg_roi}，无数据 {skipped_no_pos}")
-            except Exception as e:
-                log(f"  {nick} 抓取失败: {e}")
-                skipped_no_pos += 1
-    log(f"=== 抓取完成，耗时 {time.time() - t0:.1f}s，排除网格/马丁 {skipped_gm}，负收益 {skipped_neg_roi}，无数据 {skipped_no_pos} ===")
+        log(f"=== 抓取完成，耗时 {time.time() - t0:.1f}s，排除网格/马丁 {skipped_gm}，负收益 {skipped_neg_roi}，无数据 {skipped_no_pos} ===")
+    else:
+        log("无自动筛选候选人；仍会导出全量手动筛选表")
 
     # 4. 构建DataFrame
-    df, charts = build_df(items_with_stats)
-    log(f"DataFrame 行数: {len(df)}")
+    filtered_df, filtered_charts = build_df(items_with_stats)
+    log(f"自动筛选结果行数: {len(filtered_df)}")
 
     # 5. 导出Excel
-    output_file = os.path.join(OUTPUT_DIR, f"copy_trade_filtered_{datetime.now():%Y%m%d_%H%M%S}.xlsx")
-    write_excel(df, charts, output_file)
+    output_file = os.path.join(OUTPUT_DIR, f"copy_trade_all_with_charts_{datetime.now():%Y%m%d_%H%M%S}.xlsx")
+    write_excel(all_df, all_charts, filtered_df, filtered_charts, output_file)
 
-    log(f"  行数: {len(df)}")
+    log(f"  全量行数: {len(all_df)}，自动筛选行数: {len(filtered_df)}")
 
 
 if __name__ == "__main__":

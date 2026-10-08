@@ -1,0 +1,14 @@
+# 凭据与运行时状态不入库
+config.json
+state/
+__pycache__/
+*.pyc
+
+# 离线钱包私钥（绝不入库）
+.env
+
+# PyInstaller 构建产物
+build/
+dist/
+*.spec
+*.exe

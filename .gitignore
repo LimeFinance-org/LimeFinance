@@ -1,0 +1,62 @@
+# Local Python/Node/Rust environments and caches
+.venv_qlib/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ipynb_checkpoints/
+
+# Build and local runtime output
+**/build/
+**/dist/
+**/target/
+**/release/
+**/mlruns/
+**/logs/
+**/tmp/
+.codebuddy/
+
+# Standalone repositories checked out inside this workspace
+s3/
+tensortrade/
+tensortrade_test/
+
+# Market data and experiment output directories
+kline_*/
+**/kline_*/
+codex-binance/data/
+event_contract_research/data*/
+**/results/
+**/results_*/
+**/outputs/
+**/output/
+
+# Generated data and runtime files
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.csv
+*.jsonl
+*.jsonl.gz
+*.har
+*.zip
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.parquet
+*.feather
+*.xlsx
+*.exe
+*.pkg
+
+# Local credentials and machine-specific configuration
+**/config.json
+**/*local.json
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
