@@ -1,0 +1,7 @@
+{
+  "handle": "unipcs",
+  "har_path": "web-session.har",
+  "poll_seconds": 3,
+  "duration_hours": 2,
+  "log_path": "web-api-monitor.log"
+}

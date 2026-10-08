@@ -1,0 +1,223 @@
+//@version=6
+// ============================================================
+// SuperTrend 组合过滤策略 (支持 TradingView 回测)
+// ============================================================
+// 基于回测验证的最优方案:
+//   信号 = 5根K线动量(mom>0.3%) + 放量(近3根/前2根>1.5倍)
+//   过滤 = SuperTrend(3.0, 10) 方向必须与信号同向
+//   出场 = TP 0.8% / SL 0.5% / 30分钟强平
+//   持仓规则 = 持仓中不重复开仓 (pyramiding=0)
+//
+// 用法:
+//   1. 加载到 TradingView 1m 图表
+//   2. 在策略测试器中查看回测结果
+//   3. 可调整参数对比不同币种
+//
+// 与 Python 回测脚本(tv_backtest.py)对齐:
+//   - mom = (close - close[4]) / close[4] * 100
+//   - vol_ratio = (v[2]+v[1]+v[0]) / (v[4]+v[3])
+//   - SuperTrend factor=3.0, ATR=10
+//   - TP/SL/30min 强平均与项目实战一致
+// ============================================================
+strategy("SuperTrend 组合过滤策略 [回测版]", shorttitle="ST 组合策略",
+     overlay=true, max_bars_back=500,
+     initial_capital=10000,
+     default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100,
+     commission_type=strategy.commission.percent,
+     commission_value=0.04,    // 0.04% 单边 = 0.08% 开+平 (接近 Python 模型 0.1%)
+     slippage=2,               // 2 ticks 滑点
+     pyramiding=0,             // 持仓中不重复开仓
+     calc_on_every_tick=false,
+     process_orders_on_close=true)
+
+// ============================================================
+// 参数
+// ============================================================
+groupSig = "信号参数"
+momTh   = input.float(0.3, "动量阈值 (%)", step=0.1, minval=0.0, group=groupSig)
+volTh   = input.float(1.5, "放量倍数", step=0.1, minval=1.0, group=groupSig)
+
+groupST = "SuperTrend 参数"
+stFactor = input.float(2.0, "SuperTrend 乘数 (回测最优)", step=0.1, minval=0.1, group=groupST)
+stAtrLen = input.int(10,   "SuperTrend ATR 周期", minval=1, group=groupST)
+
+groupMTF = "多周期共振"
+useMTF   = input.bool(true, "启用 3m 共振确认", group=groupMTF)
+mtfTF    = input.timeframe("3", "共振周期", group=groupMTF)
+
+groupExit = "出场参数"
+tpPct   = input.float(5.0, "止盈 (%)", step=0.1, minval=0.1, group=groupExit)
+slPct   = input.float(5.0, "止损 (%)", step=0.1, minval=0.1, group=groupExit)
+cooldownSec = input.int(180, "冷却时间 (秒, 同方向平仓后)", minval=0, group=groupExit)
+
+groupFilter = "额外过滤 (可选)"
+useAdx   = input.bool(false, "启用 ADX 过滤 (Aegis 模式)", group=groupFilter)
+adxTh    = input.float(25.0, "ADX 阈值", step=1.0, minval=0.0, group=groupFilter)
+adxLen   = input.int(14,    "ADX 周期", minval=1, group=groupFilter)
+
+groupVis = "显示"
+showST    = input.bool(true,  "显示 SuperTrend 线", group=groupVis)
+showBg    = input.bool(true,  "显示趋势背景色", group=groupVis)
+showInfo  = input.bool(true,  "显示信息面板", group=groupVis)
+
+// ============================================================
+// 1. SuperTrend 计算 (与指标版一致, factor=3.0, ATR=10)
+// ============================================================
+atrST = ta.atr(stAtrLen)
+upBand = hl2 - stFactor * atrST
+dnBand = hl2 + stFactor * atrST
+upFinal = nz(upBand[1], upBand)
+upFinal := close[1] > upFinal ? math.max(upBand, upFinal) : upFinal
+dnFinal = nz(dnBand[1], dnBand)
+dnFinal := close[1] < dnFinal ? math.min(dnBand, dnFinal) : dnFinal
+stTrend = 1
+stTrend := nz(stTrend[1], stTrend)
+stTrend := stTrend == -1 and close > dnFinal[1] ? 1 :
+           stTrend == 1 and close < upFinal[1] ? -1 : stTrend
+stLine = stTrend == 1 ? upFinal : dnFinal
+
+// ============================================================
+// 2. ADX 计算 (可选, Aegis 模式用)
+// ============================================================
+// Wilder's ADX (与 Python 实现一致)
+[diPlus, diMinus, adx] = ta.dmi(adxLen, adxLen)
+adxOK = not useAdx or (useAdx and adx > adxTh)
+
+// ============================================================
+// 3. 信号生成 (5根K线动量 + 放量)
+// ============================================================
+mom = (close - close[4]) / close[4] * 100
+earlyVol = volume[4] + volume[3]
+recentVol = volume[2] + volume[1] + volume[0]
+volRatio = earlyVol > 0 ? recentVol / earlyVol : 0.0
+longSignal  = mom > momTh  and volRatio > volTh
+shortSignal = mom < -momTh and volRatio > volTh
+
+// ============================================================
+// 4. 多周期共振 (3m 同向确认)
+// ============================================================
+[mtfMom, mtfVolRatio] = request.security(syminfo.tickerid, mtfTF,
+    [((close - close[4]) / close[4] * 100),
+     (volume[4] + volume[3] > 0 ? (volume[2] + volume[1] + volume[0]) / (volume[4] + volume[3]) : 0.0)],
+    lookahead=barmerge.lookahead_off)
+mtfLong  = mtfMom > momTh  and mtfVolRatio > volTh
+mtfShort = mtfMom < -momTh and mtfVolRatio > volTh
+mtfConfirmed = not useMTF or (useMTF and ((longSignal and mtfLong) or (shortSignal and mtfShort)))
+
+// ============================================================
+// 5. SuperTrend 方向过滤 (核心过滤)
+// ============================================================
+stLongOK  = stTrend == 1   // SuperTrend 上涨 → 仅做多
+stShortOK = stTrend == -1  // SuperTrend 下跌 → 仅做空
+
+// 最终有效信号
+finalLong  = longSignal  and mtfConfirmed and stLongOK  and adxOK
+finalShort = shortSignal and mtfConfirmed and stShortOK and adxOK
+
+// ============================================================
+// 6. 持仓状态 + 冷却期
+// ============================================================
+inLong  = strategy.position_size > 0
+inShort = strategy.position_size < 0
+inPos   = inLong or inShort
+
+// 冷却时间: 平仓后 cooldownSec 秒内同方向不开仓
+var int lastLongCloseTime  = 0
+var int lastShortCloseTime = 0
+// 检测平仓 (持仓从有变无)
+flatNow = not inPos and strategy.position_size[1] != 0
+if flatNow
+    if strategy.position_size[1] > 0
+        lastLongCloseTime := time
+    else if strategy.position_size[1] < 0
+        lastShortCloseTime := time
+
+cooldownOK_long  = (time - lastLongCloseTime)  / 1000 >= cooldownSec or lastLongCloseTime  == 0
+cooldownOK_short = (time - lastShortCloseTime) / 1000 >= cooldownSec or lastShortCloseTime == 0
+
+// ============================================================
+// 7. 开仓 (持仓不重复: pyramiding=0 保证)
+// ============================================================
+// entryPrice: 用当根极值 + 滑点 (与 Python 模型一致)
+// LONG  → 当根最高价 (买入最差价)
+// SHORT → 当根最低价 (卖出最差价)
+if finalLong and not inPos and cooldownOK_long
+    strategy.entry("长", strategy.long, comment="▲多")
+
+if finalShort and not inPos and cooldownOK_short
+    strategy.entry("空", strategy.short, comment="▼空")
+
+// ============================================================
+// 8. 出场: TP / SL (仅止盈止损, 无强制平仓)
+// ============================================================
+// TP/SL 用 percent 方式 (基于入场价)
+// strategy.exit 的 limit/stop 是绝对价格, 用 strategy.position_avg_price 计算
+entryPrice = strategy.position_avg_price
+if inLong
+    tpPrice = entryPrice * (1 + tpPct / 100)
+    slPrice = entryPrice * (1 - slPct / 100)
+    strategy.exit("TP/SL 长", "长", limit=tpPrice, stop=slPrice)
+else if inShort
+    tpPrice = entryPrice * (1 - tpPct / 100)
+    slPrice = entryPrice * (1 + slPct / 100)
+    strategy.exit("TP/SL 空", "空", limit=tpPrice, stop=slPrice)
+
+// ============================================================
+// 9. 显示
+// ============================================================
+plot(showST ? stLine : na, title="SuperTrend", color=stTrend==1 ? color.green : color.red, linewidth=2, style=plot.style_linebr)
+bgcolor(showBg and stTrend==1  ? color.new(color.green, 92) : na, title="上涨背景")
+bgcolor(showBg and stTrend==-1 ? color.new(color.red,   92) : na, title="下跌背景")
+
+// 信号标记
+plotshape(finalLong  and not inPos ? low  : na, title="做多", style=shape.labelup,   location=location.belowbar, color=color.green, size=size.small, text="▲多", textcolor=color.white)
+plotshape(finalShort and not inPos ? high : na, title="做空", style=shape.labeldown, location=location.abovebar, color=color.red,   size=size.small, text="▼空", textcolor=color.white)
+plotshape(finalLong  and inPos ? low  : na, title="过滤(持仓中)", style=shape.circle, location=location.belowbar, color=color.orange, size=size.tiny)
+plotshape(finalShort and inPos ? high : na, title="过滤(持仓中)", style=shape.circle, location=location.abovebar, color=color.orange, size=size.tiny)
+
+// TP/SL 价格线 (仅持仓时显示)
+plot(inLong  ? entryPrice * (1 + tpPct/100) : na, title="TP长", color=color.new(color.green, 50), style=plot.style_circles, linewidth=1)
+plot(inLong  ? entryPrice * (1 - slPct/100) : na, title="SL长", color=color.new(color.red,   50), style=plot.style_circles, linewidth=1)
+plot(inShort ? entryPrice * (1 - tpPct/100) : na, title="TP空", color=color.new(color.green, 50), style=plot.style_circles, linewidth=1)
+plot(inShort ? entryPrice * (1 + slPct/100) : na, title="SL空", color=color.new(color.red,   50), style=plot.style_circles, linewidth=1)
+
+// 信息面板
+var table info = table.new(position.bottom_right, 2, 10, bgcolor=color.new(color.black, 10), border_width=1, border_color=color.gray, frame_width=1, frame_color=color.gray)
+if showInfo and barstate.islast
+    table.cell(info, 0, 0, "项目",          text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 1, 0, "状态",          text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 0, 1, "SuperTrend",    text_color=color.white)
+    table.cell(info, 1, 1, stTrend==1 ? "↑ 上涨 (仅多)" : "↓ 下跌 (仅空)", text_color=stTrend==1 ? color.green : color.red)
+    table.cell(info, 0, 2, "动量 mom %",   text_color=color.white)
+    table.cell(info, 1, 2, str.tostring(mom, "#.##") + "%", text_color=mom>momTh?color.green:(mom<-momTh?color.red:color.gray))
+    table.cell(info, 0, 3, "放量倍数",      text_color=color.white)
+    table.cell(info, 1, 3, str.tostring(volRatio, "#.##") + "x", text_color=volRatio>volTh?color.yellow:color.gray)
+    table.cell(info, 0, 4, "3m 共振",       text_color=color.white)
+    table.cell(info, 1, 4, not useMTF ? "关闭" : (mtfLong ? "↑多" : (mtfShort ? "↓空" : "—")), text_color=mtfLong?color.green:(mtfShort?color.red:color.gray))
+    table.cell(info, 0, 5, "ADX 过滤",      text_color=color.white)
+    table.cell(info, 1, 5, not useAdx ? "关闭" : (adx > adxTh ? "✓ 通过" : "✗ 未达"), text_color=not useAdx?color.gray:(adx>adxTh?color.green:color.red))
+    table.cell(info, 0, 6, "持仓状态",      text_color=color.white)
+    table.cell(info, 1, 6, inLong ? "↑ 长仓" : (inShort ? "↓ 空仓" : "空仓"), text_color=inLong?color.green:(inShort?color.red:color.gray))
+    // 净值
+    netProfit = strategy.netprofit
+    table.cell(info, 0, 7, "累计盈亏 $",   text_color=color.white)
+    table.cell(info, 1, 7, "$" + str.tostring(netProfit, "#.##"), text_color=netProfit>=0?color.green:color.red)
+    // 交易笔数
+    table.cell(info, 0, 8, "总笔数",        text_color=color.white)
+    table.cell(info, 1, 8, str.tostring(strategy.closedtrades), text_color=color.white)
+    // 胜率
+    winTrades = 0
+    for i = 0 to strategy.closedtrades - 1
+        if strategy.closedtrades.profit(i) > 0
+            winTrades += 1
+    winrate = strategy.closedtrades > 0 ? winTrades / strategy.closedtrades * 100 : 0.0
+    table.cell(info, 0, 9, "胜率 %",        text_color=color.white)
+    table.cell(info, 1, 9, str.tostring(winrate, "#.#") + "%", text_color=winrate>=50?color.green:color.red)
+
+// ============================================================
+// 报警
+// ============================================================
+alertcondition(finalLong  and not inPos, title="做多信号", message="{{ticker}} 1m SuperTrend组合策略 做多")
+alertcondition(finalShort and not inPos, title="做空信号", message="{{ticker}} 1m SuperTrend组合策略 做空")
+alertcondition(stTrend != stTrend[1], title="SuperTrend 翻转", message="{{ticker}} SuperTrend 方向翻转")

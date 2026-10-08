@@ -1,0 +1,237 @@
+//@version=6
+// ============================================================
+// v15 自适应波动率指标 (信号可视化 + 波动率分桶 + 9维TSS)
+// ============================================================
+// 用于快速查看任何币种的信号状态、波动率分桶、TSS评分
+// 不含交易逻辑,仅可视化展示
+// 配合 "v15 自适应波动率策略" 使用
+// ============================================================
+indicator("v15 自适应波动率指标", shorttitle="v15指标", overlay=true, max_bars_back=500)
+
+// ============================================================
+// 参数
+// ============================================================
+groupSig = "信号参数"
+momThDef = input.float(0.3, "动量阈值 (%)", step=0.1, minval=0.0, group=groupSig)
+volTh = input.float(2.0, "放量倍数", step=0.1, minval=1.0, group=groupSig)
+stFactor = input.float(2.0, "SuperTrend 乘数", step=0.1, minval=0.1, group=groupSig)
+stAtrLen = input.int(10, "SuperTrend ATR 周期", minval=1, group=groupSig)
+adxMin = input.float(20.0, "ADX 下限", step=1.0, minval=0.0, maxval=50.0, group=groupSig)
+
+groupAdapt = "波动率自适应"
+atrPctLen = input.int(100, "波动率计算周期", minval=20, maxval=500, group=groupAdapt)
+highVolThresh = input.float(0.003, "高波动阈值", step=0.0005, minval=0.001, maxval=0.010, group=groupAdapt)
+lowVolThresh = input.float(0.001, "低波动阈值", step=0.0005, minval=0.0001, maxval=0.005, group=groupAdapt)
+
+groupVis = "显示"
+showST = input.bool(true, "显示 SuperTrend", group=groupVis)
+showBg = input.bool(true, "显示趋势背景", group=groupVis)
+showInfo = input.bool(true, "显示信息面板", group=groupVis)
+showTSS = input.bool(true, "显示 TSS 柱状图", group=groupVis)
+
+// ============================================================
+// 归一化函数
+// ============================================================
+f_normSig(value, deadzone, full) =>
+    abs_v = math.abs(value)
+    sgn = value > 0 ? 1.0 : -1.0
+    abs_v <= deadzone ? 0.0 : (abs_v >= full ? sgn : ((abs_v - deadzone) / (full - deadzone)) * sgn)
+
+f_normPos(value, deadzone, full) =>
+    value <= deadzone ? 0.0 : (value >= full ? 1.0 : (value - deadzone) / (full - deadzone))
+
+// ============================================================
+// 基础指标
+// ============================================================
+ema34 = ta.ema(close, 34)
+ema60 = ta.ema(close, 60)
+ema80 = ta.ema(close, 80)
+ema200 = ta.ema(close, 200)
+atr14 = ta.atr(14)
+rsi = ta.rsi(close, 14)
+[diPlus, diMinus, adx] = ta.dmi(14, 14)
+
+volSMA20 = ta.sma(volume, 20)
+volRatioBar = volSMA20 > 0 ? volume / volSMA20 : 0.0
+atrPct = close > 0 ? atr14 / close : 0.0
+
+// ============================================================
+// SuperTrend
+// ============================================================
+atrST = ta.atr(stAtrLen)
+upBand = hl2 - stFactor * atrST
+dnBand = hl2 + stFactor * atrST
+upFinal = nz(upBand[1], upBand)
+upFinal := close[1] > upFinal ? math.max(upBand, upFinal) : upFinal
+dnFinal = nz(dnBand[1], dnBand)
+dnFinal := close[1] < dnFinal ? math.min(dnBand, dnFinal) : dnFinal
+stTrend = 1
+stTrend := nz(stTrend[1], stTrend)
+stTrend := stTrend == -1 and close > dnFinal[1] ? 1 : (stTrend == 1 and close < upFinal[1] ? -1 : stTrend)
+stLine = stTrend == 1 ? upFinal : dnFinal
+
+// ============================================================
+// 扩展指标 (9维TSS所需)
+// ============================================================
+mfiVal = ta.mfi(close, 14)
+vwapVal = ta.vwap(close)
+vwapSlope = vwapVal > 0 and vwapVal[3] > 0 ? (vwapVal - vwapVal[3]) / vwapVal : 0.0
+priceVwapDist = vwapVal > 0 and atr14 > 0 ? (close - vwapVal) / atr14 : 0.0
+
+mfm = high - low > 0 ? ((close - low) - (high - close)) / (high - low) : 0.0
+mfv = mfm * volume
+cmf = ta.sma(volume, 20) > 0 ? ta.sma(mfv, 20) / ta.sma(volume, 20) : 0.0
+
+rawFi = ta.change(close) * volume
+fiEma = ta.ema(rawFi, 13)
+fiNorm = atr14 > 0 ? fiEma / (atr14 * 1000) : 0.0
+
+// ============================================================
+// 波动率自动分桶 + 自适应参数
+// ============================================================
+atrPctAvg = ta.sma(atrPct, atrPctLen)
+isHighVol = atrPctAvg >= highVolThresh
+isMedVol = atrPctAvg >= lowVolThresh and not isHighVol
+isLowVol = not isHighVol and not isMedVol
+volTier = isHighVol ? "高" : (isMedVol ? "中" : "低")
+
+tpMultAtr = isHighVol ? 5.0 : (isMedVol ? 12.0 : 12.0)
+slRatio = isHighVol ? 5.0 : (isMedVol ? 5.0 : 3.0)
+tssMin = isHighVol ? 35.0 : 5.0
+momTh = momThDef
+volRatioMin = isHighVol ? 1.0 : 0.8
+
+// ============================================================
+// TSS 9维度评分
+// ============================================================
+a12 = ema34 > ema60 ? 1.0 : (ema34 < ema60 ? -1.0 : 0.0)
+a23 = ema60 > ema80 ? 1.0 : (ema60 < ema80 ? -1.0 : 0.0)
+a34 = ema80 > ema200 ? 1.0 : (ema80 < ema200 ? -1.0 : 0.0)
+align_raw = (a12 + a23 + a34) / 3.0
+align_score = align_raw * 20.0
+
+ema_slope = atr14 != 0 ? (ema34 - ema34[3]) / atr14 : 0.0
+sl_score = f_normSig(ema_slope, 0.05, 0.50) * 20.0
+
+d12 = atr14 != 0 ? (ema34 - ema60) / atr14 : 0.0
+dist_score = f_normSig(d12, 0.05, 0.30) * 20.0
+
+bull_cnt = 0
+bear_cnt = 0
+for i = 0 to 9
+    if ema34[i] > ema60[i] and ema60[i] > ema80[i] and ema80[i] > ema200[i]
+        bull_cnt += 1
+    else if ema34[i] < ema60[i] and ema60[i] < ema80[i] and ema80[i] < ema200[i]
+        bear_cnt += 1
+pers_raw = (bull_cnt - bear_cnt) / 10.0
+pers_score = pers_raw * 15.0
+
+vol_s = f_normPos(volRatioBar, 1.0, 1.5)
+vol_dir = close > open ? 1.0 : (close < open ? -1.0 : 0.0)
+vol_score = align_raw > 0 and vol_dir == align_raw ? vol_s * 15.0 : (align_raw > 0 and vol_dir == -align_raw ? -vol_s * 0.5 * 15.0 : 0.0)
+
+mfi_sig = mfiVal > 55 ? 1.0 : (mfiVal < 45 ? -1.0 : (mfiVal > 50 ? 0.3 : -0.3))
+mom_score = mfi_sig * 5.0
+
+atr_env = atrPct >= 0.30 ? 1.0 : (atrPct <= 0.10 ? -0.5 : (atrPct - 0.10) / 0.20)
+atr_score = align_raw != 0 ? atr_env * align_raw * 5.0 : atr_env * 0.3 * 5.0
+
+cmf_norm = f_normSig(cmf, 0.05, 0.25)
+fi_norm_val = f_normSig(fiNorm, 0.01, 0.10)
+mf_score = align_raw > 0 ? (cmf_norm * 0.6 + fi_norm_val * 0.4) * 15.0 : (align_raw < 0 ? (cmf_norm * 0.6 + fi_norm_val * 0.4) * 15.0 : 0.0)
+mf_score := math.max(-15.0, math.min(15.0, mf_score))
+
+pv_score = f_normSig(priceVwapDist, 0.2, 1.0) * 5.0
+vw_slope_score = f_normSig(vwapSlope, 0.0005, 0.002) * 5.0
+vwap_score = math.max(-10.0, math.min(10.0, pv_score + vw_slope_score))
+
+tss = align_score + sl_score + dist_score + pers_score + vol_score + mom_score + atr_score + mf_score + vwap_score
+tss := math.max(-130.0, math.min(130.0, tss))
+
+// ============================================================
+// 信号生成
+// ============================================================
+mom = (close - close[4]) / close[4] * 100
+earlyVol = volume[4] + volume[3]
+recentVol = volume[2] + volume[1] + volume[0]
+volRatioSig = earlyVol > 0 ? recentVol / earlyVol : 0.0
+
+sigLong = mom > momTh and volRatioSig > volTh
+sigShort = mom < -momTh and volRatioSig > volTh
+volRatioOK = volRatioBar >= volRatioMin
+stLongOK = stTrend == 1
+stShortOK = stTrend == -1
+tssLongOK = tss >= tssMin
+tssShortOK = tss <= -tssMin
+adxOK = adx >= adxMin
+
+finalLong = sigLong and volRatioOK and stLongOK and tssLongOK and adxOK
+finalShort = sigShort and volRatioOK and stShortOK and tssShortOK and adxOK
+
+// ============================================================
+// 动态 TP/SL (仅显示, 不交易; 使用 |TSS| 做质量判断, 方向无关)
+// ============================================================
+tpPctDyn = tpMultAtr * atrPct
+qualityMult = math.abs(tss) >= 55 ? 1.4 : (math.abs(tss) >= 45 ? 1.0 : 0.7)
+tpPctDyn := tpPctDyn * qualityMult
+tpPctDyn := math.max(0.003, math.min(0.050, tpPctDyn))
+slPctDyn = tpPctDyn * slRatio
+
+// ============================================================
+// 显示
+// ============================================================
+plot(showST ? stLine : na, title="SuperTrend", color=stTrend==1 ? color.green : color.red, linewidth=2, style=plot.style_linebr)
+bgcolor(showBg and stTrend==1 ? color.new(color.green, 92) : na, title="上涨背景")
+bgcolor(showBg and stTrend==-1 ? color.new(color.red, 92) : na, title="下跌背景")
+
+// TSS 柱状图 (底部)
+plot(showTSS ? tss : na, title="TSS", color=tss>0 ? color.new(color.green, 50) : color.new(color.red, 50), style=plot.style_columns, linewidth=1)
+plot(showTSS ? tssMin : na, title="TSS阈值", color=color.gray, style=plot.style_line, linewidth=1)
+plot(showTSS ? -tssMin : na, title="TSS阈值负", color=color.gray, style=plot.style_line, linewidth=1)
+
+// 信号标记
+plotshape(finalLong ? low : na, title="做多", style=shape.labelup, location=location.belowbar, color=color.green, size=size.small, text="▲", textcolor=color.white)
+plotshape(finalShort ? high : na, title="做空", style=shape.labeldown, location=location.abovebar, color=color.red, size=size.small, text="▼", textcolor=color.white)
+
+// ============================================================
+// 信息面板
+// ============================================================
+var table info = table.new(position.bottom_right, 2, 14, bgcolor=color.new(color.black, 10), border_width=1, border_color=color.gray, frame_width=1, frame_color=color.gray)
+if showInfo and barstate.islast
+    table.cell(info, 0, 0, "项目", text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 1, 0, "状态", text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 0, 1, "波动率", text_color=color.white)
+    tierColor = isHighVol ? color.red : (isMedVol ? color.yellow : color.gray)
+    table.cell(info, 1, 1, volTier + " (" + str.tostring(atrPctAvg * 100, "#.###") + "%)", text_color=tierColor)
+    table.cell(info, 0, 2, "SuperTrend", text_color=color.white)
+    table.cell(info, 1, 2, stTrend==1 ? "↑" : "↓", text_color=stTrend==1 ? color.green : color.red)
+    table.cell(info, 0, 3, "TSS", text_color=color.white)
+    tssOK = math.abs(tss) >= tssMin
+    table.cell(info, 1, 3, str.tostring(tss, "#.#") + (tssOK ? " ✓" : " ✗"), text_color=tssOK ? color.green : color.red)
+    table.cell(info, 0, 4, "MFI", text_color=color.white)
+    table.cell(info, 1, 4, str.tostring(mfiVal, "#.#"), text_color=mfiVal>55 ? color.green : (mfiVal<45 ? color.red : color.gray))
+    table.cell(info, 0, 5, "ADX", text_color=color.white)
+    table.cell(info, 1, 5, str.tostring(adx, "#.#") + (adxOK ? " ✓" : " ✗"), text_color=adxOK ? color.green : color.red)
+    table.cell(info, 0, 6, "动量%", text_color=color.white)
+    table.cell(info, 1, 6, str.tostring(mom, "#.##") + "%", text_color=mom>momTh ? color.green : (mom<-momTh ? color.red : color.gray))
+    table.cell(info, 0, 7, "量比", text_color=color.white)
+    table.cell(info, 1, 7, str.tostring(volRatioBar, "#.##") + "x" + (volRatioOK ? " ✓" : " ✗"), text_color=volRatioOK ? color.green : color.red)
+    table.cell(info, 0, 8, "CMF", text_color=color.white)
+    table.cell(info, 1, 8, str.tostring(cmf, "#.###"), text_color=cmf>0 ? color.green : color.red)
+    table.cell(info, 0, 9, "TP%", text_color=color.white)
+    table.cell(info, 1, 9, str.tostring(tpPctDyn * 100, "#.##") + "% (" + str.tostring(tpMultAtr, "#") + "×ATR)", text_color=color.white)
+    table.cell(info, 0, 10, "SL%", text_color=color.white)
+    table.cell(info, 1, 10, str.tostring(slPctDyn * 100, "#.##") + "% (" + str.tostring(slRatio, "#") + "×TP)", text_color=color.white)
+    table.cell(info, 0, 11, "自适应参数", text_color=color.white)
+    table.cell(info, 1, 11, "tp=" + str.tostring(tpMultAtr, "#") + " sl=" + str.tostring(slRatio, "#") + " tss=" + str.tostring(tssMin, "#"), text_color=color.aqua)
+    table.cell(info, 0, 12, "做多信号", text_color=color.white)
+    table.cell(info, 1, 12, finalLong ? "✓ 触发" : "✗", text_color=finalLong ? color.green : color.red)
+    table.cell(info, 0, 13, "做空信号", text_color=color.white)
+    table.cell(info, 1, 13, finalShort ? "✓ 触发" : "✗", text_color=finalShort ? color.green : color.red)
+
+// ============================================================
+// 报警
+// ============================================================
+alertcondition(finalLong, title="v15 做多信号", message="{{ticker}} v15 做多信号 | {{interval}}")
+alertcondition(finalShort, title="v15 做空信号", message="{{ticker}} v15 做空信号 | {{interval}}")
+alertcondition(stTrend != stTrend[1], title="SuperTrend翻转", message="{{ticker}} SuperTrend 方向翻转")

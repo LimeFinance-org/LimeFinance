@@ -60,3 +60,6 @@ event_contract_research/data*/
 !**/.env.example
 *.pem
 *.key
+
+# Local embedded browser profiles and runtime state
+**/webview-data/

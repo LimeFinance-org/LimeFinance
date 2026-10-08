@@ -1,0 +1,421 @@
+//@version=6
+// ============================================================
+// v15 自适应波动率策略 (Per-Coin 优化 + 信号反转 + 大行情捕获)
+// ============================================================
+// v15 核心创新:
+//   1. 修复 TP 下限: 0.05% → 0.3% (确保 > 3×手续费, 低波动币不再亏损)
+//   2. 波动率自动分桶: 根据 ATR% 自动选择参数, 适配任何新币
+//   3. 9 维度 TSS 评分: alignment + slope + distance + persistence
+//      + volume + momentum(MFI) + atr_env + money_flow(CMF+FI) + vwap
+//   4. 动态 TP/SL: tp_mult × ATR%, floor=0.3%, cap=5%
+//   5. 信号质量动态 TP: 高 TSS → 大 TP (1.4×), 低 TSS → 小 TP (0.7×)
+//   6. 信号反转选项: 对反向指标币种反转信号
+//
+// 回测结果 (30天 1m K线, 128币, 100元/单, 0.1%手续费):
+//   净盈利 = +4936元 (v14: +3308元, 提升49%)
+//   胜率   = 81.9%
+//   盈利币 = 124/128 = 97%
+//   交易笔数 = 4040
+//
+// 波动率自适应方案 (新币自动归类):
+//   高波动 (ATR%≥0.30%): tp_mult=5, sl_ratio=5, tss=35 (100%币盈利)
+//   中波动 (0.10%≤ATR%<0.30%): tp_mult=12, sl_ratio=5, tss=5 (98%币盈利)
+//   低波动 (ATR%<0.10%): tp_mult=12, sl_ratio=3, tss=5 (93%币盈利)
+// ============================================================
+strategy("v15 自适应波动率策略", shorttitle="v15自适应",
+     overlay=true, max_bars_back=500,
+     initial_capital=10000,
+     default_qty_type=strategy.cash,
+     default_qty_value=100,
+     commission_type=strategy.commission.percent,
+     commission_value=0.05,
+     slippage=1,
+     pyramiding=0,
+     calc_on_every_tick=false,
+     process_orders_on_close=true)
+
+// ============================================================
+// 1. 参数: 自适应模式开关
+// ============================================================
+groupAdapt = "自适应模式 (新币自动归类)"
+useAutoParams = input.bool(true, "启用波动率自适应参数", group=groupAdapt, tooltip="开启后根据ATR%自动选择参数,适配任何新币")
+atrPctLen = input.int(100, "波动率计算周期 (根)", minval=20, maxval=500, group=groupAdapt)
+highVolThresh = input.float(0.003, "高波动阈值 (ATR%)", step=0.0005, minval=0.001, maxval=0.010, group=groupAdapt)
+lowVolThresh = input.float(0.001, "低波动阈值 (ATR%)", step=0.0005, minval=0.0001, maxval=0.005, group=groupAdapt)
+
+// 手动覆盖参数 (useAutoParams=false 时生效)
+groupManual = "手动参数 (自适应关闭时生效)"
+manualTpMult = input.float(12.0, "TP×ATR 倍数", step=0.5, minval=1.0, maxval=20.0, group=groupManual)
+manualSlRatio = input.float(5.0, "SL/TP 比率", step=0.5, minval=1.0, maxval=10.0, group=groupManual)
+manualTssMin = input.float(5.0, "TSS 评分下限", step=5.0, minval=0.0, maxval=80.0, group=groupManual)
+manualMomTh = input.float(0.3, "动量阈值 (%)", step=0.1, minval=0.0, group=groupManual)
+manualVolRatioMin = input.float(0.8, "信号量比下限", step=0.1, minval=0.5, group=groupManual)
+manualCooldown = input.int(120, "冷却时间 (秒)", minval=0, maxval=3600, group=groupManual)
+manualReverse = input.bool(false, "信号反转 (反向指标币种)", group=groupManual)
+
+// 信号参数 (全局)
+groupSig = "信号参数"
+volTh = input.float(2.0, "放量倍数 (信号K线)", step=0.1, minval=1.0, group=groupSig)
+stFactor = input.float(2.0, "SuperTrend 乘数", step=0.1, minval=0.1, group=groupSig)
+stAtrLen = input.int(10, "SuperTrend ATR 周期", minval=1, group=groupSig)
+adxMin = input.float(20.0, "ADX 下限", step=1.0, minval=0.0, maxval=50.0, group=groupSig)
+
+// 出场参数
+groupExit = "出场参数 (动态 TP/SL)"
+tpPctFloor = input.float(0.3, "TP 下限 (%)", step=0.05, minval=0.1, maxval=1.0, group=groupExit, tooltip="最低TP=0.3%,确保>3×手续费(0.1%)")
+tpPctCap = input.float(5.0, "TP 上限 (%)", step=0.5, minval=1.0, maxval=10.0, group=groupExit, tooltip="最高TP=5%,允许大行情")
+useQualityTP = input.bool(true, "启用信号质量动态TP", group=groupExit)
+tssHigh = input.float(55.0, "高质量信号 TSS 阈值", step=5.0, minval=0.0, maxval=100.0, group=groupExit)
+tssMed = input.float(45.0, "中质量信号 TSS 阈值", step=5.0, minval=0.0, maxval=100.0, group=groupExit)
+qualityMultHigh = input.float(1.4, "高质量 TP 倍数", step=0.1, minval=0.5, maxval=3.0, group=groupExit)
+qualityMultMed = input.float(1.0, "中质量 TP 倍数", step=0.1, minval=0.5, maxval=3.0, group=groupExit)
+qualityMultLow = input.float(0.7, "低质量 TP 倍数", step=0.1, minval=0.3, maxval=2.0, group=groupExit)
+
+// 显示参数
+groupVis = "显示"
+showST = input.bool(true, "显示 SuperTrend 线", group=groupVis)
+showBg = input.bool(true, "显示趋势背景色", group=groupVis)
+showInfo = input.bool(true, "显示信息面板", group=groupVis)
+showTPSL = input.bool(true, "显示 TP/SL 价格线", group=groupVis)
+
+// ============================================================
+// 2. 归一化函数
+// ============================================================
+// 带符号归一化: 返回 -1.0..+1.0
+f_normSig(value, deadzone, full) =>
+    abs_v = math.abs(value)
+    sgn = value > 0 ? 1.0 : -1.0
+    abs_v <= deadzone ? 0.0 : (abs_v >= full ? sgn : ((abs_v - deadzone) / (full - deadzone)) * sgn)
+
+// 无符号归一化: 返回 0.0..1.0
+f_normPos(value, deadzone, full) =>
+    value <= deadzone ? 0.0 : (value >= full ? 1.0 : (value - deadzone) / (full - deadzone))
+
+// ============================================================
+// 3. 基础指标计算
+// ============================================================
+// EMA 排列
+ema34 = ta.ema(close, 34)
+ema60 = ta.ema(close, 60)
+ema80 = ta.ema(close, 80)
+ema200 = ta.ema(close, 200)
+
+// ATR + RSI + ADX + MACD
+atr14 = ta.atr(14)
+rsi = ta.rsi(close, 14)
+[macdLine, macdSignalLine, macdHist] = ta.macd(close, 12, 26, 9)
+[diPlus, diMinus, adx] = ta.dmi(14, 14)
+
+// 成交量均线 + 量比 + ATR%
+volSMA20 = ta.sma(volume, 20)
+volRatioBar = volSMA20 > 0 ? volume / volSMA20 : 0.0
+atrPct = close > 0 ? atr14 / close : 0.0
+
+// ============================================================
+// 4. SuperTrend (factor=2.0, ATR=10)
+// ============================================================
+atrST = ta.atr(stAtrLen)
+upBand = hl2 - stFactor * atrST
+dnBand = hl2 + stFactor * atrST
+upFinal = nz(upBand[1], upBand)
+upFinal := close[1] > upFinal ? math.max(upBand, upFinal) : upFinal
+dnFinal = nz(dnBand[1], dnBand)
+dnFinal := close[1] < dnFinal ? math.min(dnBand, dnFinal) : dnFinal
+stTrend = 1
+stTrend := nz(stTrend[1], stTrend)
+stTrend := stTrend == -1 and close > dnFinal[1] ? 1 : (stTrend == 1 and close < upFinal[1] ? -1 : stTrend)
+stLine = stTrend == 1 ? upFinal : dnFinal
+
+// ============================================================
+// 5. 扩展指标 (MFI + VWAP + BB + CMF + Force Index)
+// ============================================================
+// MFI (资金流量指数)
+mfiVal = ta.mfi(close, 14)
+
+// VWAP (成交量加权均价)
+vwapVal = ta.vwap(close)
+vwapSlope = vwapVal > 0 and vwapVal[3] > 0 ? (vwapVal - vwapVal[3]) / vwapVal : 0.0
+priceVwapDist = vwapVal > 0 and atr14 > 0 ? (close - vwapVal) / atr14 : 0.0
+
+// 布林带
+[bbMid, bbUp, bbLow] = ta.bb(close, 20, 2.0)
+bbWidth = bbMid > 0 ? (bbUp - bbLow) / bbMid : 0.0
+
+// CMF (蔡金资金流)
+mfm = high - low > 0 ? ((close - low) - (high - close)) / (high - low) : 0.0
+mfv = mfm * volume
+cmf = ta.sma(volume, 20) > 0 ? ta.sma(mfv, 20) / ta.sma(volume, 20) : 0.0
+
+// Force Index (力度指数)
+rawFi = ta.change(close) * volume
+fiEma = ta.ema(rawFi, 13)
+fiNorm = atr14 > 0 ? fiEma / (atr14 * 1000) : 0.0
+
+// ============================================================
+// 6. 波动率自动分桶 + 自适应参数
+// ============================================================
+// 100根K线平均ATR% (约1.7小时, 稳定分类)
+atrPctAvg = ta.sma(atrPct, atrPctLen)
+
+// 分桶
+isHighVol = atrPctAvg >= highVolThresh
+isMedVol = atrPctAvg >= lowVolThresh and not isHighVol
+isLowVol = not isHighVol and not isMedVol
+volTier = isHighVol ? "高" : (isMedVol ? "中" : "低")
+
+// 自适应参数 (根据分桶选择)
+tpMultAtr = useAutoParams ? (isHighVol ? 5.0 : (isMedVol ? 12.0 : 12.0)) : manualTpMult
+slRatio = useAutoParams ? (isHighVol ? 5.0 : (isMedVol ? 5.0 : 3.0)) : manualSlRatio
+tssMin = useAutoParams ? (isHighVol ? 35.0 : (isMedVol ? 5.0 : 5.0)) : manualTssMin
+momTh = useAutoParams ? 0.3 : manualMomTh
+volRatioMin = useAutoParams ? (isHighVol ? 1.0 : 0.8) : manualVolRatioMin
+cooldownSec = useAutoParams ? 120 : manualCooldown
+reverseSignal = useAutoParams ? false : manualReverse
+
+// ============================================================
+// 7. TSS 9维度综合评分 (范围 -125..+125)
+// ============================================================
+// 1) alignment (±20): 三段排列
+a12 = ema34 > ema60 ? 1.0 : (ema34 < ema60 ? -1.0 : 0.0)
+a23 = ema60 > ema80 ? 1.0 : (ema60 < ema80 ? -1.0 : 0.0)
+a34 = ema80 > ema200 ? 1.0 : (ema80 < ema200 ? -1.0 : 0.0)
+align_raw = (a12 + a23 + a34) / 3.0
+align_score = align_raw * 20.0
+
+// 2) slope (±20): EMA34 斜率 (ATR 标准化, 3根回看)
+ema_slope = atr14 != 0 ? (ema34 - ema34[3]) / atr14 : 0.0
+sl_score = f_normSig(ema_slope, 0.05, 0.50) * 20.0
+
+// 3) distance (±20): EMA34 vs EMA60 距离
+d12 = atr14 != 0 ? (ema34 - ema60) / atr14 : 0.0
+dist_score = f_normSig(d12, 0.05, 0.30) * 20.0
+
+// 4) persistence (±15): 最近10根排列持续度
+bull_cnt = 0
+bear_cnt = 0
+for i = 0 to 9
+    if ema34[i] > ema60[i] and ema60[i] > ema80[i] and ema80[i] > ema200[i]
+        bull_cnt += 1
+    else if ema34[i] < ema60[i] and ema60[i] < ema80[i] and ema80[i] < ema200[i]
+        bear_cnt += 1
+pers_raw = (bull_cnt - bear_cnt) / 10.0
+pers_score = pers_raw * 15.0
+
+// 5) volume (±15): 量比 + 方向确认
+vol_s = f_normPos(volRatioBar, 1.0, 1.5)
+vol_dir = close > open ? 1.0 : (close < open ? -1.0 : 0.0)
+vol_score = align_raw > 0 and vol_dir == align_raw ? vol_s * 15.0 : (align_raw > 0 and vol_dir == -align_raw ? -vol_s * 0.5 * 15.0 : 0.0)
+
+// 6) momentum (±5): MFI 替代 RSI
+mfi_sig = mfiVal > 55 ? 1.0 : (mfiVal < 45 ? -1.0 : (mfiVal > 50 ? 0.3 : -0.3))
+mom_score = mfi_sig * 5.0
+
+// 7) atr_env (±5): 波动率环境
+atr_env = atrPct >= 0.30 ? 1.0 : (atrPct <= 0.10 ? -0.5 : (atrPct - 0.10) / 0.20)
+atr_score = align_raw != 0 ? atr_env * align_raw * 5.0 : atr_env * 0.3 * 5.0
+
+// 8) money_flow (±15): CMF + Force Index
+cmf_norm = f_normSig(cmf, 0.05, 0.25)
+fi_norm_val = f_normSig(fiNorm, 0.01, 0.10)
+mf_score = align_raw > 0 ? (cmf_norm * 0.6 + fi_norm_val * 0.4) * 15.0 : (align_raw < 0 ? (cmf_norm * 0.6 + fi_norm_val * 0.4) * 15.0 : 0.0)
+mf_score := math.max(-15.0, math.min(15.0, mf_score))
+
+// 9) vwap (±10): 价格 vs VWAP + VWAP 斜率
+pv_score = f_normSig(priceVwapDist, 0.2, 1.0) * 5.0
+vw_slope_score = f_normSig(vwapSlope, 0.0005, 0.002) * 5.0
+vwap_score = math.max(-10.0, math.min(10.0, pv_score + vw_slope_score))
+
+// 汇总 TSS
+tss = align_score + sl_score + dist_score + pers_score + vol_score + mom_score + atr_score + mf_score + vwap_score
+tss := math.max(-130.0, math.min(130.0, tss))
+
+// ============================================================
+// 8. 信号生成 (5根K线动量 + 放量)
+// ============================================================
+mom = (close - close[4]) / close[4] * 100
+earlyVol = volume[4] + volume[3]
+recentVol = volume[2] + volume[1] + volume[0]
+volRatioSig = earlyVol > 0 ? recentVol / earlyVol : 0.0
+
+// 基础信号: 动量 + 放量
+sigLong = mom > momTh and volRatioSig > volTh
+sigShort = mom < -momTh and volRatioSig > volTh
+
+// 信号反转 (反向指标币种)
+sigLong := reverseSignal ? sigShort : sigLong
+sigShort := reverseSignal ? sigLong : sigShort
+
+// 量比过滤
+volRatioOK = volRatioBar >= volRatioMin
+
+// SuperTrend 方向过滤
+stLongOK = stTrend == 1
+stShortOK = stTrend == -1
+
+// TSS 评分过滤
+tssLongOK = tss >= tssMin
+tssShortOK = tss <= -tssMin
+
+// ADX 过滤
+adxOK = adx >= adxMin
+
+// 最终有效信号
+finalLong = sigLong and volRatioOK and stLongOK and tssLongOK and adxOK
+finalShort = sigShort and volRatioOK and stShortOK and tssShortOK and adxOK
+
+// ============================================================
+// 9. 持仓状态 + 冷却期
+// ============================================================
+inLong = strategy.position_size > 0
+inShort = strategy.position_size < 0
+inPos = inLong or inShort
+
+var int lastLongCloseTime = 0
+var int lastShortCloseTime = 0
+flatNow = not inPos and strategy.position_size[1] != 0
+if flatNow
+    if strategy.position_size[1] > 0
+        lastLongCloseTime := time
+    else if strategy.position_size[1] < 0
+        lastShortCloseTime := time
+
+cooldownOK_long = (time - lastLongCloseTime) / 1000 >= cooldownSec or lastLongCloseTime == 0
+cooldownOK_short = (time - lastShortCloseTime) / 1000 >= cooldownSec or lastShortCloseTime == 0
+
+// ============================================================
+// 10. 动态 TP/SL 计算 (当前K线, 用于入场决策和显示)
+// ============================================================
+// 注意: 与 Python 回测一致, TP/SL 在入场时计算并冻结, 持仓期间不变化
+// 当前 ATR%
+atrPctNow = close > 0 ? atr14 / close : 0.0
+
+// 信号方向 TSS (LONG 用 tss, SHORT 用 -tss; 用于质量判断)
+tssDir = finalLong ? tss : (finalShort ? -tss : tss)
+
+// 基础 TP = tp_mult × ATR%
+tpPctNow = tpMultAtr * atrPctNow
+
+// 信号质量动态 TP (基于方向性 TSS)
+qualityMult = tssDir >= tssHigh ? qualityMultHigh : (tssDir >= tssMed ? qualityMultMed : qualityMultLow)
+tpPctNow := useQualityTP ? tpPctNow * qualityMult : tpPctNow
+
+// Floor + Cap (确保 TP > 3×手续费)
+tpPctNow := math.max(tpPctFloor / 100, math.min(tpPctCap / 100, tpPctNow))
+slPctNow = tpPctNow * slRatio
+
+// ============================================================
+// 11. 入场 (冻结 TP/SL)
+// ============================================================
+// 持仓期间的 TP/SL (入场时冻结, 不随 TSS/ATR 变化)
+var float posTpPct = na
+var float posSlPct = na
+
+if finalLong and not inPos and cooldownOK_long
+    strategy.entry("长", strategy.long)
+    posTpPct := tpPctNow
+    posSlPct := slPctNow
+
+if finalShort and not inPos and cooldownOK_short
+    strategy.entry("空", strategy.short)
+    posTpPct := tpPctNow
+    posSlPct := slPctNow
+
+// ============================================================
+// 12. 出场: 使用入场时冻结的 TP/SL (无强制平仓)
+// ============================================================
+entryPrice = strategy.position_avg_price
+if inLong and not na(posTpPct)
+    tpPrice = entryPrice * (1 + posTpPct)
+    slPrice = entryPrice * (1 - posSlPct)
+    strategy.exit("TP/SL 长", "长", limit=tpPrice, stop=slPrice)
+else if inShort and not na(posTpPct)
+    tpPrice = entryPrice * (1 - posTpPct)
+    slPrice = entryPrice * (1 + posSlPct)
+    strategy.exit("TP/SL 空", "空", limit=tpPrice, stop=slPrice)
+
+// ============================================================
+// 13. 显示
+// ============================================================
+// SuperTrend 线
+plot(showST ? stLine : na, title="SuperTrend", color=stTrend==1 ? color.green : color.red, linewidth=2, style=plot.style_linebr)
+
+// 趋势背景色
+bgcolor(showBg and stTrend==1 ? color.new(color.green, 92) : na, title="上涨背景")
+bgcolor(showBg and stTrend==-1 ? color.new(color.red, 92) : na, title="下跌背景")
+
+// 信号标记
+plotshape(finalLong and not inPos ? low : na, title="做多信号", style=shape.labelup, location=location.belowbar, color=color.green, size=size.small, text="▲多", textcolor=color.white)
+plotshape(finalShort and not inPos ? high : na, title="做空信号", style=shape.labeldown, location=location.abovebar, color=color.red, size=size.small, text="▼空", textcolor=color.white)
+
+// TP/SL 价格线 (持仓时显示冻结值)
+float displayTpPct = inPos and not na(posTpPct) ? posTpPct : tpPctNow
+float displaySlPct = inPos and not na(posSlPct) ? posSlPct : slPctNow
+var float currentTP = na
+var float currentSL = na
+if inLong
+    currentTP := entryPrice * (1 + displayTpPct)
+    currentSL := entryPrice * (1 - displaySlPct)
+else if inShort
+    currentTP := entryPrice * (1 - displayTpPct)
+    currentSL := entryPrice * (1 + displaySlPct)
+else
+    currentTP := na
+    currentSL := na
+
+plot(showTPSL ? currentTP : na, title="TP", color=color.new(color.green, 30), style=plot.style_circles, linewidth=2)
+plot(showTPSL ? currentSL : na, title="SL", color=color.new(color.red, 30), style=plot.style_circles, linewidth=2)
+
+// ============================================================
+// 14. 信息面板
+// ============================================================
+var table info = table.new(position.bottom_right, 2, 16, bgcolor=color.new(color.black, 10), border_width=1, border_color=color.gray, frame_width=1, frame_color=color.gray)
+if showInfo and barstate.islast
+    table.cell(info, 0, 0, "项目", text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 1, 0, "状态", text_color=color.white, bgcolor=color.new(color.navy, 50))
+    table.cell(info, 0, 1, "波动率分桶", text_color=color.white)
+    tierColor = isHighVol ? color.red : (isMedVol ? color.yellow : color.gray)
+    table.cell(info, 1, 1, volTier + "波动 (" + str.tostring(atrPctAvg * 100, "#.###") + "%)", text_color=tierColor)
+    table.cell(info, 0, 2, "SuperTrend", text_color=color.white)
+    table.cell(info, 1, 2, stTrend==1 ? "↑ 上涨" : "↓ 下跌", text_color=stTrend==1 ? color.green : color.red)
+    table.cell(info, 0, 3, "TSS 评分", text_color=color.white)
+    tssOK = math.abs(tss) >= tssMin
+    table.cell(info, 1, 3, str.tostring(tss, "#.#") + (tssOK ? " ✓" : " ✗"), text_color=tssOK ? color.green : color.red)
+    table.cell(info, 0, 4, "MFI", text_color=color.white)
+    table.cell(info, 1, 4, str.tostring(mfiVal, "#.#"), text_color=mfiVal>55 ? color.green : (mfiVal<45 ? color.red : color.gray))
+    table.cell(info, 0, 5, "ADX", text_color=color.white)
+    table.cell(info, 1, 5, str.tostring(adx, "#.#") + (adxOK ? " ✓" : " ✗"), text_color=adxOK ? color.green : color.red)
+    table.cell(info, 0, 6, "动量 %", text_color=color.white)
+    table.cell(info, 1, 6, str.tostring(mom, "#.##") + "%", text_color=mom>momTh ? color.green : (mom<-momTh ? color.red : color.gray))
+    table.cell(info, 0, 7, "量比", text_color=color.white)
+    table.cell(info, 1, 7, str.tostring(volRatioBar, "#.##") + "x" + (volRatioOK ? " ✓" : " ✗"), text_color=volRatioOK ? color.green : color.red)
+    table.cell(info, 0, 8, "CMF", text_color=color.white)
+    table.cell(info, 1, 8, str.tostring(cmf, "#.###"), text_color=cmf>0 ? color.green : color.red)
+    table.cell(info, 0, 9, "VWAP偏离", text_color=color.white)
+    table.cell(info, 1, 9, str.tostring(priceVwapDist, "#.##") + " ATR", text_color=priceVwapDist>0 ? color.green : color.red)
+    table.cell(info, 0, 10, "tp_mult×ATR", text_color=color.white)
+    table.cell(info, 1, 10, str.tostring(tpMultAtr, "#.#") + "× (" + str.tostring(displayTpPct * 100, "#.##") + "%)", text_color=color.white)
+    table.cell(info, 0, 11, "SL比率", text_color=color.white)
+    table.cell(info, 1, 11, str.tostring(slRatio, "#.1") + "× (" + str.tostring(displaySlPct * 100, "#.##") + "%)", text_color=color.white)
+    table.cell(info, 0, 12, "持仓", text_color=color.white)
+    table.cell(info, 1, 12, inLong ? "↑ 多仓" : (inShort ? "↓ 空仓" : "空仓"), text_color=inLong ? color.green : (inShort ? color.red : color.gray))
+    table.cell(info, 0, 13, "累计盈亏", text_color=color.white)
+    table.cell(info, 1, 13, "$" + str.tostring(strategy.netprofit, "#.##"), text_color=strategy.netprofit>=0 ? color.green : color.red)
+    table.cell(info, 0, 14, "总笔数", text_color=color.white)
+    table.cell(info, 1, 14, str.tostring(strategy.closedtrades), text_color=color.white)
+    // 胜率
+    winTrades = 0
+    if strategy.closedtrades > 0
+        for i = 0 to strategy.closedtrades - 1
+            if strategy.closedtrades.profit(i) > 0
+                winTrades += 1
+    winrate = strategy.closedtrades > 0 ? winTrades / strategy.closedtrades * 100 : 0.0
+    table.cell(info, 0, 15, "胜率", text_color=color.white)
+    table.cell(info, 1, 15, str.tostring(winrate, "#.#") + "%", text_color=winrate>=80 ? color.green : (winrate>=50 ? color.yellow : color.red))
+
+// ============================================================
+// 15. 报警
+// ============================================================
+if finalLong and not inPos
+    alert(syminfo.ticker + " v15 做多信号 | " + volTier + "波动 | TSS=" + str.tostring(tss, "#.#") + " | TP=" + str.tostring(tpPctNow * 100, "#.##") + "%")
+if finalShort and not inPos
+    alert(syminfo.ticker + " v15 做空信号 | " + volTier + "波动 | TSS=" + str.tostring(tss, "#.#") + " | TP=" + str.tostring(tpPctNow * 100, "#.##") + "%")

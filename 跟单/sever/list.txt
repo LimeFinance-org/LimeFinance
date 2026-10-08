@@ -1,0 +1,16 @@
+# 带单者监测列表（自动生成）
+# 格式：URL # 昵称
+
+https://www.binance.com/zh-CN/copy-trading/lead-details/4518310123485426432?timeRange=365D # Haywar海老师api监控
+https://www.binance.com/zh-CN/copy-trading/lead-details/5020746407380682497?timeRange=365D # 淦汇
+https://www.binance.com/zh-CN/copy-trading/lead-details/4971482014090862081?timeRange=365D # 芝麻芝麻
+https://www.binance.com/zh-CN/copy-trading/lead-details/5031454375430644481?timeRange=365D # GoldRush
+https://www.binance.com/zh-CN/copy-trading/lead-details/4678488670579302144?timeRange=365D # 孙大圣1986
+https://www.binance.com/zh-CN/copy-trading/lead-details/4734289256212026368?timeRange=365D # Martin-Hamsters
+https://www.binance.com/zh-CN/copy-trading/lead-details/4989858946318054657?timeRange=365D # 迷糊执行者
+https://www.binance.com/zh-CN/copy-trading/lead-details/4992481587430944257?timeRange=365D # 隐白-BlancV
+https://www.binance.com/zh-CN/copy-trading/lead-details/4662628079386208001?timeRange=365D # 五路财神的小公主
+https://www.binance.com/zh-CN/copy-trading/lead-details/4908633203782592768?timeRange=365D # 玄冥二老
+https://www.binance.com/zh-CN/copy-trading/lead-details/4904884533158362624?timeRange=365D # MCLOISE
+https://www.binance.com/zh-CN/copy-trading/lead-details/4788776444236355328?timeRange=365D # 意钦
+https://www.binance.com/zh-CN/copy-trading/lead-details/4995352820626030848?timeRange=365D # Flowerence29
