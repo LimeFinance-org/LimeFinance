@@ -63,3 +63,6 @@ event_contract_research/data*/
 
 # Local embedded browser profiles and runtime state
 **/webview-data/
+
+# Trained boosters for the 10m index-price event contract model
+event_contract_10m_index/models/

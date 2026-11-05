@@ -98,8 +98,14 @@ def _single(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def build() -> pd.DataFrame:
-    feats = {s: _single(pd.read_parquet(DATA / f"{s}_1m.parquet")) for s in SYMS}
+def build(raw=None, live=False) -> pd.DataFrame:
+    """raw: optional {symbol: 1m frame indexed by open_time ms}. live=True keeps rows whose future label is unknown.
+
+    Row `ts` is the OPEN time of minute t; features are known at its close (ts + 1 minute), which is the decision time.
+    """
+    if raw is None:
+        raw = {s: pd.read_parquet(DATA / f"{s}_1m.parquet") for s in SYMS}
+    feats = {s: _single(raw.pop(s)) for s in SYMS}
     frames = []
     for i, s in enumerate(SYMS):
         o = SYMS[1 - i]
@@ -118,7 +124,7 @@ def build() -> pd.DataFrame:
     df["min_in_hour"] = ts.minute
     df["ts"] = ts
     del frames, feats
-    df = df[(df._miss_back == 0) & (df._miss_fwd == 0)]
+    df = df[(df._miss_back == 0) & ((df._miss_fwd == 0) | live)]
     num = df.select_dtypes("float32").columns
     df[num] = df[num].where(np.isfinite(df[num]))
     return df.reset_index(drop=True)
