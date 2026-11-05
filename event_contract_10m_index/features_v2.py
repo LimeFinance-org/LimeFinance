@@ -43,10 +43,11 @@ def _extra(df):
     f["mt_taker_lsr_30"] = tk.rolling(30).mean()
     return pd.DataFrame({k: v.astype("float32") for k, v in f.items()}, index=df.index)
 
-def build_v2():
+def build_v2(raw_by_sym=None, live=False):
+    """raw_by_sym: optional {symbol: merged 1m frame (build_data_v2 layout)}; live=True keeps rows with unknown labels."""
     singles = {}
     for s in SYMS:
-        raw = pd.read_parquet(DATA / f"{s}_1m_v2.parquet")
+        raw = raw_by_sym.pop(s) if raw_by_sym is not None else pd.read_parquet(DATA / f"{s}_1m_v2.parquet")
         a = _single(raw); b = _extra(raw); del raw
         singles[s] = pd.concat([a, b], axis=1); del a, b; gc.collect()
         print("built", s, singles[s].shape, flush=True)
@@ -68,7 +69,7 @@ def build_v2():
         f["dow"] = ts.dayofweek.astype("float32")
         f["min_in_hour"] = ts.minute.astype("float32")
         f["ts"] = ts
-        f = f[(f._miss_back == 0) & (f._miss_fwd == 0) & (f.ts >= "2021-01-02")]
+        f = f[(f._miss_back == 0) & ((f._miss_fwd == 0) | live) & (f.ts >= "2021-01-02")]
         num = f.select_dtypes("float32").columns
         f[num] = f[num].where(np.isfinite(f[num]))
         frames.append(f.reset_index(drop=True)); gc.collect()

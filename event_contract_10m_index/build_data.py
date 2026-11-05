@@ -21,18 +21,23 @@ def load(kind, sym):
     df.loc[df.open_time > 1e14, "open_time"] //= 1000
     return df.set_index("open_time")
 
-for sym in ["BTCUSDT", "ETHUSDT"]:
-    idx = load("indexPriceKlines", sym)[["open","high","low","close"]].add_prefix("i_")
-    prp = load("klines", sym)[["open","high","low","close","volume","quote_volume","count","taker_buy_volume"]].add_prefix("p_")
-    prem = load("premiumIndexKlines", sym)[["open","high","low","close"]].add_prefix("m_")
-    spot = load("spot", sym)[["open","high","low","close","volume","quote_volume","count","taker_buy_volume"]].add_prefix("s_")
-    df = idx.join(prp, how="outer").join(prem, how="outer").join(spot, how="outer").astype("float64")
-    full = pd.RangeIndex(int(df.index.min()), int(df.index.max()) + 60000, 60000)
-    gaps = len(full) - len(df)
-    df = df.reindex(full)
-    df.index.name = "open_time"
-    print(sym, len(df), "rows", pd.to_datetime(df.index.min(), unit="ms"), "->",
-          pd.to_datetime(df.index.max(), unit="ms"), "missing minutes:", gaps,
-          "index NaN:", int(df.i_close.isna().sum()), "perp NaN:", int(df.p_close.isna().sum()),
-          "prem NaN:", int(df.m_close.isna().sum()), "spot NaN:", int(df.s_close.isna().sum()))
-    df.to_parquet(ROOT / f"{sym}_1m.parquet")
+def main():
+  for sym in ["BTCUSDT", "ETHUSDT"]:
+      idx = load("indexPriceKlines", sym)[["open","high","low","close"]].add_prefix("i_")
+      prp = load("klines", sym)[["open","high","low","close","volume","quote_volume","count","taker_buy_volume"]].add_prefix("p_")
+      prem = load("premiumIndexKlines", sym)[["open","high","low","close"]].add_prefix("m_")
+      spot = load("spot", sym)[["open","high","low","close","volume","quote_volume","count","taker_buy_volume"]].add_prefix("s_")
+      df = idx.join(prp, how="outer").join(prem, how="outer").join(spot, how="outer").astype("float64")
+      full = pd.RangeIndex(int(df.index.min()), int(df.index.max()) + 60000, 60000)
+      gaps = len(full) - len(df)
+      df = df.reindex(full)
+      df.index.name = "open_time"
+      print(sym, len(df), "rows", pd.to_datetime(df.index.min(), unit="ms"), "->",
+            pd.to_datetime(df.index.max(), unit="ms"), "missing minutes:", gaps,
+            "index NaN:", int(df.i_close.isna().sum()), "perp NaN:", int(df.p_close.isna().sum()),
+            "prem NaN:", int(df.m_close.isna().sum()), "spot NaN:", int(df.s_close.isna().sum()))
+      df.to_parquet(ROOT / f"{sym}_1m.parquet")
+
+
+if __name__ == "__main__":
+    main()

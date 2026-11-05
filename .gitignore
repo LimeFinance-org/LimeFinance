@@ -66,3 +66,5 @@ event_contract_research/data*/
 
 # Trained boosters for the 10m index-price event contract model
 event_contract_10m_index/models/
+event_contract_10m_index/models_live/
+event_contract_10m_index/results_v2/
