@@ -19,10 +19,13 @@ def chunk(product, start):
             time.sleep(2 ** i)
     print("FAIL", product, start, flush=True); return []
 
+START = sys.argv[1] if len(sys.argv) > 1 else "2021-01-01"
+END = sys.argv[2] if len(sys.argv) > 2 else "2026-11-05"
+SUFFIX = sys.argv[3] if len(sys.argv) > 3 else ""
 for product in ["BTC-USD", "ETH-USD"]:
-    f = OUT / f"{product}.parquet"
+    f = OUT / f"{product}{SUFFIX}.parquet"
     if f.exists(): continue
-    starts = list(pd.date_range("2021-01-01", "2026-11-05", freq="300min", tz="UTC"))
+    starts = list(pd.date_range(START, END, freq="300min", tz="UTC"))
     rows = []
     with cf.ThreadPoolExecutor(24) as ex:
         for k, res in enumerate(ex.map(lambda s: chunk(product, s), starts)):
