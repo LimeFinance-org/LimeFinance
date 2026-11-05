@@ -5,6 +5,7 @@ confidences, sized to --per-day signals per day (both symbols together). Start-u
 
     python train_live.py                       # once: trains models_live/ on all data
     python predict_live.py --per-day 20 --loop # every minute: UP / DOWN / SKIP per symbol
+    python predict_live.py --per-day 20 --anti-cluster --loop   # max one signal per symbol per 10 min (lower drawdown)
     python predict_live.py --fixed top0.2pct --models models   # old V1 fixed-threshold mode (models from train_final.py)
 
 Needs network access to fapi.binance.com and api.binance.com.
@@ -49,10 +50,20 @@ def predict(models, feats, n):
     return df[["ts", "sym"]].assign(p=p)
 
 
-def emit(r, th):
+LAST_FIRE = {}
+
+
+def emit(r, th, anti_cluster=False):
     conf = abs(r.p - 0.5); side = "UP" if r.p > 0.5 else "DOWN"
+    tag = side if conf >= th else "SKIP"
+    if tag != "SKIP" and anti_cluster:
+        last = LAST_FIRE.get(r.sym)
+        if last is not None and r.ts - last < pd.Timedelta(minutes=10):
+            tag = "SKIP(cluster)"
+        else:
+            LAST_FIRE[r.sym] = r.ts
     print(f"{r.ts + pd.Timedelta(minutes=1):%Y-%m-%d %H:%M} UTC {SYMS[int(r.sym)]} p_up={r.p:.4f} conf={conf:.4f} "
-          f"th={th:.4f} -> {side if conf >= th else 'SKIP'}", flush=True)
+          f"th={th:.4f} -> {tag}", flush=True)
 
 
 def main():
@@ -60,6 +71,7 @@ def main():
     ap.add_argument("--per-day", type=float, default=10, help="target signals/day (rolling 7-day quantile threshold)")
     ap.add_argument("--fixed", default=None, help="use a fixed V1 threshold from frozen_config.json instead, e.g. top0.2pct")
     ap.add_argument("--models", default="models_live")
+    ap.add_argument("--anti-cluster", action="store_true", help="at most one signal per symbol per 10 minutes")
     ap.add_argument("--loop", action="store_true")
     a = ap.parse_args()
     mdir = HERE / a.models
@@ -83,7 +95,7 @@ def main():
             if a.fixed:
                 new = cur[cur.ts == cur.ts.max()]
             for r in new.itertuples():
-                emit(r, th); seen.add((r.ts, r.sym))
+                emit(r, th, a.anti_cluster); seen.add((r.ts, r.sym))
                 if confs is not None: confs.append(abs(r.p - 0.5))
         except Exception as e:  # network hiccup: skip this minute
             print("error:", e, flush=True)
