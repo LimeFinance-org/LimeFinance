@@ -68,3 +68,5 @@ event_contract_research/data*/
 event_contract_10m_index/models/
 event_contract_10m_index/models_live/
 event_contract_10m_index/results_v2/
+event_contract_10m_index/catboost_info/
+event_contract_10m_index/cv_queue.done
