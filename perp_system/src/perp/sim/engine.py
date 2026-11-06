@@ -292,10 +292,12 @@ class Engine:
     def _close_bar(self, bars: Bars, i: int, t: int):
         marks = self._marks(bars, i, "close")
         equity = self.acct.margin_balance(marks)
-        if self.compounding == "half" and not self.acct.positions and self.acct.wallet > self.high_water_wallet:
-            # half of each new realized profit leaves the futures wallet
+        if (self.compounding == "half" and (t + 60_000) % 86_400_000 == 0
+                and self.acct.wallet > self.high_water_wallet):
+            # once a day (00:00 UTC): half of the new realized profit above the previous
+            # high-water mark is transferred out, limited by the available balance
             gain = self.acct.wallet - self.high_water_wallet
-            self.acct.withdraw(gain / 2)
+            self.acct.withdraw(min(gain / 2, max(self.acct.available(marks), 0.0)))
             self.high_water_wallet = self.acct.wallet
             equity = self.acct.margin_balance(marks)
         total = equity + self.acct.withdrawn

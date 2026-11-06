@@ -31,7 +31,7 @@ from perp.research.daily_study import funding_panel
 from perp.research.model import _shift, _ym
 from perp.research.xs_daily import lagdiff, roll_mean
 from perp.sim.account import Account
-from perp.sim.engine import Bars, Context, Engine, Order
+from perp.sim.engine import Bars, Context, Engine, Order, SlippageModel
 from perp.universe import load_daily
 
 MIN_MS = 60_000
@@ -48,6 +48,8 @@ class CarryParams:
     rebalance_band: float = 0.2    # skip trades smaller than this fraction of the target
     compounding: str = "full"
     end_day: str = "2025-12-31"    # last decision day available to the signal
+    slip_mult: float = 1.0         # stress test: multiply every slippage component
+    record_every: int = 1          # equity/drawdown sampled every N minutes
 
 
 def target_weights(p: CarryParams):
@@ -141,20 +143,28 @@ class CarryStrategy:
         return orders
 
 
-def run(first: str, last: str, p: CarryParams, verbose=True) -> dict:
+def run(first: str, last: str, p: CarryParams, verbose=True, start_ms: int = 0) -> dict:
     rules = load_rules()
     days, syms, W = target_weights(p)
     universe = pl.read_parquet(config.DATA_DIR / "universe.parquet")
     acct = Account(rules=rules, wallet=config.INITIAL_EQUITY)
     strat = CarryStrategy(days, syms, W, rules, p)
-    engine = Engine(acct, strat, compounding=p.compounding)
+    base = SlippageModel()
+    slip = SlippageModel(base.base_bps * p.slip_mult, base.impact_k * p.slip_mult, base.stop_extra_bps * p.slip_mult)
+    engine = Engine(acct, strat, slippage=slip, compounding=p.compounding, record_every=p.record_every)
     y, m = _ym(first)
     y2, m2 = _ym(last)
     monthly = []
     while (y, m) <= (y2, m2):
-        start = int(datetime(y, m, 1, tzinfo=timezone.utc).timestamp() * 1000)
+        start = max(int(datetime(y, m, 1, tzinfo=timezone.utc).timestamp() * 1000), start_ms)
         ny, nm = _shift(y, m, 1)
-        end = min(int(datetime(ny, nm, 1, tzinfo=timezone.utc).timestamp() * 1000), config.SEALED_FROM_MS)
+        import os
+        unlocked = os.environ.get(config.HOLDOUT_UNLOCK_ENV) == "1"
+        limit = config._ms(config.HOLDOUT_END) + DAY_MS if unlocked else config.SEALED_FROM_MS
+        end = min(int(datetime(ny, nm, 1, tzinfo=timezone.utc).timestamp() * 1000), limit)
+        if start >= end:
+            y, m = ny, nm
+            continue
         held = set(syms[j] for j in np.flatnonzero(np.abs(W[[i for i, d in enumerate(days)
                                                               if start - DAY_MS <= datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000 < end]]).sum(0)))
         syms_m = sorted((held | set(acct.positions)) & set(rules))

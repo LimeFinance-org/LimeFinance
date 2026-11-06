@@ -84,13 +84,20 @@ def test_rejects_above_total_notional_cap():
     assert not e.acct.fills and e.rejections["total_notional_cap"] == 1
 
 
-def test_half_compounding_withdraws_half_profit():
-    bars = make_bars([100, 100, 110, 110], [100, 100, 110, 110], [100, 100, 110, 110], [100, 100, 110, 110])
-    s = Script({0: [Order("AAAUSDT", 10.0, "e")], 2: [Order("AAAUSDT", -10.0, "x", reduce_only=True)]})
+def test_half_compounding_withdraws_half_profit_daily_even_with_open_positions():
+    day = 1_699_920_000_000                       # 2023-11-14 00:00 UTC
+    n = 4
+    a = lambda x: np.array(x, dtype=float).reshape(-1, 1)
+    px = [100, 100, 110, 110]
+    bars = Bars(np.arange(n) * 60_000 + day - n * 60_000, ["AAAUSDT"], a(px), a(px), a(px), a(px), a([1e9] * n),
+                a(px), a(px), a(px), {})
+    # buy 20, sell 10 at 110 (realize +100 on half), keep 10 open; last bar closes at 00:00 UTC
+    s = Script({0: [Order("AAAUSDT", 20.0, "e")], 1: [Order("AAAUSDT", -10.0, "x", reduce_only=True)]})
     e = Engine(account(), s, NOSLIP, compounding="half")
     e.run(bars)
-    net = 100.0 - 100 * 10 * 0.0005 - 110 * 10 * 0.0005        # +100 minus taker fees on both legs
-    assert e.acct.withdrawn == pytest.approx(net / 2) and e.acct.wallet == pytest.approx(1000 + net / 2)
+    assert e.acct.positions                                     # still holding
+    net = 100.0 - 100 * 20 * 0.0005 - 110 * 10 * 0.0005
+    assert e.acct.withdrawn == pytest.approx(net / 2)
 
 
 def test_strategy_never_sees_future():
