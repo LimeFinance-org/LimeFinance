@@ -120,3 +120,11 @@ def test_strategy_never_sees_future():
     Engine(account(), a, NOSLIP).run(base)
     Engine(account(), b, NOSLIP).run(poisoned)
     assert a.log[:cut] == b.log[:cut]
+
+
+def test_entry_filled_at_funding_bar_does_not_pay():
+    fund = {T0 + 60_000: {"AAAUSDT": 0.001}}
+    bars = make_bars([100] * 4, [100] * 4, [100] * 4, [100] * 4, funding=fund)
+    e = Engine(account(), Script({0: [Order("AAAUSDT", 1.0, "e")]}), NOSLIP)
+    e.run(bars)
+    assert e.acct.funding_paid == 0.0

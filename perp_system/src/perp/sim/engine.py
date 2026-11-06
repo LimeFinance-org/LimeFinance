@@ -2,6 +2,8 @@
 
 Per 1-minute bar t, in the same order a live loop experiences it:
 
+  0. funding     : if open_time(t) is a funding timestamp, positions held at that
+                   instant (i.e. before t's fills) pay/receive funding at mark
   1. open of t   : market orders decided at the close of t-1 fill at open(t) +
                    latency slippage (never at the decision bar -> no same-bar fill)
   2. inside t    : exchange-side stop / take-profit orders trigger on last-price
@@ -9,8 +11,7 @@ Per 1-minute bar t, in the same order a live loop experiences it:
                    stop and take-profit are inside the bar the stop wins
   3. inside t    : cross-margin liquidation is checked at the adverse mark-price
                    extreme of every position (conservative)
-  4. funding     : settled for positions held at a funding timestamp
-  5. close of t  : equity/drawdown updated; the strategy sees only bars <= t and
+  4. close of t  : equity/drawdown updated; the strategy sees only bars <= t and
                    returns orders for t+1
 
 Strategies never receive data later than the bar being closed. The same
@@ -177,10 +178,10 @@ class Engine:
             t = int(bars.times[i])
             if self.acct.liquidated:
                 break
+            self._settle_funding(bars, t)          # settles at the timestamp, before t's fills
             self._execute_pending(bars, i, t)
             self._check_protections(bars, i, t)
             self._check_liquidation(bars, i, t)
-            self._settle_funding(bars, t)
             self._close_bar(bars, i, t)
 
     def _execute_pending(self, bars: Bars, i: int, t: int):
