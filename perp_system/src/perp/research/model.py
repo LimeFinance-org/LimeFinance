@@ -27,9 +27,10 @@ NON_FEATURES = {"time", "symbol"} | set(LABEL_COLS)
 # Policy subset modelled (index into SL_K, TP_M, HOLD); covers every stop size, two
 # target ratios and four holding times so the selector can trade off speed vs edge.
 POLICIES = [(a, b, q) for a in range(len(SL_K)) for b in (1, 3) for q in (1, 2, 3, 5)]
-PARAMS = dict(objective="huber", alpha=0.01, learning_rate=0.05, n_estimators=300, num_leaves=31,
-              min_child_samples=300, subsample=0.7, subsample_freq=1, colsample_bytree=0.7,
-              reg_lambda=1.0, verbose=-1, n_jobs=4)
+PARAMS = dict(objective="huber", alpha=0.01, learning_rate=0.05, num_leaves=31,
+              min_data_in_leaf=300, bagging_fraction=0.7, bagging_freq=1, feature_fraction=0.7,
+              lambda_l2=1.0, verbose=-1, num_threads=4, seed=7)
+N_ROUNDS = 300
 
 
 def pol_col(p) -> str:
@@ -61,11 +62,13 @@ def fit_predict(train: pl.DataFrame, val: pl.DataFrame) -> tuple[np.ndarray, lis
     Xtr = train.select(feats).to_numpy().astype(np.float32)
     Xva = val.select(feats).to_numpy().astype(np.float32)
     preds = np.zeros((len(val), len(POLICIES)), np.float32)
+    base = lgb.Dataset(Xtr, free_raw_data=False, params={"max_bin": 63})
+    base.construct()
     for k, p in enumerate(POLICIES):
         y = np.clip(train[pol_col(p)].to_numpy(), -0.05, 0.05)
-        m = lgb.LGBMRegressor(**PARAMS)
-        m.fit(Xtr, y)
-        preds[:, k] = m.predict(Xva)
+        ds = lgb.Dataset(Xtr, label=y, reference=base, params={"max_bin": 63})
+        booster = lgb.train(PARAMS, ds, num_boost_round=N_ROUNDS)
+        preds[:, k] = booster.predict(Xva)
     return preds, feats
 
 
