@@ -52,13 +52,15 @@ def _files(dataset: str, symbol: str, interval: str | None, months: list[str], b
             out.append(mf)
         else:
             out += sorted((base / "daily" / dataset / sub).glob(f"{symbol}-*{m}-*.parquet"))
+        if interval:  # gap fills (perp.data.gapfill)
+            out += sorted((base / "patch" / dataset / sub).glob(f"{symbol}-{interval}-{m}-*.parquet"))
     return out
 
 
 def _read(files: list[Path], cols: list[str], tcol: str, start_ms: int, end_ms: int) -> pl.DataFrame | None:
     if not files:
         return None
-    df = pl.read_parquet(files, columns=cols)
+    df = pl.concat([pl.read_parquet(f, columns=cols) for f in files], how="vertical_relaxed")
     return df.filter((pl.col(tcol) >= start_ms) & (pl.col(tcol) < end_ms)).unique(tcol, keep="last").sort(tcol)
 
 
