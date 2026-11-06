@@ -1,0 +1,13 @@
+{
+  "taken_at_utc": "2026-11-06T15:56:41+00:00",
+  "files": {
+    "exchangeInfo.json.gz": {
+      "sha256_raw": "66a4f9836fd10095ad91f899a6e5a31c63ee71b3506394c5927aeefd66075446",
+      "bytes_raw": 1172239
+    },
+    "brackets.json.gz": {
+      "sha256_raw": "96507c2233bd2fb38e0f317067e409b378a73282429f704d748dd5c3da2ae0f8",
+      "bytes_raw": 1690310
+    }
+  }
+}
