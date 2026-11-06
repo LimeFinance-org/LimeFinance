@@ -66,7 +66,7 @@ def test_time_stop():
     bars = make_bars([100] * 6, [100] * 6, [100] * 6, [100] * 6)
     e = Engine(account(), Script({0: [Order("AAAUSDT", 1.0, "e", max_hold_min=2)]}), NOSLIP)
     e.run(bars)
-    assert e.trades[0]["exit_reason"] == "time_stop" and e.trades[0]["close_time"] == T0 + 3 * 60_000
+    assert e.trades[0]["exit_reason"] == "time_stop" and e.trades[0]["close_time"] == T0 + 2 * 60_000   # bars 1 and 2
 
 
 def test_funding_settles_for_held_position():

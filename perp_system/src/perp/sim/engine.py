@@ -57,6 +57,8 @@ class Order:
     stop: float | None = None     # protective stop for the resulting position
     take_profit: float | None = None
     max_hold_min: int | None = None
+    stop_dist: float | None = None     # placed after the fill: stop = fill -/+ stop_dist
+    tp_dist: float | None = None       # placed after the fill: target = fill +/- tp_dist
 
 
 @dataclass
@@ -217,6 +219,10 @@ class Engine:
                     p.stop = o.stop
                 if o.take_profit is not None:
                     p.take_profit = o.take_profit
+                if o.stop_dist is not None:
+                    p.stop = fill_px - side * o.stop_dist
+                if o.tp_dist is not None:
+                    p.take_profit = fill_px + side * o.tp_dist
                 if o.max_hold_min is not None:
                     p.max_hold_min = o.max_hold_min
 
@@ -250,7 +256,8 @@ class Engine:
                     px = max(o, tp) if long and gapped else (min(o, tp) if gapped else tp)
                     self._do_fill(t, sym, -pos.qty, float(px), MAKER_FEE if not gapped else TAKER_FEE, "take_profit")
                     continue
-            if pr.max_hold_min is not None and t - pr.opened_at >= pr.max_hold_min * 60_000:
+            # time stop: exit at the close of the max_hold_min-th bar after entry (entry bar = 1)
+            if pr.max_hold_min is not None and (t - pr.opened_at) // 60_000 + 1 >= pr.max_hold_min:
                 # time stop executes at this bar's close as a market order
                 px = self.slip.price(float(bars.close[i, j]), -1 if long else 1, pos.notional(bars.close[i, j]), qv, vol)
                 self._do_fill(t, sym, -pos.qty, px, TAKER_FEE, "time_stop")
