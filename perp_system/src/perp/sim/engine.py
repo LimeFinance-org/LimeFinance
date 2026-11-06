@@ -188,6 +188,8 @@ class Engine:
 
     def _execute_pending(self, bars: Bars, i: int, t: int):
         orders, self.pending = self.pending, []
+        if not orders:
+            return
         marks_now = {s: float(bars.open[i, bars.col(s)]) for s in bars.symbols if not np.isnan(bars.open[i, bars.col(s)])}
         for o in orders:
             j = bars.col(o.symbol)
