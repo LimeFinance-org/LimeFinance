@@ -34,18 +34,21 @@ def _read_csv_from_zip(path: Path) -> bytes:
         return z.read(z.namelist()[0])
 
 
-def parse(dataset: str, path: Path) -> pl.DataFrame:
+def parse(dataset: str, path: Path, prune: bool = False) -> pl.DataFrame:
     raw = _read_csv_from_zip(path)
     has_header = not raw[:1].isdigit()
     if dataset in KLINE_DATASETS:
         df = pl.read_csv(io.BytesIO(raw), has_header=has_header, new_columns=KLINE_COLS,
                          schema_overrides=KLINE_SCHEMA, infer_schema_length=0)
         df = df.drop("ignore").with_columns([pl.col(c).cast(t) for c, t in KLINE_SCHEMA.items()])
+        if dataset != "klines":   # mark/index/premium: volume columns are meaningless
+            df = df.select("open_time", "open", "high", "low", "close", "close_time")
         # some archives use microseconds; normalise to ms
         df = df.with_columns([
             pl.when(pl.col(c) > 10**14).then(pl.col(c) // 1000).otherwise(pl.col(c)).alias(c)
             for c in ("open_time", "close_time")])
-        return df.unique("open_time", keep="last").sort("open_time")
+        df = df.unique("open_time", keep="last").sort("open_time")
+        return df.drop("close_time", "volume", "taker_buy_volume", strict=False) if prune else df
     if dataset == "fundingRate":
         df = pl.read_csv(io.BytesIO(raw), has_header=True)
         return df.rename({"calc_time": "time"}).with_columns(
@@ -65,12 +68,12 @@ def parquet_path(f: vision.RemoteFile) -> Path:
     return PARQUET_DIR / vision.local_path(f).relative_to(vision.RAW_DIR).with_suffix(".parquet")
 
 
-def convert(dataset: str, f: vision.RemoteFile, keep_zip: bool) -> tuple[str, int]:
+def convert(dataset: str, f: vision.RemoteFile, keep_zip: bool, prune: bool = False) -> tuple[str, int]:
     src = vision.local_path(f)
     dst = parquet_path(f)
     if not dst.exists():
         dst.parent.mkdir(parents=True, exist_ok=True)
-        df = parse(dataset, src)
+        df = parse(dataset, src, prune)
         df.write_parquet(dst, compression="zstd")
     n = pl.scan_parquet(dst).select(pl.len()).collect().item()
     if not keep_zip:
@@ -88,9 +91,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--end", default=HOLDOUT_END)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--keep-zip", action="store_true")
+    ap.add_argument("--plan-file", help="parquet with (symbol, m) rows: download only these months")
+    ap.add_argument("--prune", action="store_true", help="drop columns the research never uses")
     a = ap.parse_args(argv)
 
-    if a.symbols_file:
+    month_filter: dict[str, set[str]] | None = None
+    if a.plan_file:
+        plan = pl.read_parquet(a.plan_file)
+        month_filter = {}
+        for sym, m in zip(plan["symbol"].to_list(), plan["m"].to_list()):
+            month_filter.setdefault(sym, set()).add(f"{m.year:04d}-{m.month:02d}")
+        symbols = sorted(month_filter)
+    elif a.symbols_file:
         symbols = [s.strip() for s in Path(a.symbols_file).read_text().split() if s.strip()]
     elif a.symbols.upper() == "ALL":
         freq = "daily" if a.dataset == "metrics" else "monthly"
@@ -104,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     with ThreadPoolExecutor(a.workers) as ex:
         plans = list(ex.map(lambda s: vision.plan_files(a.dataset, s, interval, a.start, a.end), symbols))
     files = [f for p in plans for f in p]
+    if month_filter is not None:
+        files = [f for f in files if f.period[:7] in month_filter.get(f.key.split("/")[-3 if interval else -2], set())]
     print(f"[plan] {len(files)} files", flush=True)
 
     hashes, errors = vision.download_many(files, workers=a.workers)
@@ -114,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
 
     def _conv(f):
         try:
-            return convert(a.dataset, f, a.keep_zip)
+            return convert(a.dataset, f, a.keep_zip, a.prune)
         except Exception as e:  # noqa: BLE001
             conv_errors.append((f.key, repr(e)))
             return None
