@@ -19,7 +19,7 @@ def synth(n_days=200, seed=0):
 
 
 def test_rules():
-    u = build_universe(synth(), excluded={"TSLAUSDT"}, max_size=10)
+    u = build_universe(synth(), excluded={"TSLAUSDT"}, min_listing_days=90, max_size=10)
     syms = set(u["symbol"])
     assert "TSLAUSDT" not in syms and "USDCUSDT" not in syms
     assert u.filter(pl.col("symbol") == "NEWUSDT").is_empty()      # listed < 90 days
@@ -36,6 +36,16 @@ def test_no_lookahead():
     poisoned = base.with_columns(
         pl.when(pl.col("day_ms") >= cut).then(pl.col("quote_volume") * 1e-6 + 1).otherwise(pl.col("quote_volume"))
         .alias("quote_volume"))
-    a = build_universe(base, excluded=set()).filter(pl.col("day_ms") <= cut)
-    b = build_universe(poisoned, excluded=set()).filter(pl.col("day_ms") <= cut)
+    a = build_universe(base, excluded=set(), min_listing_days=90).filter(pl.col("day_ms") <= cut)
+    b = build_universe(poisoned, excluded=set(), min_listing_days=90).filter(pl.col("day_ms") <= cut)
     assert a.equals(b)
+
+
+def test_listing_date_before_data_start_counts():
+    import datetime as dt
+    base = synth()
+    listing = pl.DataFrame({"symbol": ["AAAUSDT", "BBBUSDT"],
+                            "listing_date": [dt.date(2020, 1, 1), dt.date(2021, 12, 1)]})
+    u = build_universe(base, excluded=set(), min_listing_days=365, listing=listing)
+    assert set(u["symbol"]) == {"AAAUSDT"}                      # BBB only ~1 year old by day 199
+    assert u["day_ms"].min() == D0 + 7 * DAY_MS                 # needs 7 days of volume history

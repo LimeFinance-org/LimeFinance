@@ -40,7 +40,7 @@ TAKER_FEE = 0.0005
 MAKER_FEE = 0.0002
 
 # --- universe (PLAN.md section 4) ---------------------------------------
-MIN_LISTING_DAYS = 90              # point-in-time; user: skip newly listed symbols
+MIN_LISTING_DAYS = 365             # point-in-time; user: skip short-listed symbols (1 year, disk budget)
 MIN_AVG_QUOTE_VOLUME_7D = 20_000_000.0
 MAX_UNIVERSE_SIZE = 150
 EXCLUDED_BASES = {"USDC", "FDUSD", "TUSD", "USDP", "BUSD", "DAI", "USDE", "EUR", "GBP"}

@@ -161,3 +161,20 @@ def download_many(files: list[RemoteFile], workers: int = 16) -> tuple[dict[str,
             except Exception as e:  # noqa: BLE001 - report every failure
                 errors.append((f.key, repr(e)))
     return done, errors
+
+
+def listing_months(symbols: list[str], workers: int = 16) -> dict[str, str]:
+    """Earliest monthly 1d-kline archive per symbol ('YYYY-MM'), i.e. its listing month
+    as far as Binance Vision knows. Symbols with only daily files map to their first day."""
+    def one(sym: str) -> tuple[str, str | None]:
+        for freq in ("monthly", "daily"):
+            try:
+                _, keys = list_prefix(f"{UM}/{freq}/klines/{sym}/1d/")
+            except requests.HTTPError:
+                continue
+            periods = [RemoteFile(k).period for k in keys if k.endswith(".zip")]
+            if periods:
+                return sym, min(periods)
+        return sym, None
+    with ThreadPoolExecutor(workers) as ex:
+        return {s: p for s, p in ex.map(one, symbols) if p}
