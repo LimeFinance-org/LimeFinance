@@ -158,3 +158,27 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def fill_daily(symbols: list[str], day: str) -> int:
+    """Fill one missing UTC day of 1d klines from the official endpoint (Binance Vision
+    lacks e.g. 2026-10-28 for every symbol). Writes parquet/patch/klines/<SYM>/1d/."""
+    from perp.data.fetch import KLINE_SCHEMA
+    t0 = int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp() * 1000)
+    n = 0
+    for sym in symbols:
+        out = PARQUET_DIR / "patch" / "klines" / sym / "1d" / f"{sym}-1d-{day}-api.parquet"
+        if out.exists():
+            continue
+        r = requests.get(API["klines"], params={"symbol": sym, "interval": "1d", "startTime": t0,
+                                                "endTime": t0 + DAY_MS - 1, "limit": 2}, timeout=30)
+        if r.status_code != 200 or not r.json():
+            continue
+        df = pl.DataFrame(r.json(), schema=KLINE_COLS, orient="row").drop("ignore")
+        df = df.with_columns([pl.col(c).cast(t) for c, t in KLINE_SCHEMA.items()]).filter(pl.col("open_time") == t0)
+        if len(df):
+            out.parent.mkdir(parents=True, exist_ok=True)
+            df.write_parquet(out)
+            n += 1
+        time.sleep(0.05)
+    return n

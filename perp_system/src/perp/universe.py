@@ -26,9 +26,9 @@ def load_daily(parquet_dir: Path | None = None) -> pl.DataFrame:
     """All daily klines as (symbol, day_ms, quote_volume, close)."""
     base = (parquet_dir or config.PARQUET_DIR)
     frames = []
-    for d in ("monthly", "daily"):
+    for d in ("monthly", "daily", "patch"):   # patch: days missing from Binance Vision
         g = base / d / "klines"
-        if g.exists():
+        if g.exists() and next(g.glob("*/1d/*.parquet"), None) is not None:
             frames.append(pl.scan_parquet(str(g / "*" / "1d" / "*.parquet"), include_file_paths="path"))
     lf = pl.concat(frames, how="diagonal")
     return (lf.with_columns(pl.col("path").str.extract(r"klines/([^/]+)/1d/").alias("symbol"))
