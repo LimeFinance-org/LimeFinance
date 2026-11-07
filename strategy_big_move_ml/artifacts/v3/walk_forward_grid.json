@@ -1,0 +1,6534 @@
+[
+ {
+  "filter": "none",
+  "th_entry": 0.175,
+  "fold_trades": [
+   420,
+   632,
+   428
+  ],
+  "fold_net_pct": [
+   -44.59,
+   55.71,
+   1.99
+  ],
+  "fold_maxdd_pct": [
+   78.21,
+   51.94,
+   37.93
+  ],
+  "fold_win_rate": [
+   0.2929,
+   0.3481,
+   0.3458
+  ],
+  "fold_pf": [
+   0.842,
+   1.278,
+   1.011
+  ],
+  "fold_scores": [
+   -0.57,
+   1.073,
+   0.052
+  ],
+  "median_score": 0.052,
+  "sum_net_pct": 13.11,
+  "eligible": true
+ },
+ {
+  "filter": "none",
+  "th_entry": 0.2,
+  "fold_trades": [
+   316,
+   417,
+   212
+  ],
+  "fold_net_pct": [
+   -7.72,
+   68.64,
+   50.62
+  ],
+  "fold_maxdd_pct": [
+   72.41,
+   36.66,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2753,
+   0.3189,
+   0.4009
+  ],
+  "fold_pf": [
+   0.965,
+   1.465,
+   1.524
+  ],
+  "fold_scores": [
+   -0.107,
+   1.872,
+   3.366
+  ],
+  "median_score": 1.872,
+  "sum_net_pct": 111.54,
+  "eligible": true
+ },
+ {
+  "filter": "none",
+  "th_entry": 0.225,
+  "fold_trades": [
+   243,
+   292,
+   88
+  ],
+  "fold_net_pct": [
+   12.87,
+   77.97,
+   38.96
+  ],
+  "fold_maxdd_pct": [
+   52.26,
+   30.34,
+   14.48
+  ],
+  "fold_win_rate": [
+   0.2716,
+   0.3048,
+   0.375
+  ],
+  "fold_pf": [
+   1.083,
+   1.683,
+   1.782
+  ],
+  "fold_scores": [
+   0.246,
+   2.57,
+   2.691
+  ],
+  "median_score": 2.57,
+  "sum_net_pct": 129.8,
+  "eligible": true
+ },
+ {
+  "filter": "none",
+  "th_entry": 0.25,
+  "fold_trades": [
+   189,
+   190,
+   50
+  ],
+  "fold_net_pct": [
+   -17.74,
+   80.93,
+   22.82
+  ],
+  "fold_maxdd_pct": [
+   49.03,
+   20.92,
+   12.64
+  ],
+  "fold_win_rate": [
+   0.2381,
+   0.3158,
+   0.34
+  ],
+  "fold_pf": [
+   0.869,
+   2.119,
+   1.767
+  ],
+  "fold_scores": [
+   -0.362,
+   3.869,
+   1.805
+  ],
+  "median_score": 1.805,
+  "sum_net_pct": 86.01,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   402,
+   567,
+   368
+  ],
+  "fold_net_pct": [
+   -53.93,
+   63.01,
+   13.57
+  ],
+  "fold_maxdd_pct": [
+   82.69,
+   46.82,
+   30.67
+  ],
+  "fold_win_rate": [
+   0.2761,
+   0.3457,
+   0.3641
+  ],
+  "fold_pf": [
+   0.807,
+   1.342,
+   1.083
+  ],
+  "fold_scores": [
+   -0.652,
+   1.346,
+   0.442
+  ],
+  "median_score": 0.442,
+  "sum_net_pct": 22.65,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   310,
+   386,
+   184
+  ],
+  "fold_net_pct": [
+   -4.6,
+   75.62,
+   38.19
+  ],
+  "fold_maxdd_pct": [
+   70.95,
+   29.32,
+   12.95
+  ],
+  "fold_win_rate": [
+   0.2774,
+   0.3264,
+   0.3859
+  ],
+  "fold_pf": [
+   0.978,
+   1.547,
+   1.437
+  ],
+  "fold_scores": [
+   -0.065,
+   2.579,
+   2.949
+  ],
+  "median_score": 2.579,
+  "sum_net_pct": 109.21,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   243,
+   276,
+   81
+  ],
+  "fold_net_pct": [
+   2.0,
+   69.6,
+   32.25
+  ],
+  "fold_maxdd_pct": [
+   57.68,
+   30.07,
+   14.43
+  ],
+  "fold_win_rate": [
+   0.2675,
+   0.3007,
+   0.358
+  ],
+  "fold_pf": [
+   1.013,
+   1.644,
+   1.675
+  ],
+  "fold_scores": [
+   0.035,
+   2.315,
+   2.235
+  ],
+  "median_score": 2.235,
+  "sum_net_pct": 103.85,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   186,
+   176,
+   43
+  ],
+  "fold_net_pct": [
+   -18.87,
+   76.61,
+   25.26
+  ],
+  "fold_maxdd_pct": [
+   52.1,
+   16.7,
+   12.74
+  ],
+  "fold_win_rate": [
+   0.2258,
+   0.3295,
+   0.3953
+  ],
+  "fold_pf": [
+   0.862,
+   2.162,
+   1.952
+  ],
+  "fold_scores": [
+   -0.362,
+   4.587,
+   1.983
+  ],
+  "median_score": 1.983,
+  "sum_net_pct": 83.0,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   381,
+   508,
+   298
+  ],
+  "fold_net_pct": [
+   -46.55,
+   68.1,
+   18.47
+  ],
+  "fold_maxdd_pct": [
+   81.86,
+   45.65,
+   26.85
+  ],
+  "fold_win_rate": [
+   0.2756,
+   0.3386,
+   0.3557
+  ],
+  "fold_pf": [
+   0.828,
+   1.411,
+   1.132
+  ],
+  "fold_scores": [
+   -0.569,
+   1.492,
+   0.688
+  ],
+  "median_score": 0.688,
+  "sum_net_pct": 40.02,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   302,
+   339,
+   146
+  ],
+  "fold_net_pct": [
+   -14.6,
+   87.36,
+   27.15
+  ],
+  "fold_maxdd_pct": [
+   74.22,
+   26.93,
+   13.22
+  ],
+  "fold_win_rate": [
+   0.2649,
+   0.3274,
+   0.3562
+  ],
+  "fold_pf": [
+   0.932,
+   1.732,
+   1.377
+  ],
+  "fold_scores": [
+   -0.197,
+   3.244,
+   2.054
+  ],
+  "median_score": 2.054,
+  "sum_net_pct": 99.91,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   238,
+   231,
+   67
+  ],
+  "fold_net_pct": [
+   2.03,
+   82.32,
+   16.52
+  ],
+  "fold_maxdd_pct": [
+   53.09,
+   25.23,
+   17.14
+  ],
+  "fold_win_rate": [
+   0.2605,
+   0.3377,
+   0.3284
+  ],
+  "fold_pf": [
+   1.013,
+   1.946,
+   1.401
+  ],
+  "fold_scores": [
+   0.038,
+   3.263,
+   0.964
+  ],
+  "median_score": 0.964,
+  "sum_net_pct": 100.87,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   179,
+   153,
+   35
+  ],
+  "fold_net_pct": [
+   -10.78,
+   58.59,
+   10.07
+  ],
+  "fold_maxdd_pct": [
+   46.44,
+   16.69,
+   15.52
+  ],
+  "fold_win_rate": [
+   0.2235,
+   0.3203,
+   0.3143
+  ],
+  "fold_pf": [
+   0.915,
+   1.956,
+   1.465
+  ],
+  "fold_scores": [
+   -0.232,
+   3.51,
+   0.649
+  ],
+  "median_score": 0.649,
+  "sum_net_pct": 57.88,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   365,
+   402,
+   230
+  ],
+  "fold_net_pct": [
+   -51.64,
+   68.34,
+   15.86
+  ],
+  "fold_maxdd_pct": [
+   80.27,
+   40.92,
+   21.42
+  ],
+  "fold_win_rate": [
+   0.2603,
+   0.3582,
+   0.3522
+  ],
+  "fold_pf": [
+   0.807,
+   1.511,
+   1.144
+  ],
+  "fold_scores": [
+   -0.643,
+   1.67,
+   0.74
+  ],
+  "median_score": 0.74,
+  "sum_net_pct": 32.56,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   276,
+   269,
+   99
+  ],
+  "fold_net_pct": [
+   -16.96,
+   90.25,
+   19.9
+  ],
+  "fold_maxdd_pct": [
+   73.88,
+   25.02,
+   13.16
+  ],
+  "fold_win_rate": [
+   0.2572,
+   0.3383,
+   0.3333
+  ],
+  "fold_pf": [
+   0.915,
+   1.923,
+   1.392
+  ],
+  "fold_scores": [
+   -0.23,
+   3.607,
+   1.512
+  ],
+  "median_score": 1.512,
+  "sum_net_pct": 93.19,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   213,
+   186,
+   47
+  ],
+  "fold_net_pct": [
+   4.25,
+   82.78,
+   9.0
+  ],
+  "fold_maxdd_pct": [
+   50.56,
+   18.52,
+   12.71
+  ],
+  "fold_win_rate": [
+   0.2582,
+   0.328,
+   0.3191
+  ],
+  "fold_pf": [
+   1.03,
+   2.153,
+   1.318
+  ],
+  "fold_scores": [
+   0.084,
+   4.47,
+   0.708
+  ],
+  "median_score": 0.708,
+  "sum_net_pct": 96.03,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   160,
+   123,
+   25
+  ],
+  "fold_net_pct": [
+   -24.95,
+   53.23,
+   6.85
+  ],
+  "fold_maxdd_pct": [
+   46.44,
+   14.0,
+   13.87
+  ],
+  "fold_win_rate": [
+   0.1938,
+   0.3008,
+   0.32
+  ],
+  "fold_pf": [
+   0.791,
+   2.045,
+   1.419
+  ],
+  "fold_scores": [
+   -0.537,
+   3.802,
+   0.494
+  ],
+  "median_score": 0.494,
+  "sum_net_pct": 35.13,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   406,
+   567,
+   395
+  ],
+  "fold_net_pct": [
+   -41.89,
+   66.34,
+   2.21
+  ],
+  "fold_maxdd_pct": [
+   77.6,
+   47.21,
+   36.96
+  ],
+  "fold_win_rate": [
+   0.2833,
+   0.351,
+   0.3443
+  ],
+  "fold_pf": [
+   0.848,
+   1.362,
+   1.013
+  ],
+  "fold_scores": [
+   -0.54,
+   1.405,
+   0.06
+  ],
+  "median_score": 0.06,
+  "sum_net_pct": 26.66,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   311,
+   377,
+   196
+  ],
+  "fold_net_pct": [
+   -8.56,
+   80.17,
+   30.92
+  ],
+  "fold_maxdd_pct": [
+   69.01,
+   28.09,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2733,
+   0.3316,
+   0.3827
+  ],
+  "fold_pf": [
+   0.96,
+   1.596,
+   1.327
+  ],
+  "fold_scores": [
+   -0.124,
+   2.854,
+   2.056
+  ],
+  "median_score": 2.056,
+  "sum_net_pct": 102.53,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   239,
+   266,
+   83
+  ],
+  "fold_net_pct": [
+   3.46,
+   79.49,
+   24.97
+  ],
+  "fold_maxdd_pct": [
+   53.26,
+   26.15,
+   14.51
+  ],
+  "fold_win_rate": [
+   0.2594,
+   0.312,
+   0.3373
+  ],
+  "fold_pf": [
+   1.022,
+   1.787,
+   1.514
+  ],
+  "fold_scores": [
+   0.065,
+   3.04,
+   1.721
+  ],
+  "median_score": 1.721,
+  "sum_net_pct": 107.92,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   183,
+   175,
+   45
+  ],
+  "fold_net_pct": [
+   -22.29,
+   75.19,
+   28.43
+  ],
+  "fold_maxdd_pct": [
+   49.21,
+   20.0,
+   10.39
+  ],
+  "fold_win_rate": [
+   0.2186,
+   0.3029,
+   0.3778
+  ],
+  "fold_pf": [
+   0.831,
+   2.101,
+   2.133
+  ],
+  "fold_scores": [
+   -0.453,
+   3.76,
+   2.736
+  ],
+  "median_score": 2.736,
+  "sum_net_pct": 81.33,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   394,
+   501,
+   348
+  ],
+  "fold_net_pct": [
+   -53.45,
+   68.94,
+   -1.12
+  ],
+  "fold_maxdd_pct": [
+   88.78,
+   39.48,
+   34.8
+  ],
+  "fold_win_rate": [
+   0.2741,
+   0.3513,
+   0.3563
+  ],
+  "fold_pf": [
+   0.803,
+   1.427,
+   0.993
+  ],
+  "fold_scores": [
+   -0.602,
+   1.746,
+   -0.032
+  ],
+  "median_score": -0.032,
+  "sum_net_pct": 14.37,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   301,
+   337,
+   169
+  ],
+  "fold_net_pct": [
+   -28.3,
+   75.88,
+   17.22
+  ],
+  "fold_maxdd_pct": [
+   85.32,
+   26.61,
+   14.73
+  ],
+  "fold_win_rate": [
+   0.2558,
+   0.3264,
+   0.3846
+  ],
+  "fold_pf": [
+   0.869,
+   1.636,
+   1.203
+  ],
+  "fold_scores": [
+   -0.332,
+   2.852,
+   1.169
+  ],
+  "median_score": 1.169,
+  "sum_net_pct": 64.8,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   234,
+   234,
+   73
+  ],
+  "fold_net_pct": [
+   -8.49,
+   77.21,
+   29.83
+  ],
+  "fold_maxdd_pct": [
+   60.7,
+   25.66,
+   13.23
+  ],
+  "fold_win_rate": [
+   0.2393,
+   0.3077,
+   0.3562
+  ],
+  "fold_pf": [
+   0.947,
+   1.853,
+   1.713
+  ],
+  "fold_scores": [
+   -0.14,
+   3.009,
+   2.255
+  ],
+  "median_score": 2.255,
+  "sum_net_pct": 98.55,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   176,
+   157,
+   39
+  ],
+  "fold_net_pct": [
+   -24.18,
+   72.79,
+   24.16
+  ],
+  "fold_maxdd_pct": [
+   48.44,
+   15.84,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2102,
+   0.2994,
+   0.3846
+  ],
+  "fold_pf": [
+   0.809,
+   2.204,
+   2.058
+  ],
+  "fold_scores": [
+   -0.499,
+   4.595,
+   1.917
+  ],
+  "median_score": 1.917,
+  "sum_net_pct": 72.77,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   360,
+   409,
+   277
+  ],
+  "fold_net_pct": [
+   -46.05,
+   61.76,
+   -1.83
+  ],
+  "fold_maxdd_pct": [
+   83.06,
+   37.9,
+   21.62
+  ],
+  "fold_win_rate": [
+   0.2667,
+   0.3374,
+   0.343
+  ],
+  "fold_pf": [
+   0.816,
+   1.46,
+   0.986
+  ],
+  "fold_scores": [
+   -0.554,
+   1.63,
+   -0.085
+  ],
+  "median_score": -0.085,
+  "sum_net_pct": 13.88,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   269,
+   282,
+   131
+  ],
+  "fold_net_pct": [
+   -12.26,
+   68.12,
+   22.74
+  ],
+  "fold_maxdd_pct": [
+   69.78,
+   23.63,
+   12.74
+  ],
+  "fold_win_rate": [
+   0.2639,
+   0.2872,
+   0.3282
+  ],
+  "fold_pf": [
+   0.936,
+   1.637,
+   1.341
+  ],
+  "fold_scores": [
+   -0.176,
+   2.883,
+   1.785
+  ],
+  "median_score": 1.785,
+  "sum_net_pct": 78.6,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   203,
+   186,
+   55
+  ],
+  "fold_net_pct": [
+   -3.64,
+   77.77,
+   19.58
+  ],
+  "fold_maxdd_pct": [
+   49.06,
+   23.23,
+   11.37
+  ],
+  "fold_win_rate": [
+   0.2414,
+   0.2849,
+   0.3273
+  ],
+  "fold_pf": [
+   0.973,
+   2.055,
+   1.566
+  ],
+  "fold_scores": [
+   -0.074,
+   3.348,
+   1.722
+  ],
+  "median_score": 1.722,
+  "sum_net_pct": 93.71,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   153,
+   128,
+   27
+  ],
+  "fold_net_pct": [
+   -16.35,
+   79.34,
+   24.98
+  ],
+  "fold_maxdd_pct": [
+   42.95,
+   11.16,
+   12.41
+  ],
+  "fold_win_rate": [
+   0.2157,
+   0.3047,
+   0.4815
+  ],
+  "fold_pf": [
+   0.852,
+   2.572,
+   2.777
+  ],
+  "fold_scores": [
+   -0.381,
+   7.109,
+   2.013
+  ],
+  "median_score": 2.013,
+  "sum_net_pct": 87.97,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   407,
+   563,
+   378
+  ],
+  "fold_net_pct": [
+   -37.91,
+   61.49,
+   19.03
+  ],
+  "fold_maxdd_pct": [
+   78.08,
+   47.66,
+   32.22
+  ],
+  "fold_win_rate": [
+   0.2948,
+   0.3464,
+   0.3624
+  ],
+  "fold_pf": [
+   0.863,
+   1.334,
+   1.12
+  ],
+  "fold_scores": [
+   -0.486,
+   1.29,
+   0.591
+  ],
+  "median_score": 0.591,
+  "sum_net_pct": 42.61,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   313,
+   380,
+   193
+  ],
+  "fold_net_pct": [
+   -4.44,
+   72.18,
+   51.36
+  ],
+  "fold_maxdd_pct": [
+   71.28,
+   30.51,
+   14.91
+  ],
+  "fold_win_rate": [
+   0.2748,
+   0.3237,
+   0.4093
+  ],
+  "fold_pf": [
+   0.979,
+   1.536,
+   1.589
+  ],
+  "fold_scores": [
+   -0.062,
+   2.366,
+   3.445
+  ],
+  "median_score": 2.366,
+  "sum_net_pct": 119.1,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   236,
+   270,
+   78
+  ],
+  "fold_net_pct": [
+   9.39,
+   81.46,
+   36.76
+  ],
+  "fold_maxdd_pct": [
+   52.53,
+   30.3,
+   13.48
+  ],
+  "fold_win_rate": [
+   0.2712,
+   0.3074,
+   0.3718
+  ],
+  "fold_pf": [
+   1.061,
+   1.763,
+   1.842
+  ],
+  "fold_scores": [
+   0.179,
+   2.688,
+   2.727
+  ],
+  "median_score": 2.688,
+  "sum_net_pct": 127.61,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   179,
+   165,
+   44
+  ],
+  "fold_net_pct": [
+   -22.53,
+   95.01,
+   20.29
+  ],
+  "fold_maxdd_pct": [
+   46.02,
+   17.15,
+   9.13
+  ],
+  "fold_win_rate": [
+   0.2291,
+   0.3273,
+   0.3409
+  ],
+  "fold_pf": [
+   0.828,
+   2.545,
+   1.757
+  ],
+  "fold_scores": [
+   -0.49,
+   5.54,
+   2.222
+  ],
+  "median_score": 2.222,
+  "sum_net_pct": 92.77,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   371,
+   468,
+   305
+  ],
+  "fold_net_pct": [
+   -32.81,
+   69.54,
+   32.93
+  ],
+  "fold_maxdd_pct": [
+   75.72,
+   38.1,
+   23.23
+  ],
+  "fold_win_rate": [
+   0.3046,
+   0.344,
+   0.3672
+  ],
+  "fold_pf": [
+   0.873,
+   1.45,
+   1.263
+  ],
+  "fold_scores": [
+   -0.433,
+   1.825,
+   1.418
+  ],
+  "median_score": 1.418,
+  "sum_net_pct": 69.66,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   288,
+   312,
+   147
+  ],
+  "fold_net_pct": [
+   -12.69,
+   80.68,
+   55.46
+  ],
+  "fold_maxdd_pct": [
+   69.33,
+   25.11,
+   13.47
+  ],
+  "fold_win_rate": [
+   0.2743,
+   0.3333,
+   0.4014
+  ],
+  "fold_pf": [
+   0.937,
+   1.715,
+   1.814
+  ],
+  "fold_scores": [
+   -0.183,
+   3.213,
+   4.117
+  ],
+  "median_score": 3.213,
+  "sum_net_pct": 123.45,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   216,
+   223,
+   62
+  ],
+  "fold_net_pct": [
+   5.65,
+   71.25,
+   23.58
+  ],
+  "fold_maxdd_pct": [
+   50.53,
+   26.86,
+   12.93
+  ],
+  "fold_win_rate": [
+   0.2685,
+   0.296,
+   0.3226
+  ],
+  "fold_pf": [
+   1.039,
+   1.739,
+   1.623
+  ],
+  "fold_scores": [
+   0.112,
+   2.653,
+   1.824
+  ],
+  "median_score": 1.824,
+  "sum_net_pct": 100.48,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   158,
+   135,
+   35
+  ],
+  "fold_net_pct": [
+   -14.46,
+   79.78,
+   17.7
+  ],
+  "fold_maxdd_pct": [
+   38.35,
+   18.59,
+   7.89
+  ],
+  "fold_win_rate": [
+   0.2342,
+   0.3111,
+   0.3429
+  ],
+  "fold_pf": [
+   0.873,
+   2.483,
+   1.776
+  ],
+  "fold_scores": [
+   -0.377,
+   4.292,
+   2.243
+  ],
+  "median_score": 2.243,
+  "sum_net_pct": 83.02,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   323,
+   364,
+   216
+  ],
+  "fold_net_pct": [
+   -22.16,
+   53.12,
+   35.72
+  ],
+  "fold_maxdd_pct": [
+   77.71,
+   38.38,
+   20.72
+  ],
+  "fold_win_rate": [
+   0.3003,
+   0.3159,
+   0.375
+  ],
+  "fold_pf": [
+   0.904,
+   1.407,
+   1.378
+  ],
+  "fold_scores": [
+   -0.285,
+   1.384,
+   1.724
+  ],
+  "median_score": 1.384,
+  "sum_net_pct": 66.68,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   244,
+   245,
+   89
+  ],
+  "fold_net_pct": [
+   12.01,
+   76.4,
+   42.47
+  ],
+  "fold_maxdd_pct": [
+   52.92,
+   22.54,
+   12.04
+  ],
+  "fold_win_rate": [
+   0.3074,
+   0.3184,
+   0.4157
+  ],
+  "fold_pf": [
+   1.072,
+   1.807,
+   1.958
+  ],
+  "fold_scores": [
+   0.227,
+   3.39,
+   3.527
+  ],
+  "median_score": 3.39,
+  "sum_net_pct": 130.88,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   182,
+   160,
+   44
+  ],
+  "fold_net_pct": [
+   30.57,
+   64.54,
+   9.44
+  ],
+  "fold_maxdd_pct": [
+   37.04,
+   26.89,
+   15.24
+  ],
+  "fold_win_rate": [
+   0.3077,
+   0.2938,
+   0.3182
+  ],
+  "fold_pf": [
+   1.26,
+   1.936,
+   1.309
+  ],
+  "fold_scores": [
+   0.825,
+   2.4,
+   0.619
+  ],
+  "median_score": 0.825,
+  "sum_net_pct": 104.55,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   139,
+   103,
+   22
+  ],
+  "fold_net_pct": [
+   4.84,
+   78.7,
+   16.06
+  ],
+  "fold_maxdd_pct": [
+   28.87,
+   14.51,
+   9.2
+  ],
+  "fold_win_rate": [
+   0.2662,
+   0.3398,
+   0.4091
+  ],
+  "fold_pf": [
+   1.049,
+   3.18,
+   1.983
+  ],
+  "fold_scores": [
+   0.168,
+   5.424,
+   1.746
+  ],
+  "median_score": 1.746,
+  "sum_net_pct": 99.6,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   400,
+   549,
+   372
+  ],
+  "fold_net_pct": [
+   -38.18,
+   70.36,
+   14.0
+  ],
+  "fold_maxdd_pct": [
+   80.98,
+   45.86,
+   27.51
+  ],
+  "fold_win_rate": [
+   0.2975,
+   0.3534,
+   0.3522
+  ],
+  "fold_pf": [
+   0.857,
+   1.396,
+   1.089
+  ],
+  "fold_scores": [
+   -0.471,
+   1.534,
+   0.509
+  ],
+  "median_score": 0.509,
+  "sum_net_pct": 46.18,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   313,
+   366,
+   194
+  ],
+  "fold_net_pct": [
+   -4.96,
+   83.62,
+   45.2
+  ],
+  "fold_maxdd_pct": [
+   73.1,
+   28.14,
+   18.89
+  ],
+  "fold_win_rate": [
+   0.278,
+   0.3388,
+   0.4072
+  ],
+  "fold_pf": [
+   0.977,
+   1.651,
+   1.499
+  ],
+  "fold_scores": [
+   -0.068,
+   2.972,
+   2.393
+  ],
+  "median_score": 2.393,
+  "sum_net_pct": 123.86,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   234,
+   272,
+   83
+  ],
+  "fold_net_pct": [
+   16.11,
+   82.21,
+   26.07
+  ],
+  "fold_maxdd_pct": [
+   49.28,
+   28.64,
+   18.96
+  ],
+  "fold_win_rate": [
+   0.2735,
+   0.3199,
+   0.3494
+  ],
+  "fold_pf": [
+   1.109,
+   1.779,
+   1.535
+  ],
+  "fold_scores": [
+   0.327,
+   2.87,
+   1.375
+  ],
+  "median_score": 1.375,
+  "sum_net_pct": 124.39,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   180,
+   174,
+   46
+  ],
+  "fold_net_pct": [
+   -24.51,
+   84.22,
+   17.31
+  ],
+  "fold_maxdd_pct": [
+   46.9,
+   19.11,
+   11.11
+  ],
+  "fold_win_rate": [
+   0.2333,
+   0.3161,
+   0.3261
+  ],
+  "fold_pf": [
+   0.811,
+   2.291,
+   1.622
+  ],
+  "fold_scores": [
+   -0.523,
+   4.407,
+   1.558
+  ],
+  "median_score": 1.558,
+  "sum_net_pct": 77.02,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   367,
+   475,
+   314
+  ],
+  "fold_net_pct": [
+   -34.93,
+   67.48,
+   25.84
+  ],
+  "fold_maxdd_pct": [
+   77.25,
+   36.82,
+   25.81
+  ],
+  "fold_win_rate": [
+   0.2943,
+   0.3432,
+   0.3535
+  ],
+  "fold_pf": [
+   0.861,
+   1.426,
+   1.193
+  ],
+  "fold_scores": [
+   -0.452,
+   1.833,
+   1.001
+  ],
+  "median_score": 1.001,
+  "sum_net_pct": 58.39,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   285,
+   310,
+   155
+  ],
+  "fold_net_pct": [
+   10.01,
+   95.46,
+   45.57
+  ],
+  "fold_maxdd_pct": [
+   64.26,
+   23.02,
+   20.06
+  ],
+  "fold_win_rate": [
+   0.2947,
+   0.3548,
+   0.4
+  ],
+  "fold_pf": [
+   1.052,
+   1.863,
+   1.616
+  ],
+  "fold_scores": [
+   0.156,
+   4.147,
+   2.272
+  ],
+  "median_score": 2.272,
+  "sum_net_pct": 151.04,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   218,
+   240,
+   70
+  ],
+  "fold_net_pct": [
+   19.71,
+   80.04,
+   1.28
+  ],
+  "fold_maxdd_pct": [
+   42.23,
+   22.96,
+   17.81
+  ],
+  "fold_win_rate": [
+   0.2844,
+   0.3375,
+   0.3143
+  ],
+  "fold_pf": [
+   1.145,
+   1.851,
+   1.03
+  ],
+  "fold_scores": [
+   0.467,
+   3.486,
+   0.072
+  ],
+  "median_score": 0.467,
+  "sum_net_pct": 101.03,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   162,
+   146,
+   40
+  ],
+  "fold_net_pct": [
+   -7.8,
+   93.41,
+   14.39
+  ],
+  "fold_maxdd_pct": [
+   40.12,
+   13.92,
+   11.19
+  ],
+  "fold_win_rate": [
+   0.2407,
+   0.3356,
+   0.325
+  ],
+  "fold_pf": [
+   0.931,
+   2.717,
+   1.611
+  ],
+  "fold_scores": [
+   -0.194,
+   6.71,
+   1.286
+  ],
+  "median_score": 1.286,
+  "sum_net_pct": 100.0,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   308,
+   370,
+   247
+  ],
+  "fold_net_pct": [
+   -23.04,
+   59.78,
+   22.99
+  ],
+  "fold_maxdd_pct": [
+   71.52,
+   35.56,
+   20.61
+  ],
+  "fold_win_rate": [
+   0.3149,
+   0.3324,
+   0.3563
+  ],
+  "fold_pf": [
+   0.892,
+   1.439,
+   1.217
+  ],
+  "fold_scores": [
+   -0.322,
+   1.681,
+   1.115
+  ],
+  "median_score": 1.115,
+  "sum_net_pct": 59.73,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   239,
+   233,
+   108
+  ],
+  "fold_net_pct": [
+   8.94,
+   80.29,
+   48.74
+  ],
+  "fold_maxdd_pct": [
+   55.22,
+   17.92,
+   10.89
+  ],
+  "fold_win_rate": [
+   0.3138,
+   0.3519,
+   0.4167
+  ],
+  "fold_pf": [
+   1.055,
+   1.97,
+   1.993
+  ],
+  "fold_scores": [
+   0.162,
+   4.48,
+   4.476
+  ],
+  "median_score": 4.476,
+  "sum_net_pct": 137.97,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   174,
+   180,
+   45
+  ],
+  "fold_net_pct": [
+   8.96,
+   62.79,
+   11.18
+  ],
+  "fold_maxdd_pct": [
+   37.91,
+   20.5,
+   11.89
+  ],
+  "fold_win_rate": [
+   0.3046,
+   0.3222,
+   0.3556
+  ],
+  "fold_pf": [
+   1.081,
+   1.824,
+   1.393
+  ],
+  "fold_scores": [
+   0.236,
+   3.063,
+   0.94
+  ],
+  "median_score": 0.94,
+  "sum_net_pct": 82.93,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "er168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   135,
+   112,
+   17
+  ],
+  "fold_net_pct": [
+   -7.37,
+   62.44,
+   22.28
+  ],
+  "fold_maxdd_pct": [
+   31.27,
+   15.53,
+   7.91
+  ],
+  "fold_win_rate": [
+   0.2593,
+   0.3393,
+   0.5882
+  ],
+  "fold_pf": [
+   0.923,
+   2.401,
+   3.672
+  ],
+  "fold_scores": [
+   -0.236,
+   4.021,
+   2.817
+  ],
+  "median_score": 2.817,
+  "sum_net_pct": 77.35,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   399,
+   569,
+   341
+  ],
+  "fold_net_pct": [
+   -35.03,
+   52.69,
+   -1.89
+  ],
+  "fold_maxdd_pct": [
+   80.04,
+   50.46,
+   34.72
+  ],
+  "fold_win_rate": [
+   0.2857,
+   0.3427,
+   0.3284
+  ],
+  "fold_pf": [
+   0.871,
+   1.28,
+   0.988
+  ],
+  "fold_scores": [
+   -0.438,
+   1.044,
+   -0.054
+  ],
+  "median_score": -0.054,
+  "sum_net_pct": 15.77,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   298,
+   378,
+   175
+  ],
+  "fold_net_pct": [
+   -18.48,
+   76.17,
+   36.43
+  ],
+  "fold_maxdd_pct": [
+   67.65,
+   28.66,
+   14.87
+  ],
+  "fold_win_rate": [
+   0.2617,
+   0.328,
+   0.3429
+  ],
+  "fold_pf": [
+   0.911,
+   1.571,
+   1.404
+  ],
+  "fold_scores": [
+   -0.273,
+   2.658,
+   2.45
+  ],
+  "median_score": 2.45,
+  "sum_net_pct": 94.12,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   235,
+   268,
+   77
+  ],
+  "fold_net_pct": [
+   13.1,
+   80.88,
+   23.73
+  ],
+  "fold_maxdd_pct": [
+   47.07,
+   26.7,
+   24.52
+  ],
+  "fold_win_rate": [
+   0.2681,
+   0.3097,
+   0.3117
+  ],
+  "fold_pf": [
+   1.087,
+   1.775,
+   1.491
+  ],
+  "fold_scores": [
+   0.278,
+   3.029,
+   0.968
+  ],
+  "median_score": 0.968,
+  "sum_net_pct": 117.71,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   175,
+   176,
+   40
+  ],
+  "fold_net_pct": [
+   -12.79,
+   81.34,
+   -0.93
+  ],
+  "fold_maxdd_pct": [
+   44.18,
+   19.45,
+   20.33
+  ],
+  "fold_win_rate": [
+   0.2343,
+   0.3182,
+   0.225
+  ],
+  "fold_pf": [
+   0.899,
+   2.244,
+   0.966
+  ],
+  "fold_scores": [
+   -0.289,
+   4.182,
+   -0.046
+  ],
+  "median_score": -0.046,
+  "sum_net_pct": 67.62,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   377,
+   491,
+   278
+  ],
+  "fold_net_pct": [
+   -44.35,
+   42.93,
+   -6.68
+  ],
+  "fold_maxdd_pct": [
+   80.01,
+   49.45,
+   30.61
+  ],
+  "fold_win_rate": [
+   0.2706,
+   0.3483,
+   0.3381
+  ],
+  "fold_pf": [
+   0.83,
+   1.261,
+   0.95
+  ],
+  "fold_scores": [
+   -0.554,
+   0.868,
+   -0.218
+  ],
+  "median_score": -0.218,
+  "sum_net_pct": -8.1,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   276,
+   318,
+   135
+  ],
+  "fold_net_pct": [
+   -8.87,
+   53.71,
+   20.65
+  ],
+  "fold_maxdd_pct": [
+   58.8,
+   22.0,
+   15.29
+  ],
+  "fold_win_rate": [
+   0.2681,
+   0.3176,
+   0.3481
+  ],
+  "fold_pf": [
+   0.953,
+   1.45,
+   1.297
+  ],
+  "fold_scores": [
+   -0.151,
+   2.441,
+   1.351
+  ],
+  "median_score": 1.351,
+  "sum_net_pct": 65.49,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   218,
+   239,
+   63
+  ],
+  "fold_net_pct": [
+   15.26,
+   71.51,
+   4.64
+  ],
+  "fold_maxdd_pct": [
+   44.27,
+   22.68,
+   25.25
+  ],
+  "fold_win_rate": [
+   0.2661,
+   0.3054,
+   0.3016
+  ],
+  "fold_pf": [
+   1.111,
+   1.776,
+   1.115
+  ],
+  "fold_scores": [
+   0.345,
+   3.153,
+   0.184
+  ],
+  "median_score": 0.345,
+  "sum_net_pct": 91.41,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   159,
+   152,
+   32
+  ],
+  "fold_net_pct": [
+   1.23,
+   88.29,
+   -4.5
+  ],
+  "fold_maxdd_pct": [
+   37.85,
+   19.1,
+   21.57
+  ],
+  "fold_win_rate": [
+   0.2453,
+   0.3421,
+   0.25
+  ],
+  "fold_pf": [
+   1.011,
+   2.643,
+   0.793
+  ],
+  "fold_scores": [
+   0.032,
+   4.623,
+   -0.209
+  ],
+  "median_score": 0.032,
+  "sum_net_pct": 85.02,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   341,
+   392,
+   216
+  ],
+  "fold_net_pct": [
+   -44.36,
+   25.31,
+   5.65
+  ],
+  "fold_maxdd_pct": [
+   83.48,
+   51.88,
+   24.88
+  ],
+  "fold_win_rate": [
+   0.2757,
+   0.3214,
+   0.338
+  ],
+  "fold_pf": [
+   0.818,
+   1.176,
+   1.054
+  ],
+  "fold_scores": [
+   -0.531,
+   0.488,
+   0.227
+  ],
+  "median_score": 0.227,
+  "sum_net_pct": -13.4,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   246,
+   256,
+   104
+  ],
+  "fold_net_pct": [
+   -18.77,
+   61.64,
+   22.29
+  ],
+  "fold_maxdd_pct": [
+   63.27,
+   21.42,
+   14.55
+  ],
+  "fold_win_rate": [
+   0.2683,
+   0.3047,
+   0.3462
+  ],
+  "fold_pf": [
+   0.891,
+   1.631,
+   1.419
+  ],
+  "fold_scores": [
+   -0.297,
+   2.878,
+   1.532
+  ],
+  "median_score": 1.532,
+  "sum_net_pct": 65.16,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   187,
+   187,
+   50
+  ],
+  "fold_net_pct": [
+   13.68,
+   63.89,
+   -10.85
+  ],
+  "fold_maxdd_pct": [
+   40.74,
+   17.04,
+   21.04
+  ],
+  "fold_win_rate": [
+   0.2781,
+   0.2995,
+   0.26
+  ],
+  "fold_pf": [
+   1.114,
+   1.833,
+   0.696
+  ],
+  "fold_scores": [
+   0.336,
+   3.749,
+   -0.516
+  ],
+  "median_score": 0.336,
+  "sum_net_pct": 66.72,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   141,
+   127,
+   26
+  ],
+  "fold_net_pct": [
+   2.25,
+   63.43,
+   -0.75
+  ],
+  "fold_maxdd_pct": [
+   33.15,
+   12.92,
+   16.42
+  ],
+  "fold_win_rate": [
+   0.2411,
+   0.3307,
+   0.2692
+  ],
+  "fold_pf": [
+   1.023,
+   2.289,
+   0.958
+  ],
+  "fold_scores": [
+   0.068,
+   4.909,
+   -0.046
+  ],
+  "median_score": 0.068,
+  "sum_net_pct": 64.93,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   393,
+   589,
+   385
+  ],
+  "fold_net_pct": [
+   -26.59,
+   61.06,
+   -2.49
+  ],
+  "fold_maxdd_pct": [
+   75.25,
+   47.84,
+   35.84
+  ],
+  "fold_win_rate": [
+   0.2901,
+   0.3497,
+   0.3325
+  ],
+  "fold_pf": [
+   0.899,
+   1.332,
+   0.985
+  ],
+  "fold_scores": [
+   -0.353,
+   1.276,
+   -0.069
+  ],
+  "median_score": -0.069,
+  "sum_net_pct": 31.98,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   295,
+   397,
+   193
+  ],
+  "fold_net_pct": [
+   -3.2,
+   74.36,
+   44.7
+  ],
+  "fold_maxdd_pct": [
+   71.94,
+   32.76,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2746,
+   0.3149,
+   0.3782
+  ],
+  "fold_pf": [
+   0.984,
+   1.541,
+   1.489
+  ],
+  "fold_scores": [
+   -0.044,
+   2.27,
+   3.272
+  ],
+  "median_score": 2.27,
+  "sum_net_pct": 115.86,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   229,
+   272,
+   83
+  ],
+  "fold_net_pct": [
+   21.96,
+   78.37,
+   33.8
+  ],
+  "fold_maxdd_pct": [
+   44.01,
+   27.29,
+   16.69
+  ],
+  "fold_win_rate": [
+   0.2707,
+   0.3015,
+   0.3614
+  ],
+  "fold_pf": [
+   1.155,
+   1.741,
+   1.705
+  ],
+  "fold_scores": [
+   0.499,
+   2.872,
+   2.025
+  ],
+  "median_score": 2.025,
+  "sum_net_pct": 134.13,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   176,
+   177,
+   47
+  ],
+  "fold_net_pct": [
+   -1.87,
+   78.52,
+   27.44
+  ],
+  "fold_maxdd_pct": [
+   38.08,
+   20.45,
+   10.39
+  ],
+  "fold_win_rate": [
+   0.2443,
+   0.3107,
+   0.3617
+  ],
+  "fold_pf": [
+   0.984,
+   2.139,
+   2.028
+  ],
+  "fold_scores": [
+   -0.049,
+   3.84,
+   2.641
+  ],
+  "median_score": 2.641,
+  "sum_net_pct": 104.09,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   371,
+   528,
+   337
+  ],
+  "fold_net_pct": [
+   -52.49,
+   57.19,
+   -21.24
+  ],
+  "fold_maxdd_pct": [
+   82.8,
+   47.61,
+   32.32
+  ],
+  "fold_win_rate": [
+   0.2695,
+   0.3523,
+   0.3264
+  ],
+  "fold_pf": [
+   0.796,
+   1.344,
+   0.862
+  ],
+  "fold_scores": [
+   -0.634,
+   1.201,
+   -0.657
+  ],
+  "median_score": -0.634,
+  "sum_net_pct": -16.54,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   274,
+   366,
+   161
+  ],
+  "fold_net_pct": [
+   -14.29,
+   72.74,
+   26.19
+  ],
+  "fold_maxdd_pct": [
+   72.62,
+   26.5,
+   12.44
+  ],
+  "fold_win_rate": [
+   0.2664,
+   0.3142,
+   0.354
+  ],
+  "fold_pf": [
+   0.926,
+   1.564,
+   1.324
+  ],
+  "fold_scores": [
+   -0.197,
+   2.745,
+   2.105
+  ],
+  "median_score": 2.105,
+  "sum_net_pct": 84.64,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   207,
+   255,
+   66
+  ],
+  "fold_net_pct": [
+   17.18,
+   67.08,
+   31.74
+  ],
+  "fold_maxdd_pct": [
+   40.65,
+   27.97,
+   15.98
+  ],
+  "fold_win_rate": [
+   0.2657,
+   0.3059,
+   0.3939
+  ],
+  "fold_pf": [
+   1.13,
+   1.667,
+   1.842
+  ],
+  "fold_scores": [
+   0.423,
+   2.398,
+   1.986
+  ],
+  "median_score": 1.986,
+  "sum_net_pct": 116.0,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   160,
+   167,
+   35
+  ],
+  "fold_net_pct": [
+   -13.08,
+   59.99,
+   27.43
+  ],
+  "fold_maxdd_pct": [
+   41.62,
+   17.69,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2313,
+   0.3234,
+   0.4286
+  ],
+  "fold_pf": [
+   0.887,
+   1.923,
+   2.692
+  ],
+  "fold_scores": [
+   -0.314,
+   3.391,
+   2.177
+  ],
+  "median_score": 2.177,
+  "sum_net_pct": 74.34,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   337,
+   421,
+   283
+  ],
+  "fold_net_pct": [
+   -50.34,
+   46.15,
+   -24.24
+  ],
+  "fold_maxdd_pct": [
+   87.03,
+   41.0,
+   38.15
+  ],
+  "fold_win_rate": [
+   0.2671,
+   0.3302,
+   0.318
+  ],
+  "fold_pf": [
+   0.787,
+   1.333,
+   0.82
+  ],
+  "fold_scores": [
+   -0.578,
+   1.126,
+   -0.635
+  ],
+  "median_score": -0.578,
+  "sum_net_pct": -28.43,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   243,
+   298,
+   131
+  ],
+  "fold_net_pct": [
+   -5.33,
+   63.44,
+   22.05
+  ],
+  "fold_maxdd_pct": [
+   64.45,
+   22.7,
+   11.75
+  ],
+  "fold_win_rate": [
+   0.2798,
+   0.2886,
+   0.3282
+  ],
+  "fold_pf": [
+   0.968,
+   1.603,
+   1.326
+  ],
+  "fold_scores": [
+   -0.083,
+   2.795,
+   1.877
+  ],
+  "median_score": 1.877,
+  "sum_net_pct": 80.16,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   177,
+   198,
+   56
+  ],
+  "fold_net_pct": [
+   14.78,
+   75.72,
+   29.27
+  ],
+  "fold_maxdd_pct": [
+   39.05,
+   20.11,
+   13.1
+  ],
+  "fold_win_rate": [
+   0.2825,
+   0.2879,
+   0.4107
+  ],
+  "fold_pf": [
+   1.128,
+   2.002,
+   1.969
+  ],
+  "fold_scores": [
+   0.378,
+   3.765,
+   2.234
+  ],
+  "median_score": 2.234,
+  "sum_net_pct": 119.77,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   146,
+   134,
+   30
+  ],
+  "fold_net_pct": [
+   -8.11,
+   57.01,
+   27.98
+  ],
+  "fold_maxdd_pct": [
+   37.38,
+   12.65,
+   8.14
+  ],
+  "fold_win_rate": [
+   0.2329,
+   0.2985,
+   0.4333
+  ],
+  "fold_pf": [
+   0.922,
+   2.107,
+   3.105
+  ],
+  "fold_scores": [
+   -0.217,
+   4.507,
+   3.437
+  ],
+  "median_score": 3.437,
+  "sum_net_pct": 76.88,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   399,
+   520,
+   338
+  ],
+  "fold_net_pct": [
+   -46.14,
+   44.37,
+   -8.9
+  ],
+  "fold_maxdd_pct": [
+   81.61,
+   55.38,
+   39.03
+  ],
+  "fold_win_rate": [
+   0.2932,
+   0.3327,
+   0.3225
+  ],
+  "fold_pf": [
+   0.831,
+   1.254,
+   0.943
+  ],
+  "fold_scores": [
+   -0.565,
+   0.801,
+   -0.228
+  ],
+  "median_score": -0.228,
+  "sum_net_pct": -10.67,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   298,
+   346,
+   160
+  ],
+  "fold_net_pct": [
+   -13.02,
+   66.11,
+   34.12
+  ],
+  "fold_maxdd_pct": [
+   68.46,
+   35.43,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2718,
+   0.3179,
+   0.3625
+  ],
+  "fold_pf": [
+   0.937,
+   1.516,
+   1.414
+  ],
+  "fold_scores": [
+   -0.19,
+   1.866,
+   2.269
+  ],
+  "median_score": 1.866,
+  "sum_net_pct": 87.21,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   228,
+   252,
+   70
+  ],
+  "fold_net_pct": [
+   14.47,
+   64.36,
+   31.6
+  ],
+  "fold_maxdd_pct": [
+   46.4,
+   30.32,
+   13.59
+  ],
+  "fold_win_rate": [
+   0.2719,
+   0.3016,
+   0.3714
+  ],
+  "fold_pf": [
+   1.099,
+   1.651,
+   1.788
+  ],
+  "fold_scores": [
+   0.312,
+   2.123,
+   2.325
+  ],
+  "median_score": 2.123,
+  "sum_net_pct": 110.43,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   171,
+   162,
+   40
+  ],
+  "fold_net_pct": [
+   -11.25,
+   72.65,
+   23.1
+  ],
+  "fold_maxdd_pct": [
+   41.42,
+   18.35,
+   12.64
+  ],
+  "fold_win_rate": [
+   0.2456,
+   0.2963,
+   0.375
+  ],
+  "fold_pf": [
+   0.907,
+   2.14,
+   1.923
+  ],
+  "fold_scores": [
+   -0.272,
+   3.959,
+   1.828
+  ],
+  "median_score": 1.828,
+  "sum_net_pct": 84.5,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   346,
+   441,
+   282
+  ],
+  "fold_net_pct": [
+   -40.61,
+   48.65,
+   7.52
+  ],
+  "fold_maxdd_pct": [
+   76.35,
+   52.07,
+   30.07
+  ],
+  "fold_win_rate": [
+   0.2861,
+   0.3197,
+   0.3227
+  ],
+  "fold_pf": [
+   0.838,
+   1.318,
+   1.058
+  ],
+  "fold_scores": [
+   -0.532,
+   0.934,
+   0.25
+  ],
+  "median_score": 0.25,
+  "sum_net_pct": 15.56,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   253,
+   285,
+   127
+  ],
+  "fold_net_pct": [
+   -6.8,
+   76.39,
+   38.49
+  ],
+  "fold_maxdd_pct": [
+   61.16,
+   25.03,
+   13.6
+  ],
+  "fold_win_rate": [
+   0.2806,
+   0.3228,
+   0.3701
+  ],
+  "fold_pf": [
+   0.962,
+   1.738,
+   1.581
+  ],
+  "fold_scores": [
+   -0.111,
+   3.052,
+   2.83
+  ],
+  "median_score": 2.83,
+  "sum_net_pct": 108.08,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   195,
+   200,
+   56
+  ],
+  "fold_net_pct": [
+   17.59,
+   73.23,
+   17.81
+  ],
+  "fold_maxdd_pct": [
+   38.1,
+   22.45,
+   13.23
+  ],
+  "fold_win_rate": [
+   0.2872,
+   0.305,
+   0.3214
+  ],
+  "fold_pf": [
+   1.138,
+   1.956,
+   1.472
+  ],
+  "fold_scores": [
+   0.462,
+   3.262,
+   1.346
+  ],
+  "median_score": 1.346,
+  "sum_net_pct": 108.63,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   153,
+   126,
+   35
+  ],
+  "fold_net_pct": [
+   -5.45,
+   87.47,
+   13.83
+  ],
+  "fold_maxdd_pct": [
+   35.86,
+   16.05,
+   10.83
+  ],
+  "fold_win_rate": [
+   0.2549,
+   0.3095,
+   0.3429
+  ],
+  "fold_pf": [
+   0.95,
+   2.921,
+   1.58
+  ],
+  "fold_scores": [
+   -0.152,
+   5.45,
+   1.277
+  ],
+  "median_score": 1.277,
+  "sum_net_pct": 95.85,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   295,
+   326,
+   198
+  ],
+  "fold_net_pct": [
+   -35.38,
+   35.7,
+   16.89
+  ],
+  "fold_maxdd_pct": [
+   75.57,
+   42.22,
+   22.98
+  ],
+  "fold_win_rate": [
+   0.3017,
+   0.3129,
+   0.3636
+  ],
+  "fold_pf": [
+   0.843,
+   1.297,
+   1.19
+  ],
+  "fold_scores": [
+   -0.468,
+   0.846,
+   0.735
+  ],
+  "median_score": 0.735,
+  "sum_net_pct": 17.21,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   225,
+   205,
+   83
+  ],
+  "fold_net_pct": [
+   -5.56,
+   45.84,
+   37.13
+  ],
+  "fold_maxdd_pct": [
+   63.46,
+   30.47,
+   10.89
+  ],
+  "fold_win_rate": [
+   0.2933,
+   0.3024,
+   0.4217
+  ],
+  "fold_pf": [
+   0.966,
+   1.57,
+   1.984
+  ],
+  "fold_scores": [
+   -0.088,
+   1.504,
+   3.41
+  ],
+  "median_score": 1.504,
+  "sum_net_pct": 77.41,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   168,
+   143,
+   37
+  ],
+  "fold_net_pct": [
+   14.04,
+   42.87,
+   13.03
+  ],
+  "fold_maxdd_pct": [
+   39.8,
+   29.41,
+   11.46
+  ],
+  "fold_win_rate": [
+   0.3036,
+   0.2937,
+   0.3514
+  ],
+  "fold_pf": [
+   1.122,
+   1.707,
+   1.558
+  ],
+  "fold_scores": [
+   0.353,
+   1.458,
+   1.137
+  ],
+  "median_score": 1.137,
+  "sum_net_pct": 69.94,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   132,
+   89,
+   21
+  ],
+  "fold_net_pct": [
+   -0.47,
+   56.36,
+   4.3
+  ],
+  "fold_maxdd_pct": [
+   27.61,
+   24.13,
+   8.25
+  ],
+  "fold_win_rate": [
+   0.2727,
+   0.3146,
+   0.2857
+  ],
+  "fold_pf": [
+   0.995,
+   2.514,
+   1.313
+  ],
+  "fold_scores": [
+   -0.017,
+   2.336,
+   0.521
+  ],
+  "median_score": 0.521,
+  "sum_net_pct": 60.19,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   382,
+   548,
+   372
+  ],
+  "fold_net_pct": [
+   -42.7,
+   53.23,
+   -4.05
+  ],
+  "fold_maxdd_pct": [
+   83.28,
+   46.36,
+   32.9
+  ],
+  "fold_win_rate": [
+   0.2958,
+   0.3394,
+   0.3468
+  ],
+  "fold_pf": [
+   0.834,
+   1.298,
+   0.976
+  ],
+  "fold_scores": [
+   -0.513,
+   1.148,
+   -0.123
+  ],
+  "median_score": -0.123,
+  "sum_net_pct": 6.48,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   291,
+   362,
+   175
+  ],
+  "fold_net_pct": [
+   4.64,
+   75.35,
+   46.43
+  ],
+  "fold_maxdd_pct": [
+   67.09,
+   31.74,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2852,
+   0.3094,
+   0.4
+  ],
+  "fold_pf": [
+   1.024,
+   1.576,
+   1.559
+  ],
+  "fold_scores": [
+   0.069,
+   2.374,
+   3.399
+  ],
+  "median_score": 2.374,
+  "sum_net_pct": 126.42,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   223,
+   263,
+   75
+  ],
+  "fold_net_pct": [
+   25.37,
+   66.26,
+   21.84
+  ],
+  "fold_maxdd_pct": [
+   40.82,
+   30.72,
+   14.45
+  ],
+  "fold_win_rate": [
+   0.287,
+   0.289,
+   0.36
+  ],
+  "fold_pf": [
+   1.187,
+   1.63,
+   1.481
+  ],
+  "fold_scores": [
+   0.622,
+   2.157,
+   1.511
+  ],
+  "median_score": 1.511,
+  "sum_net_pct": 113.47,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   172,
+   168,
+   43
+  ],
+  "fold_net_pct": [
+   -5.31,
+   91.26,
+   25.22
+  ],
+  "fold_maxdd_pct": [
+   38.18,
+   17.37,
+   11.28
+  ],
+  "fold_win_rate": [
+   0.25,
+   0.3274,
+   0.3953
+  ],
+  "fold_pf": [
+   0.956,
+   2.467,
+   2.001
+  ],
+  "fold_scores": [
+   -0.139,
+   5.254,
+   2.236
+  ],
+  "median_score": 2.236,
+  "sum_net_pct": 111.17,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   341,
+   495,
+   296
+  ],
+  "fold_net_pct": [
+   -40.48,
+   49.7,
+   5.49
+  ],
+  "fold_maxdd_pct": [
+   75.62,
+   36.76,
+   31.61
+  ],
+  "fold_win_rate": [
+   0.2874,
+   0.3414,
+   0.3243
+  ],
+  "fold_pf": [
+   0.833,
+   1.308,
+   1.04
+  ],
+  "fold_scores": [
+   -0.535,
+   1.352,
+   0.174
+  ],
+  "median_score": 0.174,
+  "sum_net_pct": 14.71,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   261,
+   314,
+   136
+  ],
+  "fold_net_pct": [
+   6.38,
+   74.37,
+   34.69
+  ],
+  "fold_maxdd_pct": [
+   53.82,
+   24.66,
+   18.89
+  ],
+  "fold_win_rate": [
+   0.2835,
+   0.3217,
+   0.3676
+  ],
+  "fold_pf": [
+   1.035,
+   1.647,
+   1.511
+  ],
+  "fold_scores": [
+   0.119,
+   3.016,
+   1.836
+  ],
+  "median_score": 1.836,
+  "sum_net_pct": 115.44,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   200,
+   231,
+   59
+  ],
+  "fold_net_pct": [
+   25.88,
+   62.41,
+   15.97
+  ],
+  "fold_maxdd_pct": [
+   34.07,
+   28.27,
+   15.63
+  ],
+  "fold_win_rate": [
+   0.28,
+   0.2987,
+   0.3559
+  ],
+  "fold_pf": [
+   1.206,
+   1.665,
+   1.41
+  ],
+  "fold_scores": [
+   0.76,
+   2.208,
+   1.022
+  ],
+  "median_score": 1.022,
+  "sum_net_pct": 104.26,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   154,
+   146,
+   32
+  ],
+  "fold_net_pct": [
+   -0.52,
+   75.82,
+   12.61
+  ],
+  "fold_maxdd_pct": [
+   33.33,
+   14.14,
+   12.51
+  ],
+  "fold_win_rate": [
+   0.2468,
+   0.3288,
+   0.3438
+  ],
+  "fold_pf": [
+   0.995,
+   2.335,
+   1.567
+  ],
+  "fold_scores": [
+   -0.016,
+   5.362,
+   1.008
+  ],
+  "median_score": 1.008,
+  "sum_net_pct": 87.91,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   289,
+   374,
+   240
+  ],
+  "fold_net_pct": [
+   -24.94,
+   45.43,
+   29.64
+  ],
+  "fold_maxdd_pct": [
+   82.67,
+   39.54,
+   15.72
+  ],
+  "fold_win_rate": [
+   0.3045,
+   0.3396,
+   0.3542
+  ],
+  "fold_pf": [
+   0.881,
+   1.343,
+   1.288
+  ],
+  "fold_scores": [
+   -0.302,
+   1.149,
+   1.885
+  ],
+  "median_score": 1.149,
+  "sum_net_pct": 50.13,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   218,
+   234,
+   104
+  ],
+  "fold_net_pct": [
+   18.5,
+   44.69,
+   47.15
+  ],
+  "fold_maxdd_pct": [
+   55.27,
+   32.83,
+   13.8
+  ],
+  "fold_win_rate": [
+   0.3119,
+   0.3205,
+   0.4038
+  ],
+  "fold_pf": [
+   1.122,
+   1.5,
+   1.975
+  ],
+  "fold_scores": [
+   0.335,
+   1.361,
+   3.417
+  ],
+  "median_score": 1.361,
+  "sum_net_pct": 110.34,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   159,
+   170,
+   42
+  ],
+  "fold_net_pct": [
+   36.32,
+   41.2,
+   28.79
+  ],
+  "fold_maxdd_pct": [
+   32.14,
+   27.26,
+   15.45
+  ],
+  "fold_win_rate": [
+   0.3208,
+   0.3176,
+   0.4286
+  ],
+  "fold_pf": [
+   1.372,
+   1.559,
+   2.105
+  ],
+  "fold_scores": [
+   1.13,
+   1.511,
+   1.863
+  ],
+  "median_score": 1.511,
+  "sum_net_pct": 106.31,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "chop168",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   125,
+   106,
+   25
+  ],
+  "fold_net_pct": [
+   11.1,
+   49.02,
+   16.02
+  ],
+  "fold_maxdd_pct": [
+   36.01,
+   19.31,
+   12.94
+  ],
+  "fold_win_rate": [
+   0.28,
+   0.3396,
+   0.4
+  ],
+  "fold_pf": [
+   1.129,
+   2.126,
+   2.079
+  ],
+  "fold_scores": [
+   0.308,
+   2.539,
+   1.238
+  ],
+  "median_score": 1.238,
+  "sum_net_pct": 76.14,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   399,
+   548,
+   353
+  ],
+  "fold_net_pct": [
+   -44.37,
+   62.87,
+   7.78
+  ],
+  "fold_maxdd_pct": [
+   80.39,
+   48.42,
+   37.54
+  ],
+  "fold_win_rate": [
+   0.2832,
+   0.3558,
+   0.3343
+  ],
+  "fold_pf": [
+   0.838,
+   1.354,
+   1.049
+  ],
+  "fold_scores": [
+   -0.552,
+   1.298,
+   0.207
+  ],
+  "median_score": 0.207,
+  "sum_net_pct": 26.28,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   295,
+   373,
+   174
+  ],
+  "fold_net_pct": [
+   -14.66,
+   76.75,
+   50.49
+  ],
+  "fold_maxdd_pct": [
+   70.54,
+   32.22,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2746,
+   0.3298,
+   0.3506
+  ],
+  "fold_pf": [
+   0.928,
+   1.579,
+   1.587
+  ],
+  "fold_scores": [
+   -0.208,
+   2.382,
+   3.696
+  ],
+  "median_score": 2.382,
+  "sum_net_pct": 112.58,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   228,
+   266,
+   77
+  ],
+  "fold_net_pct": [
+   11.5,
+   85.19,
+   30.81
+  ],
+  "fold_maxdd_pct": [
+   49.51,
+   25.24,
+   13.54
+  ],
+  "fold_win_rate": [
+   0.2763,
+   0.3158,
+   0.3506
+  ],
+  "fold_pf": [
+   1.079,
+   1.835,
+   1.665
+  ],
+  "fold_scores": [
+   0.232,
+   3.375,
+   2.275
+  ],
+  "median_score": 2.275,
+  "sum_net_pct": 127.5,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   176,
+   176,
+   42
+  ],
+  "fold_net_pct": [
+   -10.89,
+   76.6,
+   14.62
+  ],
+  "fold_maxdd_pct": [
+   46.37,
+   24.62,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2386,
+   0.3295,
+   0.3333
+  ],
+  "fold_pf": [
+   0.914,
+   2.114,
+   1.552
+  ],
+  "fold_scores": [
+   -0.235,
+   3.111,
+   1.16
+  ],
+  "median_score": 1.16,
+  "sum_net_pct": 80.33,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   377,
+   466,
+   310
+  ],
+  "fold_net_pct": [
+   -42.92,
+   71.89,
+   0.74
+  ],
+  "fold_maxdd_pct": [
+   80.72,
+   40.59,
+   39.24
+  ],
+  "fold_win_rate": [
+   0.2865,
+   0.3584,
+   0.3129
+  ],
+  "fold_pf": [
+   0.836,
+   1.476,
+   1.005
+  ],
+  "fold_scores": [
+   -0.532,
+   1.771,
+   0.019
+  ],
+  "median_score": 0.019,
+  "sum_net_pct": 29.71,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   275,
+   319,
+   152
+  ],
+  "fold_net_pct": [
+   -6.84,
+   87.69,
+   35.03
+  ],
+  "fold_maxdd_pct": [
+   70.45,
+   21.46,
+   13.59
+  ],
+  "fold_win_rate": [
+   0.28,
+   0.3323,
+   0.3421
+  ],
+  "fold_pf": [
+   0.964,
+   1.778,
+   1.467
+  ],
+  "fold_scores": [
+   -0.097,
+   4.086,
+   2.578
+  ],
+  "median_score": 2.578,
+  "sum_net_pct": 115.88,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   212,
+   237,
+   64
+  ],
+  "fold_net_pct": [
+   18.21,
+   72.84,
+   29.66
+  ],
+  "fold_maxdd_pct": [
+   46.16,
+   20.73,
+   13.11
+  ],
+  "fold_win_rate": [
+   0.283,
+   0.3038,
+   0.375
+  ],
+  "fold_pf": [
+   1.135,
+   1.802,
+   1.769
+  ],
+  "fold_scores": [
+   0.394,
+   3.514,
+   2.262
+  ],
+  "median_score": 2.262,
+  "sum_net_pct": 120.71,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   168,
+   160,
+   39
+  ],
+  "fold_net_pct": [
+   -9.85,
+   73.2,
+   14.94
+  ],
+  "fold_maxdd_pct": [
+   45.83,
+   23.65,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2321,
+   0.325,
+   0.3333
+  ],
+  "fold_pf": [
+   0.919,
+   2.18,
+   1.606
+  ],
+  "fold_scores": [
+   -0.215,
+   3.095,
+   1.186
+  ],
+  "median_score": 1.186,
+  "sum_net_pct": 78.29,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   350,
+   371,
+   244
+  ],
+  "fold_net_pct": [
+   -42.02,
+   68.9,
+   8.32
+  ],
+  "fold_maxdd_pct": [
+   84.33,
+   41.68,
+   31.68
+  ],
+  "fold_win_rate": [
+   0.2743,
+   0.3396,
+   0.3443
+  ],
+  "fold_pf": [
+   0.832,
+   1.556,
+   1.07
+  ],
+  "fold_scores": [
+   -0.498,
+   1.653,
+   0.263
+  ],
+  "median_score": 0.263,
+  "sum_net_pct": 35.2,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   256,
+   258,
+   117
+  ],
+  "fold_net_pct": [
+   -10.13,
+   78.47,
+   34.18
+  ],
+  "fold_maxdd_pct": [
+   71.62,
+   26.98,
+   10.32
+  ],
+  "fold_win_rate": [
+   0.2695,
+   0.3178,
+   0.3761
+  ],
+  "fold_pf": [
+   0.943,
+   1.837,
+   1.598
+  ],
+  "fold_scores": [
+   -0.141,
+   2.908,
+   3.312
+  ],
+  "median_score": 2.908,
+  "sum_net_pct": 102.52,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   199,
+   191,
+   54
+  ],
+  "fold_net_pct": [
+   11.43,
+   72.11,
+   12.32
+  ],
+  "fold_maxdd_pct": [
+   53.06,
+   18.58,
+   11.13
+  ],
+  "fold_win_rate": [
+   0.2714,
+   0.3246,
+   0.3704
+  ],
+  "fold_pf": [
+   1.088,
+   2.03,
+   1.358
+  ],
+  "fold_scores": [
+   0.215,
+   3.881,
+   1.107
+  ],
+  "median_score": 1.107,
+  "sum_net_pct": 95.86,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   157,
+   126,
+   32
+  ],
+  "fold_net_pct": [
+   2.71,
+   72.78,
+   8.36
+  ],
+  "fold_maxdd_pct": [
+   40.32,
+   26.16,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2484,
+   0.3571,
+   0.3438
+  ],
+  "fold_pf": [
+   1.025,
+   2.498,
+   1.42
+  ],
+  "fold_scores": [
+   0.067,
+   2.782,
+   0.663
+  ],
+  "median_score": 0.663,
+  "sum_net_pct": 83.85,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   392,
+   568,
+   375
+  ],
+  "fold_net_pct": [
+   -39.36,
+   69.46,
+   4.36
+  ],
+  "fold_maxdd_pct": [
+   77.61,
+   42.86,
+   35.64
+  ],
+  "fold_win_rate": [
+   0.2908,
+   0.3592,
+   0.344
+  ],
+  "fold_pf": [
+   0.852,
+   1.393,
+   1.027
+  ],
+  "fold_scores": [
+   -0.507,
+   1.621,
+   0.122
+  ],
+  "median_score": 0.122,
+  "sum_net_pct": 34.46,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   291,
+   384,
+   185
+  ],
+  "fold_net_pct": [
+   -0.89,
+   75.73,
+   37.47
+  ],
+  "fold_maxdd_pct": [
+   72.81,
+   25.89,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2818,
+   0.3229,
+   0.373
+  ],
+  "fold_pf": [
+   0.996,
+   1.573,
+   1.417
+  ],
+  "fold_scores": [
+   -0.012,
+   2.925,
+   2.491
+  ],
+  "median_score": 2.491,
+  "sum_net_pct": 112.31,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   224,
+   262,
+   73
+  ],
+  "fold_net_pct": [
+   14.53,
+   77.46,
+   31.29
+  ],
+  "fold_maxdd_pct": [
+   47.12,
+   29.02,
+   16.64
+  ],
+  "fold_win_rate": [
+   0.2768,
+   0.3053,
+   0.3699
+  ],
+  "fold_pf": [
+   1.102,
+   1.762,
+   1.702
+  ],
+  "fold_scores": [
+   0.308,
+   2.669,
+   1.88
+  ],
+  "median_score": 1.88,
+  "sum_net_pct": 123.28,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   169,
+   166,
+   40
+  ],
+  "fold_net_pct": [
+   0.96,
+   71.8,
+   21.27
+  ],
+  "fold_maxdd_pct": [
+   42.98,
+   21.09,
+   12.6
+  ],
+  "fold_win_rate": [
+   0.2663,
+   0.3133,
+   0.375
+  ],
+  "fold_pf": [
+   1.008,
+   2.123,
+   1.938
+  ],
+  "fold_scores": [
+   0.022,
+   3.404,
+   1.688
+  ],
+  "median_score": 1.688,
+  "sum_net_pct": 94.03,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   376,
+   494,
+   325
+  ],
+  "fold_net_pct": [
+   -53.68,
+   53.05,
+   -15.3
+  ],
+  "fold_maxdd_pct": [
+   80.76,
+   45.28,
+   32.04
+  ],
+  "fold_win_rate": [
+   0.2713,
+   0.3421,
+   0.3262
+  ],
+  "fold_pf": [
+   0.796,
+   1.33,
+   0.899
+  ],
+  "fold_scores": [
+   -0.665,
+   1.172,
+   -0.478
+  ],
+  "median_score": -0.478,
+  "sum_net_pct": -15.93,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   278,
+   336,
+   158
+  ],
+  "fold_net_pct": [
+   -14.81,
+   64.77,
+   34.82
+  ],
+  "fold_maxdd_pct": [
+   70.74,
+   30.55,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.259,
+   0.3125,
+   0.3608
+  ],
+  "fold_pf": [
+   0.924,
+   1.528,
+   1.439
+  ],
+  "fold_scores": [
+   -0.209,
+   2.12,
+   2.549
+  ],
+  "median_score": 2.12,
+  "sum_net_pct": 84.78,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   209,
+   225,
+   61
+  ],
+  "fold_net_pct": [
+   11.95,
+   73.18,
+   28.06
+  ],
+  "fold_maxdd_pct": [
+   43.83,
+   29.95,
+   16.71
+  ],
+  "fold_win_rate": [
+   0.2632,
+   0.3022,
+   0.3443
+  ],
+  "fold_pf": [
+   1.087,
+   1.819,
+   1.72
+  ],
+  "fold_scores": [
+   0.273,
+   2.443,
+   1.679
+  ],
+  "median_score": 1.679,
+  "sum_net_pct": 113.19,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   168,
+   145,
+   35
+  ],
+  "fold_net_pct": [
+   -2.87,
+   73.34,
+   24.18
+  ],
+  "fold_maxdd_pct": [
+   42.19,
+   16.83,
+   13.67
+  ],
+  "fold_win_rate": [
+   0.25,
+   0.3172,
+   0.4286
+  ],
+  "fold_pf": [
+   0.975,
+   2.313,
+   2.222
+  ],
+  "fold_scores": [
+   -0.068,
+   4.358,
+   1.769
+  ],
+  "median_score": 1.769,
+  "sum_net_pct": 94.65,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   343,
+   391,
+   275
+  ],
+  "fold_net_pct": [
+   -49.03,
+   51.31,
+   -4.84
+  ],
+  "fold_maxdd_pct": [
+   79.01,
+   48.12,
+   22.76
+  ],
+  "fold_win_rate": [
+   0.2682,
+   0.3248,
+   0.3273
+  ],
+  "fold_pf": [
+   0.803,
+   1.38,
+   0.963
+  ],
+  "fold_scores": [
+   -0.621,
+   1.066,
+   -0.213
+  ],
+  "median_score": -0.213,
+  "sum_net_pct": -2.56,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   252,
+   267,
+   134
+  ],
+  "fold_net_pct": [
+   -8.87,
+   62.43,
+   41.76
+  ],
+  "fold_maxdd_pct": [
+   69.77,
+   30.45,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2698,
+   0.3071,
+   0.3731
+  ],
+  "fold_pf": [
+   0.951,
+   1.612,
+   1.635
+  ],
+  "fold_scores": [
+   -0.127,
+   2.05,
+   3.057
+  ],
+  "median_score": 2.05,
+  "sum_net_pct": 95.32,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   187,
+   176,
+   51
+  ],
+  "fold_net_pct": [
+   11.65,
+   65.06,
+   33.88
+  ],
+  "fold_maxdd_pct": [
+   44.21,
+   27.2,
+   15.45
+  ],
+  "fold_win_rate": [
+   0.2727,
+   0.3239,
+   0.3922
+  ],
+  "fold_pf": [
+   1.092,
+   1.914,
+   2.135
+  ],
+  "fold_scores": [
+   0.264,
+   2.392,
+   2.193
+  ],
+  "median_score": 2.193,
+  "sum_net_pct": 110.59,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx24",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   143,
+   120,
+   30
+  ],
+  "fold_net_pct": [
+   -0.96,
+   52.65,
+   27.79
+  ],
+  "fold_maxdd_pct": [
+   42.3,
+   18.32,
+   12.78
+  ],
+  "fold_win_rate": [
+   0.2517,
+   0.3083,
+   0.4667
+  ],
+  "fold_pf": [
+   0.991,
+   2.089,
+   2.877
+  ],
+  "fold_scores": [
+   -0.023,
+   2.874,
+   2.174
+  ],
+  "median_score": 2.174,
+  "sum_net_pct": 79.48,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   389,
+   455,
+   347
+  ],
+  "fold_net_pct": [
+   -52.06,
+   72.33,
+   23.04
+  ],
+  "fold_maxdd_pct": [
+   84.77,
+   44.61,
+   29.05
+  ],
+  "fold_win_rate": [
+   0.2776,
+   0.3429,
+   0.3746
+  ],
+  "fold_pf": [
+   0.81,
+   1.457,
+   1.156
+  ],
+  "fold_scores": [
+   -0.614,
+   1.621,
+   0.793
+  ],
+  "median_score": 0.793,
+  "sum_net_pct": 43.31,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   296,
+   310,
+   168
+  ],
+  "fold_net_pct": [
+   -22.9,
+   87.39,
+   40.9
+  ],
+  "fold_maxdd_pct": [
+   65.59,
+   23.61,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2635,
+   0.3323,
+   0.4107
+  ],
+  "fold_pf": [
+   0.892,
+   1.775,
+   1.514
+  ],
+  "fold_scores": [
+   -0.349,
+   3.701,
+   2.719
+  ],
+  "median_score": 2.719,
+  "sum_net_pct": 105.39,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   223,
+   225,
+   71
+  ],
+  "fold_net_pct": [
+   12.99,
+   91.35,
+   26.17
+  ],
+  "fold_maxdd_pct": [
+   43.72,
+   21.16,
+   13.18
+  ],
+  "fold_win_rate": [
+   0.2646,
+   0.3289,
+   0.4085
+  ],
+  "fold_pf": [
+   1.086,
+   2.1,
+   1.617
+  ],
+  "fold_scores": [
+   0.297,
+   4.317,
+   1.986
+  ],
+  "median_score": 1.986,
+  "sum_net_pct": 130.51,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   180,
+   141,
+   40
+  ],
+  "fold_net_pct": [
+   -22.42,
+   89.54,
+   19.25
+  ],
+  "fold_maxdd_pct": [
+   45.42,
+   15.95,
+   13.16
+  ],
+  "fold_win_rate": [
+   0.2111,
+   0.3475,
+   0.375
+  ],
+  "fold_pf": [
+   0.833,
+   2.738,
+   1.728
+  ],
+  "fold_scores": [
+   -0.494,
+   5.614,
+   1.463
+  ],
+  "median_score": 1.463,
+  "sum_net_pct": 86.37,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   346,
+   364,
+   280
+  ],
+  "fold_net_pct": [
+   -48.13,
+   72.34,
+   19.79
+  ],
+  "fold_maxdd_pct": [
+   79.66,
+   28.4,
+   32.72
+  ],
+  "fold_win_rate": [
+   0.2688,
+   0.3599,
+   0.35
+  ],
+  "fold_pf": [
+   0.814,
+   1.583,
+   1.16
+  ],
+  "fold_scores": [
+   -0.604,
+   2.547,
+   0.605
+  ],
+  "median_score": 0.605,
+  "sum_net_pct": 44.0,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   269,
+   241,
+   134
+  ],
+  "fold_net_pct": [
+   -28.13,
+   89.23,
+   45.34
+  ],
+  "fold_maxdd_pct": [
+   65.41,
+   16.87,
+   15.04
+  ],
+  "fold_win_rate": [
+   0.2528,
+   0.3568,
+   0.4104
+  ],
+  "fold_pf": [
+   0.86,
+   2.024,
+   1.702
+  ],
+  "fold_scores": [
+   -0.43,
+   5.289,
+   3.015
+  ],
+  "median_score": 3.015,
+  "sum_net_pct": 106.44,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   204,
+   181,
+   51
+  ],
+  "fold_net_pct": [
+   10.54,
+   78.1,
+   19.22
+  ],
+  "fold_maxdd_pct": [
+   44.07,
+   17.82,
+   13.18
+  ],
+  "fold_win_rate": [
+   0.2598,
+   0.3315,
+   0.3922
+  ],
+  "fold_pf": [
+   1.075,
+   2.12,
+   1.587
+  ],
+  "fold_scores": [
+   0.239,
+   4.383,
+   1.458
+  ],
+  "median_score": 1.458,
+  "sum_net_pct": 107.86,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   166,
+   104,
+   29
+  ],
+  "fold_net_pct": [
+   -17.29,
+   75.46,
+   13.09
+  ],
+  "fold_maxdd_pct": [
+   42.21,
+   12.28,
+   14.63
+  ],
+  "fold_win_rate": [
+   0.2169,
+   0.3462,
+   0.3793
+  ],
+  "fold_pf": [
+   0.861,
+   2.781,
+   1.648
+  ],
+  "fold_scores": [
+   -0.41,
+   6.145,
+   0.895
+  ],
+  "median_score": 0.895,
+  "sum_net_pct": 71.26,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   296,
+   290,
+   205
+  ],
+  "fold_net_pct": [
+   -47.18,
+   57.72,
+   25.7
+  ],
+  "fold_maxdd_pct": [
+   73.97,
+   37.39,
+   27.28
+  ],
+  "fold_win_rate": [
+   0.2736,
+   0.3448,
+   0.3512
+  ],
+  "fold_pf": [
+   0.799,
+   1.533,
+   1.273
+  ],
+  "fold_scores": [
+   -0.638,
+   1.544,
+   0.942
+  ],
+  "median_score": 0.942,
+  "sum_net_pct": 36.24,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   236,
+   191,
+   91
+  ],
+  "fold_net_pct": [
+   -28.76,
+   62.28,
+   37.43
+  ],
+  "fold_maxdd_pct": [
+   65.72,
+   28.19,
+   10.57
+  ],
+  "fold_win_rate": [
+   0.2542,
+   0.3298,
+   0.4066
+  ],
+  "fold_pf": [
+   0.845,
+   1.816,
+   1.842
+  ],
+  "fold_scores": [
+   -0.438,
+   2.209,
+   3.541
+  ],
+  "median_score": 2.209,
+  "sum_net_pct": 70.95,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   182,
+   131,
+   36
+  ],
+  "fold_net_pct": [
+   9.01,
+   59.48,
+   21.53
+  ],
+  "fold_maxdd_pct": [
+   43.59,
+   21.19,
+   12.15
+  ],
+  "fold_win_rate": [
+   0.2692,
+   0.3359,
+   0.4444
+  ],
+  "fold_pf": [
+   1.07,
+   2.083,
+   1.968
+  ],
+  "fold_scores": [
+   0.207,
+   2.807,
+   1.772
+  ],
+  "median_score": 1.772,
+  "sum_net_pct": 90.02,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "own",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   148,
+   74,
+   21
+  ],
+  "fold_net_pct": [
+   -21.26,
+   61.56,
+   10.95
+  ],
+  "fold_maxdd_pct": [
+   39.27,
+   15.88,
+   14.28
+  ],
+  "fold_win_rate": [
+   0.2162,
+   0.3649,
+   0.381
+  ],
+  "fold_pf": [
+   0.817,
+   2.729,
+   1.705
+  ],
+  "fold_scores": [
+   -0.541,
+   3.877,
+   0.767
+  ],
+  "median_score": 0.767,
+  "sum_net_pct": 51.25,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.175,
+  "fold_trades": [
+   375,
+   521,
+   343
+  ],
+  "fold_net_pct": [
+   -57.75,
+   61.54,
+   2.0
+  ],
+  "fold_maxdd_pct": [
+   82.66,
+   52.31,
+   29.99
+  ],
+  "fold_win_rate": [
+   0.2747,
+   0.3647,
+   0.3324
+  ],
+  "fold_pf": [
+   0.783,
+   1.361,
+   1.012
+  ],
+  "fold_scores": [
+   -0.699,
+   1.176,
+   0.067
+  ],
+  "median_score": 0.067,
+  "sum_net_pct": 5.79,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.2,
+  "fold_trades": [
+   292,
+   342,
+   160
+  ],
+  "fold_net_pct": [
+   -23.33,
+   50.71,
+   34.49
+  ],
+  "fold_maxdd_pct": [
+   68.89,
+   52.92,
+   15.19
+  ],
+  "fold_win_rate": [
+   0.2568,
+   0.3187,
+   0.3438
+  ],
+  "fold_pf": [
+   0.89,
+   1.399,
+   1.4
+  ],
+  "fold_scores": [
+   -0.339,
+   0.958,
+   2.271
+  ],
+  "median_score": 0.958,
+  "sum_net_pct": 61.87,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.225,
+  "fold_trades": [
+   221,
+   232,
+   63
+  ],
+  "fold_net_pct": [
+   7.48,
+   59.46,
+   19.09
+  ],
+  "fold_maxdd_pct": [
+   43.34,
+   46.22,
+   13.23
+  ],
+  "fold_win_rate": [
+   0.2534,
+   0.3103,
+   0.3492
+  ],
+  "fold_pf": [
+   1.05,
+   1.614,
+   1.457
+  ],
+  "fold_scores": [
+   0.173,
+   1.286,
+   1.443
+  ],
+  "median_score": 1.286,
+  "sum_net_pct": 86.03,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.2,
+  "th_entry": 0.25,
+  "fold_trades": [
+   173,
+   147,
+   37
+  ],
+  "fold_net_pct": [
+   -14.56,
+   62.91,
+   16.64
+  ],
+  "fold_maxdd_pct": [
+   45.06,
+   37.24,
+   13.7
+  ],
+  "fold_win_rate": [
+   0.2254,
+   0.3197,
+   0.3784
+  ],
+  "fold_pf": [
+   0.886,
+   1.989,
+   1.714
+  ],
+  "fold_scores": [
+   -0.323,
+   1.689,
+   1.215
+  ],
+  "median_score": 1.215,
+  "sum_net_pct": 64.99,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.175,
+  "fold_trades": [
+   339,
+   441,
+   296
+  ],
+  "fold_net_pct": [
+   -37.16,
+   58.19,
+   1.57
+  ],
+  "fold_maxdd_pct": [
+   81.02,
+   52.17,
+   29.23
+  ],
+  "fold_win_rate": [
+   0.295,
+   0.3605,
+   0.3345
+  ],
+  "fold_pf": [
+   0.848,
+   1.406,
+   1.011
+  ],
+  "fold_scores": [
+   -0.459,
+   1.115,
+   0.054
+  ],
+  "median_score": 0.054,
+  "sum_net_pct": 22.6,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.2,
+  "fold_trades": [
+   259,
+   286,
+   135
+  ],
+  "fold_net_pct": [
+   -5.95,
+   65.09,
+   37.37
+  ],
+  "fold_maxdd_pct": [
+   58.98,
+   40.12,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2741,
+   0.3252,
+   0.3481
+  ],
+  "fold_pf": [
+   0.969,
+   1.638,
+   1.531
+  ],
+  "fold_scores": [
+   -0.101,
+   1.622,
+   2.736
+  ],
+  "median_score": 1.622,
+  "sum_net_pct": 96.51,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.225,
+  "fold_trades": [
+   190,
+   188,
+   53
+  ],
+  "fold_net_pct": [
+   24.1,
+   71.54,
+   18.37
+  ],
+  "fold_maxdd_pct": [
+   37.61,
+   31.09,
+   13.23
+  ],
+  "fold_win_rate": [
+   0.2842,
+   0.3298,
+   0.3396
+  ],
+  "fold_pf": [
+   1.186,
+   1.957,
+   1.527
+  ],
+  "fold_scores": [
+   0.641,
+   2.301,
+   1.389
+  ],
+  "median_score": 1.389,
+  "sum_net_pct": 114.01,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.35,
+  "th_entry": 0.25,
+  "fold_trades": [
+   151,
+   116,
+   31
+  ],
+  "fold_net_pct": [
+   -3.53,
+   58.58,
+   11.33
+  ],
+  "fold_maxdd_pct": [
+   41.26,
+   26.89,
+   15.31
+  ],
+  "fold_win_rate": [
+   0.2517,
+   0.3362,
+   0.3548
+  ],
+  "fold_pf": [
+   0.968,
+   2.192,
+   1.51
+  ],
+  "fold_scores": [
+   -0.086,
+   2.179,
+   0.74
+  ],
+  "median_score": 0.74,
+  "sum_net_pct": 66.38,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.175,
+  "fold_trades": [
+   274,
+   349,
+   218
+  ],
+  "fold_net_pct": [
+   -81.21,
+   53.71,
+   25.08
+  ],
+  "fold_maxdd_pct": [
+   101.25,
+   46.35,
+   22.82
+  ],
+  "fold_win_rate": [
+   0.281,
+   0.3496,
+   0.367
+  ],
+  "fold_pf": [
+   0.615,
+   1.462,
+   1.256
+  ],
+  "fold_scores": [
+   -0.802,
+   1.159,
+   1.099
+  ],
+  "median_score": 1.099,
+  "sum_net_pct": -2.42,
+  "eligible": false
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.2,
+  "fold_trades": [
+   210,
+   211,
+   97
+  ],
+  "fold_net_pct": [
+   -48.74,
+   62.13,
+   44.15
+  ],
+  "fold_maxdd_pct": [
+   63.06,
+   33.09,
+   13.66
+  ],
+  "fold_win_rate": [
+   0.2762,
+   0.327,
+   0.4021
+  ],
+  "fold_pf": [
+   0.698,
+   1.835,
+   1.91
+  ],
+  "fold_scores": [
+   -0.773,
+   1.878,
+   3.232
+  ],
+  "median_score": 1.878,
+  "sum_net_pct": 57.54,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.225,
+  "fold_trades": [
+   155,
+   144,
+   37
+  ],
+  "fold_net_pct": [
+   -28.64,
+   59.83,
+   16.72
+  ],
+  "fold_maxdd_pct": [
+   42.35,
+   28.37,
+   13.23
+  ],
+  "fold_win_rate": [
+   0.271,
+   0.3542,
+   0.3784
+  ],
+  "fold_pf": [
+   0.738,
+   2.051,
+   1.695
+  ],
+  "fold_scores": [
+   -0.676,
+   2.109,
+   1.264
+  ],
+  "median_score": 1.264,
+  "sum_net_pct": 47.91,
+  "eligible": true
+ },
+ {
+  "filter": "regime",
+  "ind": "adx72",
+  "scope": "btc",
+  "drop": 0.5,
+  "th_entry": 0.25,
+  "fold_trades": [
+   121,
+   86,
+   23
+  ],
+  "fold_net_pct": [
+   -44.99,
+   61.29,
+   16.11
+  ],
+  "fold_maxdd_pct": [
+   56.24,
+   18.82,
+   14.75
+  ],
+  "fold_win_rate": [
+   0.2149,
+   0.3721,
+   0.4348
+  ],
+  "fold_pf": [
+   0.532,
+   2.691,
+   2.056
+  ],
+  "fold_scores": [
+   -0.8,
+   3.257,
+   1.092
+  ],
+  "median_score": 1.092,
+  "sum_net_pct": 32.41,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 48,
+  "th_entry": 0.175,
+  "fold_trades": [
+   385,
+   602,
+   409
+  ],
+  "fold_net_pct": [
+   -51.83,
+   45.33,
+   -13.64
+  ],
+  "fold_maxdd_pct": [
+   74.92,
+   53.54,
+   38.38
+  ],
+  "fold_win_rate": [
+   0.2805,
+   0.3555,
+   0.3374
+  ],
+  "fold_pf": [
+   0.795,
+   1.244,
+   0.922
+  ],
+  "fold_scores": [
+   -0.692,
+   0.847,
+   -0.355
+  ],
+  "median_score": -0.355,
+  "sum_net_pct": -20.14,
+  "eligible": false
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 48,
+  "th_entry": 0.2,
+  "fold_trades": [
+   285,
+   393,
+   207
+  ],
+  "fold_net_pct": [
+   -14.25,
+   56.37,
+   53.58
+  ],
+  "fold_maxdd_pct": [
+   58.8,
+   35.7,
+   12.8
+  ],
+  "fold_win_rate": [
+   0.2737,
+   0.3232,
+   0.401
+  ],
+  "fold_pf": [
+   0.928,
+   1.415,
+   1.581
+  ],
+  "fold_scores": [
+   -0.242,
+   1.579,
+   4.186
+  ],
+  "median_score": 1.579,
+  "sum_net_pct": 95.7,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 48,
+  "th_entry": 0.225,
+  "fold_trades": [
+   226,
+   270,
+   85
+  ],
+  "fold_net_pct": [
+   -7.17,
+   65.1,
+   42.15
+  ],
+  "fold_maxdd_pct": [
+   43.42,
+   32.19,
+   13.71
+  ],
+  "fold_win_rate": [
+   0.2478,
+   0.2889,
+   0.3882
+  ],
+  "fold_pf": [
+   0.953,
+   1.607,
+   1.926
+  ],
+  "fold_scores": [
+   -0.165,
+   2.022,
+   3.074
+  ],
+  "median_score": 2.022,
+  "sum_net_pct": 100.08,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 48,
+  "th_entry": 0.25,
+  "fold_trades": [
+   173,
+   181,
+   48
+  ],
+  "fold_net_pct": [
+   -15.7,
+   80.22,
+   21.95
+  ],
+  "fold_maxdd_pct": [
+   38.78,
+   19.0,
+   10.79
+  ],
+  "fold_win_rate": [
+   0.237,
+   0.3094,
+   0.3333
+  ],
+  "fold_pf": [
+   0.873,
+   2.163,
+   1.795
+  ],
+  "fold_scores": [
+   -0.405,
+   4.222,
+   2.034
+  ],
+  "median_score": 2.034,
+  "sum_net_pct": 86.47,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 168,
+  "th_entry": 0.175,
+  "fold_trades": [
+   343,
+   551,
+   363
+  ],
+  "fold_net_pct": [
+   -18.82,
+   36.23,
+   4.2
+  ],
+  "fold_maxdd_pct": [
+   46.88,
+   41.67,
+   29.99
+  ],
+  "fold_win_rate": [
+   0.2886,
+   0.3612,
+   0.3581
+  ],
+  "fold_pf": [
+   0.908,
+   1.215,
+   1.028
+  ],
+  "fold_scores": [
+   -0.401,
+   0.869,
+   0.14
+  ],
+  "median_score": 0.14,
+  "sum_net_pct": 21.61,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 168,
+  "th_entry": 0.2,
+  "fold_trades": [
+   254,
+   358,
+   196
+  ],
+  "fold_net_pct": [
+   2.74,
+   49.25,
+   30.92
+  ],
+  "fold_maxdd_pct": [
+   42.26,
+   32.99,
+   12.82
+  ],
+  "fold_win_rate": [
+   0.252,
+   0.3268,
+   0.3929
+  ],
+  "fold_pf": [
+   1.017,
+   1.399,
+   1.342
+  ],
+  "fold_scores": [
+   0.065,
+   1.493,
+   2.412
+  ],
+  "median_score": 1.493,
+  "sum_net_pct": 82.91,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 168,
+  "th_entry": 0.225,
+  "fold_trades": [
+   208,
+   247,
+   81
+  ],
+  "fold_net_pct": [
+   21.26,
+   53.07,
+   36.06
+  ],
+  "fold_maxdd_pct": [
+   33.78,
+   31.22,
+   14.64
+  ],
+  "fold_win_rate": [
+   0.274,
+   0.2874,
+   0.3827
+  ],
+  "fold_pf": [
+   1.164,
+   1.509,
+   1.807
+  ],
+  "fold_scores": [
+   0.629,
+   1.7,
+   2.463
+  ],
+  "median_score": 1.7,
+  "sum_net_pct": 110.39,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 3,
+  "pause": 168,
+  "th_entry": 0.25,
+  "fold_trades": [
+   155,
+   157,
+   46
+  ],
+  "fold_net_pct": [
+   4.56,
+   67.76,
+   22.82
+  ],
+  "fold_maxdd_pct": [
+   34.04,
+   17.75,
+   10.79
+  ],
+  "fold_win_rate": [
+   0.2581,
+   0.2994,
+   0.3478
+  ],
+  "fold_pf": [
+   1.043,
+   2.06,
+   1.854
+  ],
+  "fold_scores": [
+   0.134,
+   3.817,
+   2.115
+  ],
+  "median_score": 2.115,
+  "sum_net_pct": 95.14,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 48,
+  "th_entry": 0.175,
+  "fold_trades": [
+   397,
+   609,
+   422
+  ],
+  "fold_net_pct": [
+   -28.99,
+   64.42,
+   2.5
+  ],
+  "fold_maxdd_pct": [
+   69.16,
+   44.01,
+   38.41
+  ],
+  "fold_win_rate": [
+   0.3048,
+   0.3547,
+   0.346
+  ],
+  "fold_pf": [
+   0.885,
+   1.341,
+   1.014
+  ],
+  "fold_scores": [
+   -0.419,
+   1.464,
+   0.065
+  ],
+  "median_score": 0.065,
+  "sum_net_pct": 37.93,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 48,
+  "th_entry": 0.2,
+  "fold_trades": [
+   297,
+   395,
+   211
+  ],
+  "fold_net_pct": [
+   5.0,
+   61.85,
+   48.63
+  ],
+  "fold_maxdd_pct": [
+   60.12,
+   31.13,
+   14.52
+  ],
+  "fold_win_rate": [
+   0.2727,
+   0.3215,
+   0.3981
+  ],
+  "fold_pf": [
+   1.025,
+   1.444,
+   1.507
+  ],
+  "fold_scores": [
+   0.083,
+   1.987,
+   3.349
+  ],
+  "median_score": 1.987,
+  "sum_net_pct": 115.48,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 48,
+  "th_entry": 0.225,
+  "fold_trades": [
+   235,
+   279,
+   86
+  ],
+  "fold_net_pct": [
+   22.52,
+   86.07,
+   40.36
+  ],
+  "fold_maxdd_pct": [
+   48.18,
+   30.25,
+   15.06
+  ],
+  "fold_win_rate": [
+   0.2766,
+   0.3118,
+   0.3837
+  ],
+  "fold_pf": [
+   1.154,
+   1.799,
+   1.84
+  ],
+  "fold_scores": [
+   0.467,
+   2.845,
+   2.68
+  ],
+  "median_score": 2.68,
+  "sum_net_pct": 148.95,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 48,
+  "th_entry": 0.25,
+  "fold_trades": [
+   180,
+   191,
+   50
+  ],
+  "fold_net_pct": [
+   -10.76,
+   78.23,
+   23.47
+  ],
+  "fold_maxdd_pct": [
+   45.27,
+   22.19,
+   12.32
+  ],
+  "fold_win_rate": [
+   0.2444,
+   0.2932,
+   0.34
+  ],
+  "fold_pf": [
+   0.916,
+   2.06,
+   1.807
+  ],
+  "fold_scores": [
+   -0.238,
+   3.525,
+   1.905
+  ],
+  "median_score": 1.905,
+  "sum_net_pct": 90.94,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 168,
+  "th_entry": 0.175,
+  "fold_trades": [
+   360,
+   559,
+   401
+  ],
+  "fold_net_pct": [
+   -39.43,
+   59.68,
+   -2.0
+  ],
+  "fold_maxdd_pct": [
+   54.3,
+   45.51,
+   34.4
+  ],
+  "fold_win_rate": [
+   0.2806,
+   0.347,
+   0.3466
+  ],
+  "fold_pf": [
+   0.825,
+   1.337,
+   0.988
+  ],
+  "fold_scores": [
+   -0.726,
+   1.311,
+   -0.058
+  ],
+  "median_score": -0.058,
+  "sum_net_pct": 18.25,
+  "eligible": false
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 168,
+  "th_entry": 0.2,
+  "fold_trades": [
+   274,
+   378,
+   202
+  ],
+  "fold_net_pct": [
+   -0.67,
+   55.53,
+   46.95
+  ],
+  "fold_maxdd_pct": [
+   54.74,
+   30.36,
+   13.14
+  ],
+  "fold_win_rate": [
+   0.2701,
+   0.3148,
+   0.401
+  ],
+  "fold_pf": [
+   0.996,
+   1.408,
+   1.512
+  ],
+  "fold_scores": [
+   -0.012,
+   1.829,
+   3.573
+  ],
+  "median_score": 1.829,
+  "sum_net_pct": 101.81,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 168,
+  "th_entry": 0.225,
+  "fold_trades": [
+   220,
+   274,
+   82
+  ],
+  "fold_net_pct": [
+   16.29,
+   71.51,
+   34.61
+  ],
+  "fold_maxdd_pct": [
+   41.48,
+   30.41,
+   15.06
+  ],
+  "fold_win_rate": [
+   0.2773,
+   0.3066,
+   0.378
+  ],
+  "fold_pf": [
+   1.12,
+   1.66,
+   1.736
+  ],
+  "fold_scores": [
+   0.393,
+   2.352,
+   2.298
+  ],
+  "median_score": 2.298,
+  "sum_net_pct": 122.41,
+  "eligible": true
+ },
+ {
+  "filter": "streak",
+  "k": 4,
+  "pause": 168,
+  "th_entry": 0.25,
+  "fold_trades": [
+   164,
+   176,
+   49
+  ],
+  "fold_net_pct": [
+   -8.51,
+   82.27,
+   23.83
+  ],
+  "fold_maxdd_pct": [
+   41.54,
+   19.93,
+   12.32
+  ],
+  "fold_win_rate": [
+   0.2378,
+   0.3068,
+   0.3469
+  ],
+  "fold_pf": [
+   0.927,
+   2.208,
+   1.829
+  ],
+  "fold_scores": [
+   -0.205,
+   4.128,
+   1.934
+  ],
+  "median_score": 1.934,
+  "sum_net_pct": 97.59,
+  "eligible": true
+ }
+]
