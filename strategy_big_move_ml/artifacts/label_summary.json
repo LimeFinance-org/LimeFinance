@@ -1,0 +1,102 @@
+{
+  "BTCUSDT": {
+    "dev": {
+      "swings": 462,
+      "big_up": 117,
+      "big_down": 115,
+      "big_up_median_pct": 17.1,
+      "big_down_median_pct": 12.19,
+      "big_median_hours": 114.5
+    },
+    "test": {
+      "swings": 164,
+      "big_up": 38,
+      "big_down": 34,
+      "big_up_median_pct": 10.03,
+      "big_down_median_pct": 10.01,
+      "big_median_hours": 115.5
+    },
+    "entry_label_share": {
+      "long_zone": 0.1329,
+      "short_zone": 0.1034,
+      "none": 0.7637
+    },
+    "exit_long_share": 0.5028,
+    "exit_short_share": 0.5968
+  },
+  "ETHUSDT": {
+    "dev": {
+      "swings": 458,
+      "big_up": 117,
+      "big_down": 107,
+      "big_up_median_pct": 20.52,
+      "big_down_median_pct": 15.24,
+      "big_median_hours": 108.5
+    },
+    "test": {
+      "swings": 172,
+      "big_up": 45,
+      "big_down": 43,
+      "big_up_median_pct": 14.75,
+      "big_down_median_pct": 14.9,
+      "big_median_hours": 102.5
+    },
+    "entry_label_share": {
+      "long_zone": 0.1393,
+      "short_zone": 0.1306,
+      "none": 0.7301
+    },
+    "exit_long_share": 0.5014,
+    "exit_short_share": 0.5803
+  },
+  "SOLUSDT": {
+    "dev": {
+      "swings": 353,
+      "big_up": 95,
+      "big_down": 80,
+      "big_up_median_pct": 29.69,
+      "big_down_median_pct": 23.13,
+      "big_median_hours": 115.0
+    },
+    "test": {
+      "swings": 170,
+      "big_up": 42,
+      "big_down": 41,
+      "big_up_median_pct": 19.18,
+      "big_down_median_pct": 16.38,
+      "big_median_hours": 116.0
+    },
+    "entry_label_share": {
+      "long_zone": 0.1358,
+      "short_zone": 0.1091,
+      "none": 0.7552
+    },
+    "exit_long_share": 0.53,
+    "exit_short_share": 0.5646
+  },
+  "BNBUSDT": {
+    "dev": {
+      "swings": 444,
+      "big_up": 111,
+      "big_down": 113,
+      "big_up_median_pct": 19.57,
+      "big_down_median_pct": 14.57,
+      "big_median_hours": 122.0
+    },
+    "test": {
+      "swings": 179,
+      "big_up": 46,
+      "big_down": 34,
+      "big_up_median_pct": 11.18,
+      "big_down_median_pct": 11.05,
+      "big_median_hours": 100.0
+    },
+    "entry_label_share": {
+      "long_zone": 0.1269,
+      "short_zone": 0.1206,
+      "none": 0.7525
+    },
+    "exit_long_share": 0.4867,
+    "exit_short_share": 0.5878
+  }
+}
