@@ -85,8 +85,7 @@ class RemoteFile:
     def period(self) -> str:
         """'YYYY-MM' or 'YYYY-MM-DD' taken from the file name."""
         m = re.search(r"(\d{4}-\d{2}(?:-\d{2})?)\.zip$", self.name)
-        assert m, self.name
-        return m.group(1)
+        return m.group(1) if m else ""     # a few archives have malformed names; callers skip them
 
 
 def _sub(dataset: str, symbol: str, interval: str | None) -> str:
@@ -106,7 +105,7 @@ def plan_files(dataset: str, symbol: str, interval: str | None, start: str, end:
         if not k.endswith(".zip"):
             continue
         f = RemoteFile(k)
-        if start[:7] <= f.period <= end[:7]:
+        if f.period and start[:7] <= f.period <= end[:7]:
             out.append(f)
             months.add(f.period)
     if dataset in ("fundingRate",):  # monthly only
@@ -119,7 +118,7 @@ def plan_files(dataset: str, symbol: str, interval: str | None, start: str, end:
         if not k.endswith(".zip"):
             continue
         f = RemoteFile(k)
-        if start <= f.period <= end and f.period[:7] not in months:
+        if f.period and start <= f.period <= end and f.period[:7] not in months:
             out.append(f)
     return sorted(out, key=lambda f: f.period)
 

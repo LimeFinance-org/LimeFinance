@@ -34,7 +34,7 @@ INITIAL_EQUITY = 1_000.0
 MAX_TOTAL_NOTIONAL = 20_000.0      # absolute USDT cap, does not scale with equity
 LEVERAGE = 20
 MIN_ORDER_NOTIONAL = 5.0           # also >= symbol MIN_NOTIONAL filter
-MAX_DRAWDOWN_HARD = 0.20
+MAX_DRAWDOWN_HARD = 0.30          # v2 (2026-11-07): user prioritises returns, drawdown cap relaxed from 20%
 MARGIN_MODE = "CROSS"
 TAKER_FEE = 0.0005
 MAKER_FEE = 0.0002
