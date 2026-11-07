@@ -1,0 +1,1170 @@
+{
+  "v1_frozen": {
+    "desc": "无过滤，开仓阈值 0.225",
+    "cfg": {
+      "filter": "none",
+      "ind": null,
+      "scope": null,
+      "drop": null,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.225
+    },
+    "dev_median_score": 2.57,
+    "dev_fold_maxdd_pct": [
+      52.26,
+      30.34,
+      14.48
+    ],
+    "review": {
+      "trades": 376,
+      "trades_per_month": 17.13,
+      "win_rate": 0.2739,
+      "win_rate_95ci": [
+        0.2313,
+        0.3211
+      ],
+      "avg_net_per_trade_pct": 0.7,
+      "median_net_per_trade_pct": -1.198,
+      "avg_win_pct": 7.169,
+      "avg_loss_pct": -1.74,
+      "profit_factor": 1.554,
+      "sum_gross_pct": 324.85,
+      "sum_cost_pct": 52.64,
+      "sum_funding_pct": -8.9,
+      "sum_net_pct": 263.31,
+      "portfolio_net_return_pct": 65.83,
+      "portfolio_max_drawdown_pct": 14.93,
+      "return_over_maxdd": 4.409,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 44.14,
+      "worst_5pct_avg_pct": -4.64,
+      "avg_hold_hours": 81.9,
+      "long": {
+        "trades": 251,
+        "win_rate": 0.2709,
+        "sum_net_pct": 146.61,
+        "avg_net_pct": 0.584
+      },
+      "short": {
+        "trades": 125,
+        "win_rate": 0.28,
+        "sum_net_pct": 116.7,
+        "avg_net_pct": 0.934
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 139,
+          "win_rate": 0.2302,
+          "sum_net_pct": 45.3,
+          "avg_net_pct": 0.326
+        },
+        "BTCUSDT": {
+          "trades": 111,
+          "win_rate": 0.2072,
+          "sum_net_pct": -2.98,
+          "avg_net_pct": -0.027
+        },
+        "ETHUSDT": {
+          "trades": 67,
+          "win_rate": 0.4328,
+          "sum_net_pct": 162.1,
+          "avg_net_pct": 2.419
+        },
+        "SOLUSDT": {
+          "trades": 59,
+          "win_rate": 0.322,
+          "sum_net_pct": 58.88,
+          "avg_net_pct": 0.998
+        }
+      },
+      "exit_reasons": {
+        "stop": 197,
+        "reverse": 110,
+        "max_hold": 68,
+        "forced_end": 1
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": 0.13,
+        "2025Q2": 24.86,
+        "2025Q3": 0.67,
+        "2025Q4": 7.57,
+        "2026Q1": -3.7,
+        "2026Q2": 13.7,
+        "2026Q3": 26.52,
+        "2026Q4": -3.92
+      },
+      "portfolio_net_excl_top10_pct": 3.17
+    }
+  },
+  "best_own_regime": {
+    "desc": "er168(本币) 过滤最震荡50%，开仓阈值 0.2",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er168",
+      "scope": "own",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.2
+    },
+    "dev_median_score": 3.39,
+    "dev_fold_maxdd_pct": [
+      52.92,
+      22.54,
+      12.04
+    ],
+    "review": {
+      "trades": 356,
+      "trades_per_month": 16.22,
+      "win_rate": 0.2612,
+      "win_rate_95ci": [
+        0.2183,
+        0.3092
+      ],
+      "avg_net_per_trade_pct": 0.102,
+      "median_net_per_trade_pct": -1.637,
+      "avg_win_pct": 6.5,
+      "avg_loss_pct": -2.161,
+      "profit_factor": 1.064,
+      "sum_gross_pct": 93.64,
+      "sum_cost_pct": 49.84,
+      "sum_funding_pct": -7.65,
+      "sum_net_pct": 36.15,
+      "portfolio_net_return_pct": 9.04,
+      "portfolio_max_drawdown_pct": 31.5,
+      "return_over_maxdd": 0.287,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 35.9,
+      "worst_5pct_avg_pct": -5.17,
+      "avg_hold_hours": 76.8,
+      "long": {
+        "trades": 243,
+        "win_rate": 0.2551,
+        "sum_net_pct": 3.88,
+        "avg_net_pct": 0.016
+      },
+      "short": {
+        "trades": 113,
+        "win_rate": 0.2743,
+        "sum_net_pct": 32.28,
+        "avg_net_pct": 0.286
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 108,
+          "win_rate": 0.287,
+          "sum_net_pct": 11.39,
+          "avg_net_pct": 0.105
+        },
+        "BTCUSDT": {
+          "trades": 99,
+          "win_rate": 0.2222,
+          "sum_net_pct": -11.71,
+          "avg_net_pct": -0.118
+        },
+        "ETHUSDT": {
+          "trades": 87,
+          "win_rate": 0.2414,
+          "sum_net_pct": 13.84,
+          "avg_net_pct": 0.159
+        },
+        "SOLUSDT": {
+          "trades": 62,
+          "win_rate": 0.3065,
+          "sum_net_pct": 22.63,
+          "avg_net_pct": 0.365
+        }
+      },
+      "exit_reasons": {
+        "stop": 220,
+        "reverse": 88,
+        "max_hold": 48
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -0.62,
+        "2025Q2": 10.51,
+        "2025Q3": -4.48,
+        "2025Q4": -1.95,
+        "2026Q1": -14.77,
+        "2026Q2": 7.42,
+        "2026Q3": 18.59,
+        "2026Q4": -5.65
+      },
+      "portfolio_net_excl_top10_pct": -47.9
+    }
+  },
+  "best_btc_regime": {
+    "desc": "er168(BTC) 过滤最震荡50%，开仓阈值 0.2",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er168",
+      "scope": "btc",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.2
+    },
+    "dev_median_score": 4.476,
+    "dev_fold_maxdd_pct": [
+      55.22,
+      17.92,
+      10.89
+    ],
+    "review": {
+      "trades": 376,
+      "trades_per_month": 17.13,
+      "win_rate": 0.266,
+      "win_rate_95ci": [
+        0.2238,
+        0.3128
+      ],
+      "avg_net_per_trade_pct": 0.06,
+      "median_net_per_trade_pct": -1.519,
+      "avg_win_pct": 5.87,
+      "avg_loss_pct": -2.045,
+      "profit_factor": 1.04,
+      "sum_gross_pct": 83.02,
+      "sum_cost_pct": 52.64,
+      "sum_funding_pct": -7.91,
+      "sum_net_pct": 22.47,
+      "portfolio_net_return_pct": 5.62,
+      "portfolio_max_drawdown_pct": 30.7,
+      "return_over_maxdd": 0.183,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 36.44,
+      "worst_5pct_avg_pct": -5.21,
+      "avg_hold_hours": 71.0,
+      "long": {
+        "trades": 254,
+        "win_rate": 0.2559,
+        "sum_net_pct": -13.46,
+        "avg_net_pct": -0.053
+      },
+      "short": {
+        "trades": 122,
+        "win_rate": 0.2869,
+        "sum_net_pct": 35.92,
+        "avg_net_pct": 0.294
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 132,
+          "win_rate": 0.25,
+          "sum_net_pct": -28.38,
+          "avg_net_pct": -0.215
+        },
+        "BTCUSDT": {
+          "trades": 99,
+          "win_rate": 0.2222,
+          "sum_net_pct": -11.71,
+          "avg_net_pct": -0.118
+        },
+        "ETHUSDT": {
+          "trades": 83,
+          "win_rate": 0.2892,
+          "sum_net_pct": 13.32,
+          "avg_net_pct": 0.16
+        },
+        "SOLUSDT": {
+          "trades": 62,
+          "win_rate": 0.3387,
+          "sum_net_pct": 49.24,
+          "avg_net_pct": 0.794
+        }
+      },
+      "exit_reasons": {
+        "stop": 218,
+        "reverse": 113,
+        "max_hold": 45
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -7.19,
+        "2025Q2": 6.62,
+        "2025Q3": -0.06,
+        "2025Q4": -9.57,
+        "2026Q1": -11.78,
+        "2026Q2": 9.98,
+        "2026Q3": 20.93,
+        "2026Q4": -3.3
+      },
+      "portfolio_net_excl_top10_pct": -50.9
+    }
+  },
+  "best_streak_pause": {
+    "desc": "连续4次止损暂停48h，开仓阈值 0.225",
+    "cfg": {
+      "filter": "streak",
+      "ind": null,
+      "scope": null,
+      "drop": null,
+      "k": 4,
+      "pause": 48,
+      "th_entry": 0.225
+    },
+    "dev_median_score": 2.68,
+    "dev_fold_maxdd_pct": [
+      48.18,
+      30.25,
+      15.06
+    ],
+    "review": {
+      "trades": 368,
+      "trades_per_month": 16.77,
+      "win_rate": 0.2772,
+      "win_rate_95ci": [
+        0.2339,
+        0.325
+      ],
+      "avg_net_per_trade_pct": 0.734,
+      "median_net_per_trade_pct": -1.181,
+      "avg_win_pct": 7.168,
+      "avg_loss_pct": -1.733,
+      "profit_factor": 1.586,
+      "sum_gross_pct": 330.41,
+      "sum_cost_pct": 51.52,
+      "sum_funding_pct": -8.71,
+      "sum_net_pct": 270.18,
+      "portfolio_net_return_pct": 67.54,
+      "portfolio_max_drawdown_pct": 15.54,
+      "return_over_maxdd": 4.347,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 44.14,
+      "worst_5pct_avg_pct": -4.64,
+      "avg_hold_hours": 82.0,
+      "long": {
+        "trades": 244,
+        "win_rate": 0.2787,
+        "sum_net_pct": 161.53,
+        "avg_net_pct": 0.662
+      },
+      "short": {
+        "trades": 124,
+        "win_rate": 0.2742,
+        "sum_net_pct": 108.65,
+        "avg_net_pct": 0.876
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 136,
+          "win_rate": 0.2353,
+          "sum_net_pct": 46.47,
+          "avg_net_pct": 0.342
+        },
+        "BTCUSDT": {
+          "trades": 109,
+          "win_rate": 0.211,
+          "sum_net_pct": -1.26,
+          "avg_net_pct": -0.012
+        },
+        "ETHUSDT": {
+          "trades": 65,
+          "win_rate": 0.4462,
+          "sum_net_pct": 166.15,
+          "avg_net_pct": 2.556
+        },
+        "SOLUSDT": {
+          "trades": 58,
+          "win_rate": 0.3103,
+          "sum_net_pct": 58.82,
+          "avg_net_pct": 1.014
+        }
+      },
+      "exit_reasons": {
+        "stop": 191,
+        "reverse": 108,
+        "max_hold": 68,
+        "forced_end": 1
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": 0.13,
+        "2025Q2": 24.86,
+        "2025Q3": -0.17,
+        "2025Q4": 8.93,
+        "2026Q1": -4.75,
+        "2026Q2": 16.5,
+        "2026Q3": 25.29,
+        "2026Q4": -3.26
+      },
+      "portfolio_net_excl_top10_pct": 4.88
+    }
+  },
+  "best_er72": {
+    "desc": "er72(BTC) 过滤最震荡20%，开仓阈值 0.25",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er72",
+      "scope": "btc",
+      "drop": 0.2,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.25
+    },
+    "dev_median_score": 2.736,
+    "dev_fold_maxdd_pct": [
+      49.21,
+      20.0,
+      10.39
+    ],
+    "review": {
+      "trades": 232,
+      "trades_per_month": 10.57,
+      "win_rate": 0.2716,
+      "win_rate_95ci": [
+        0.2184,
+        0.3322
+      ],
+      "avg_net_per_trade_pct": 0.995,
+      "median_net_per_trade_pct": -1.251,
+      "avg_win_pct": 7.823,
+      "avg_loss_pct": -1.55,
+      "profit_factor": 1.881,
+      "sum_gross_pct": 270.79,
+      "sum_cost_pct": 32.48,
+      "sum_funding_pct": -7.5,
+      "sum_net_pct": 230.81,
+      "portfolio_net_return_pct": 57.7,
+      "portfolio_max_drawdown_pct": 10.96,
+      "return_over_maxdd": 5.266,
+      "worst_trade_pct": -5.35,
+      "best_trade_pct": 44.14,
+      "worst_5pct_avg_pct": -3.57,
+      "avg_hold_hours": 94.6,
+      "long": {
+        "trades": 168,
+        "win_rate": 0.2798,
+        "sum_net_pct": 172.0,
+        "avg_net_pct": 1.024
+      },
+      "short": {
+        "trades": 64,
+        "win_rate": 0.25,
+        "sum_net_pct": 58.81,
+        "avg_net_pct": 0.919
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 103,
+          "win_rate": 0.2524,
+          "sum_net_pct": 68.87,
+          "avg_net_pct": 0.669
+        },
+        "BTCUSDT": {
+          "trades": 73,
+          "win_rate": 0.2329,
+          "sum_net_pct": 29.38,
+          "avg_net_pct": 0.402
+        },
+        "ETHUSDT": {
+          "trades": 30,
+          "win_rate": 0.3667,
+          "sum_net_pct": 80.97,
+          "avg_net_pct": 2.699
+        },
+        "SOLUSDT": {
+          "trades": 26,
+          "win_rate": 0.3462,
+          "sum_net_pct": 51.59,
+          "avg_net_pct": 1.984
+        }
+      },
+      "exit_reasons": {
+        "stop": 126,
+        "max_hold": 55,
+        "reverse": 50,
+        "forced_end": 1
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -4.93,
+        "2025Q2": 22.92,
+        "2025Q3": 2.02,
+        "2025Q4": 5.66,
+        "2026Q1": 2.24,
+        "2026Q2": 11.99,
+        "2026Q3": 19.48,
+        "2026Q4": -1.69
+      },
+      "portfolio_net_excl_top10_pct": 2.34
+    }
+  },
+  "best_chop72": {
+    "desc": "chop72(BTC) 过滤最震荡50%，开仓阈值 0.25",
+    "cfg": {
+      "filter": "regime",
+      "ind": "chop72",
+      "scope": "btc",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.25
+    },
+    "dev_median_score": 3.437,
+    "dev_fold_maxdd_pct": [
+      37.38,
+      12.65,
+      8.14
+    ],
+    "review": {
+      "trades": 180,
+      "trades_per_month": 8.2,
+      "win_rate": 0.2611,
+      "win_rate_95ci": [
+        0.2024,
+        0.3298
+      ],
+      "avg_net_per_trade_pct": 0.839,
+      "median_net_per_trade_pct": -1.391,
+      "avg_win_pct": 7.585,
+      "avg_loss_pct": -1.545,
+      "profit_factor": 1.735,
+      "sum_gross_pct": 181.88,
+      "sum_cost_pct": 25.2,
+      "sum_funding_pct": -5.69,
+      "sum_net_pct": 150.99,
+      "portfolio_net_return_pct": 37.75,
+      "portfolio_max_drawdown_pct": 8.95,
+      "return_over_maxdd": 4.216,
+      "worst_trade_pct": -5.29,
+      "best_trade_pct": 33.18,
+      "worst_5pct_avg_pct": -3.45,
+      "avg_hold_hours": 92.3,
+      "long": {
+        "trades": 136,
+        "win_rate": 0.25,
+        "sum_net_pct": 94.29,
+        "avg_net_pct": 0.693
+      },
+      "short": {
+        "trades": 44,
+        "win_rate": 0.2955,
+        "sum_net_pct": 56.7,
+        "avg_net_pct": 1.289
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 85,
+          "win_rate": 0.2471,
+          "sum_net_pct": 39.53,
+          "avg_net_pct": 0.465
+        },
+        "BTCUSDT": {
+          "trades": 55,
+          "win_rate": 0.2364,
+          "sum_net_pct": 17.06,
+          "avg_net_pct": 0.31
+        },
+        "ETHUSDT": {
+          "trades": 20,
+          "win_rate": 0.3,
+          "sum_net_pct": 35.97,
+          "avg_net_pct": 1.798
+        },
+        "SOLUSDT": {
+          "trades": 20,
+          "win_rate": 0.35,
+          "sum_net_pct": 58.43,
+          "avg_net_pct": 2.922
+        }
+      },
+      "exit_reasons": {
+        "stop": 103,
+        "max_hold": 43,
+        "reverse": 34
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -4.94,
+        "2025Q2": 12.95,
+        "2025Q3": -1.7,
+        "2025Q4": 4.92,
+        "2026Q1": 3.42,
+        "2026Q2": 5.65,
+        "2026Q3": 19.86,
+        "2026Q4": -2.41
+      },
+      "portfolio_net_excl_top10_pct": -8.2
+    }
+  },
+  "best_chop168": {
+    "desc": "chop168(本币) 过滤最震荡35%，开仓阈值 0.2",
+    "cfg": {
+      "filter": "regime",
+      "ind": "chop168",
+      "scope": "own",
+      "drop": 0.35,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.2
+    },
+    "dev_median_score": 2.83,
+    "dev_fold_maxdd_pct": [
+      61.16,
+      25.03,
+      13.6
+    ],
+    "review": {
+      "trades": 361,
+      "trades_per_month": 16.45,
+      "win_rate": 0.3047,
+      "win_rate_95ci": [
+        0.2595,
+        0.354
+      ],
+      "avg_net_per_trade_pct": 0.195,
+      "median_net_per_trade_pct": -1.617,
+      "avg_win_pct": 5.915,
+      "avg_loss_pct": -2.311,
+      "profit_factor": 1.121,
+      "sum_gross_pct": 127.96,
+      "sum_cost_pct": 50.54,
+      "sum_funding_pct": -6.94,
+      "sum_net_pct": 70.47,
+      "portfolio_net_return_pct": 17.62,
+      "portfolio_max_drawdown_pct": 27.35,
+      "return_over_maxdd": 0.644,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 31.79,
+      "worst_5pct_avg_pct": -5.4,
+      "avg_hold_hours": 77.0,
+      "long": {
+        "trades": 246,
+        "win_rate": 0.2805,
+        "sum_net_pct": -24.27,
+        "avg_net_pct": -0.099
+      },
+      "short": {
+        "trades": 115,
+        "win_rate": 0.3565,
+        "sum_net_pct": 94.74,
+        "avg_net_pct": 0.824
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 110,
+          "win_rate": 0.3273,
+          "sum_net_pct": 21.31,
+          "avg_net_pct": 0.194
+        },
+        "BTCUSDT": {
+          "trades": 98,
+          "win_rate": 0.2653,
+          "sum_net_pct": 18.8,
+          "avg_net_pct": 0.192
+        },
+        "ETHUSDT": {
+          "trades": 84,
+          "win_rate": 0.3214,
+          "sum_net_pct": 32.79,
+          "avg_net_pct": 0.39
+        },
+        "SOLUSDT": {
+          "trades": 69,
+          "win_rate": 0.3043,
+          "sum_net_pct": -2.42,
+          "avg_net_pct": -0.035
+        }
+      },
+      "exit_reasons": {
+        "stop": 219,
+        "reverse": 92,
+        "max_hold": 50
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": 8.7,
+        "2025Q2": 4.37,
+        "2025Q3": -7.86,
+        "2025Q4": -0.99,
+        "2026Q1": -12.44,
+        "2026Q2": 16.22,
+        "2026Q3": 16.53,
+        "2026Q4": -6.9
+      },
+      "portfolio_net_excl_top10_pct": -31.55
+    }
+  },
+  "best_adx24": {
+    "desc": "adx24(本币) 过滤最震荡50%，开仓阈值 0.2",
+    "cfg": {
+      "filter": "regime",
+      "ind": "adx24",
+      "scope": "own",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.2
+    },
+    "dev_median_score": 2.908,
+    "dev_fold_maxdd_pct": [
+      71.62,
+      26.98,
+      10.32
+    ],
+    "review": {
+      "trades": 332,
+      "trades_per_month": 15.13,
+      "win_rate": 0.2861,
+      "win_rate_95ci": [
+        0.2402,
+        0.337
+      ],
+      "avg_net_per_trade_pct": 0.386,
+      "median_net_per_trade_pct": -1.648,
+      "avg_win_pct": 6.977,
+      "avg_loss_pct": -2.257,
+      "profit_factor": 1.239,
+      "sum_gross_pct": 181.43,
+      "sum_cost_pct": 46.48,
+      "sum_funding_pct": -6.92,
+      "sum_net_pct": 128.03,
+      "portfolio_net_return_pct": 32.01,
+      "portfolio_max_drawdown_pct": 25.31,
+      "return_over_maxdd": 1.265,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 44.14,
+      "worst_5pct_avg_pct": -5.21,
+      "avg_hold_hours": 79.4,
+      "long": {
+        "trades": 228,
+        "win_rate": 0.25,
+        "sum_net_pct": 18.29,
+        "avg_net_pct": 0.08
+      },
+      "short": {
+        "trades": 104,
+        "win_rate": 0.3654,
+        "sum_net_pct": 109.74,
+        "avg_net_pct": 1.055
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 104,
+          "win_rate": 0.3077,
+          "sum_net_pct": 22.0,
+          "avg_net_pct": 0.212
+        },
+        "BTCUSDT": {
+          "trades": 94,
+          "win_rate": 0.2234,
+          "sum_net_pct": -13.42,
+          "avg_net_pct": -0.143
+        },
+        "ETHUSDT": {
+          "trades": 75,
+          "win_rate": 0.3067,
+          "sum_net_pct": 67.86,
+          "avg_net_pct": 0.905
+        },
+        "SOLUSDT": {
+          "trades": 59,
+          "win_rate": 0.322,
+          "sum_net_pct": 51.59,
+          "avg_net_pct": 0.874
+        }
+      },
+      "exit_reasons": {
+        "stop": 211,
+        "reverse": 77,
+        "max_hold": 44
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": 6.97,
+        "2025Q2": 12.18,
+        "2025Q3": -7.51,
+        "2025Q4": 1.9,
+        "2026Q1": -10.67,
+        "2026Q2": 8.23,
+        "2026Q3": 26.02,
+        "2026Q4": -5.11
+      },
+      "portfolio_net_excl_top10_pct": -26.59
+    }
+  },
+  "best_adx72": {
+    "desc": "adx72(本币) 过滤最震荡35%，开仓阈值 0.2",
+    "cfg": {
+      "filter": "regime",
+      "ind": "adx72",
+      "scope": "own",
+      "drop": 0.35,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.2
+    },
+    "dev_median_score": 3.015,
+    "dev_fold_maxdd_pct": [
+      65.41,
+      16.87,
+      15.04
+    ],
+    "review": {
+      "trades": 310,
+      "trades_per_month": 14.13,
+      "win_rate": 0.2871,
+      "win_rate_95ci": [
+        0.2396,
+        0.3398
+      ],
+      "avg_net_per_trade_pct": -0.076,
+      "median_net_per_trade_pct": -1.667,
+      "avg_win_pct": 5.525,
+      "avg_loss_pct": -2.332,
+      "profit_factor": 0.954,
+      "sum_gross_pct": 26.41,
+      "sum_cost_pct": 43.4,
+      "sum_funding_pct": -6.55,
+      "sum_net_pct": -23.54,
+      "portfolio_net_return_pct": -5.88,
+      "portfolio_max_drawdown_pct": 28.37,
+      "return_over_maxdd": -0.207,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 23.06,
+      "worst_5pct_avg_pct": -5.48,
+      "avg_hold_hours": 75.4,
+      "long": {
+        "trades": 219,
+        "win_rate": 0.2511,
+        "sum_net_pct": -83.68,
+        "avg_net_pct": -0.382
+      },
+      "short": {
+        "trades": 91,
+        "win_rate": 0.3736,
+        "sum_net_pct": 60.14,
+        "avg_net_pct": 0.661
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 79,
+          "win_rate": 0.3291,
+          "sum_net_pct": 39.52,
+          "avg_net_pct": 0.5
+        },
+        "BTCUSDT": {
+          "trades": 88,
+          "win_rate": 0.25,
+          "sum_net_pct": -13.68,
+          "avg_net_pct": -0.155
+        },
+        "ETHUSDT": {
+          "trades": 86,
+          "win_rate": 0.2558,
+          "sum_net_pct": -33.95,
+          "avg_net_pct": -0.395
+        },
+        "SOLUSDT": {
+          "trades": 57,
+          "win_rate": 0.3333,
+          "sum_net_pct": -15.43,
+          "avg_net_pct": -0.271
+        }
+      },
+      "exit_reasons": {
+        "stop": 197,
+        "reverse": 73,
+        "max_hold": 40
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": 4.56,
+        "2025Q2": 0.6,
+        "2025Q3": -3.21,
+        "2025Q4": -5.92,
+        "2026Q1": -12.29,
+        "2026Q2": 11.51,
+        "2026Q3": 5.07,
+        "2026Q4": -6.21
+      },
+      "portfolio_net_excl_top10_pct": -46.47
+    }
+  },
+  "selected_filter_th0.175": {
+    "desc": "er168(BTC) 过滤最震荡50%，开仓阈值 0.175",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er168",
+      "scope": "btc",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.175
+    },
+    "dev_median_score": 1.115,
+    "dev_fold_maxdd_pct": [
+      71.52,
+      35.56,
+      20.61
+    ],
+    "review": {
+      "trades": 611,
+      "trades_per_month": 27.84,
+      "win_rate": 0.3175,
+      "win_rate_95ci": [
+        0.2818,
+        0.3555
+      ],
+      "avg_net_per_trade_pct": 0.038,
+      "median_net_per_trade_pct": -1.25,
+      "avg_win_pct": 4.733,
+      "avg_loss_pct": -2.147,
+      "profit_factor": 1.026,
+      "sum_gross_pct": 118.03,
+      "sum_cost_pct": 85.54,
+      "sum_funding_pct": -9.52,
+      "sum_net_pct": 22.97,
+      "portfolio_net_return_pct": 5.74,
+      "portfolio_max_drawdown_pct": 41.78,
+      "return_over_maxdd": 0.137,
+      "worst_trade_pct": -8.16,
+      "best_trade_pct": 37.94,
+      "worst_5pct_avg_pct": -5.15,
+      "avg_hold_hours": 57.2,
+      "long": {
+        "trades": 390,
+        "win_rate": 0.3179,
+        "sum_net_pct": 46.47,
+        "avg_net_pct": 0.119
+      },
+      "short": {
+        "trades": 221,
+        "win_rate": 0.3167,
+        "sum_net_pct": -23.49,
+        "avg_net_pct": -0.106
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 179,
+          "win_rate": 0.2793,
+          "sum_net_pct": -17.49,
+          "avg_net_pct": -0.098
+        },
+        "BTCUSDT": {
+          "trades": 135,
+          "win_rate": 0.2519,
+          "sum_net_pct": -32.26,
+          "avg_net_pct": -0.239
+        },
+        "ETHUSDT": {
+          "trades": 147,
+          "win_rate": 0.3401,
+          "sum_net_pct": 9.06,
+          "avg_net_pct": 0.062
+        },
+        "SOLUSDT": {
+          "trades": 150,
+          "win_rate": 0.4,
+          "sum_net_pct": 63.66,
+          "avg_net_pct": 0.424
+        }
+      },
+      "exit_reasons": {
+        "stop": 306,
+        "reverse": 258,
+        "max_hold": 44,
+        "forced_end": 3
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -5.09,
+        "2025Q2": 13.75,
+        "2025Q3": 3.17,
+        "2025Q4": -15.78,
+        "2026Q1": -12.81,
+        "2026Q2": 1.25,
+        "2026Q3": 21.61,
+        "2026Q4": -0.36
+      },
+      "portfolio_net_excl_top10_pct": -55.77
+    }
+  },
+  "selected_filter_th0.225": {
+    "desc": "er168(BTC) 过滤最震荡50%，开仓阈值 0.225",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er168",
+      "scope": "btc",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.225
+    },
+    "dev_median_score": 0.94,
+    "dev_fold_maxdd_pct": [
+      37.91,
+      20.5,
+      11.89
+    ],
+    "review": {
+      "trades": 245,
+      "trades_per_month": 11.16,
+      "win_rate": 0.2612,
+      "win_rate_95ci": [
+        0.2102,
+        0.3196
+      ],
+      "avg_net_per_trade_pct": 0.687,
+      "median_net_per_trade_pct": -1.51,
+      "avg_win_pct": 7.845,
+      "avg_loss_pct": -1.844,
+      "profit_factor": 1.504,
+      "sum_gross_pct": 209.24,
+      "sum_cost_pct": 34.3,
+      "sum_funding_pct": -6.66,
+      "sum_net_pct": 168.28,
+      "portfolio_net_return_pct": 42.07,
+      "portfolio_max_drawdown_pct": 16.31,
+      "return_over_maxdd": 2.579,
+      "worst_trade_pct": -12.1,
+      "best_trade_pct": 36.44,
+      "worst_5pct_avg_pct": -4.7,
+      "avg_hold_hours": 92.6,
+      "long": {
+        "trades": 175,
+        "win_rate": 0.2514,
+        "sum_net_pct": 87.72,
+        "avg_net_pct": 0.501
+      },
+      "short": {
+        "trades": 70,
+        "win_rate": 0.2857,
+        "sum_net_pct": 80.56,
+        "avg_net_pct": 1.151
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 94,
+          "win_rate": 0.2553,
+          "sum_net_pct": 35.14,
+          "avg_net_pct": 0.374
+        },
+        "BTCUSDT": {
+          "trades": 78,
+          "win_rate": 0.1923,
+          "sum_net_pct": 1.07,
+          "avg_net_pct": 0.014
+        },
+        "ETHUSDT": {
+          "trades": 38,
+          "win_rate": 0.2895,
+          "sum_net_pct": 63.4,
+          "avg_net_pct": 1.669
+        },
+        "SOLUSDT": {
+          "trades": 35,
+          "win_rate": 0.4,
+          "sum_net_pct": 68.67,
+          "avg_net_pct": 1.962
+        }
+      },
+      "exit_reasons": {
+        "stop": 145,
+        "reverse": 52,
+        "max_hold": 48
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -4.65,
+        "2025Q2": 13.99,
+        "2025Q3": -0.42,
+        "2025Q4": 6.61,
+        "2026Q1": -5.63,
+        "2026Q2": 11.67,
+        "2026Q3": 22.69,
+        "2026Q4": -2.17
+      },
+      "portfolio_net_excl_top10_pct": -14.54
+    }
+  },
+  "selected_filter_th0.25": {
+    "desc": "er168(BTC) 过滤最震荡50%，开仓阈值 0.25",
+    "cfg": {
+      "filter": "regime",
+      "ind": "er168",
+      "scope": "btc",
+      "drop": 0.5,
+      "k": null,
+      "pause": null,
+      "th_entry": 0.25
+    },
+    "dev_median_score": 2.817,
+    "dev_fold_maxdd_pct": [
+      31.27,
+      15.53,
+      7.91
+    ],
+    "review": {
+      "trades": 167,
+      "trades_per_month": 7.61,
+      "win_rate": 0.2335,
+      "win_rate_95ci": [
+        0.1758,
+        0.3032
+      ],
+      "avg_net_per_trade_pct": 0.621,
+      "median_net_per_trade_pct": -1.504,
+      "avg_win_pct": 8.097,
+      "avg_loss_pct": -1.657,
+      "profit_factor": 1.489,
+      "sum_gross_pct": 132.48,
+      "sum_cost_pct": 23.38,
+      "sum_funding_pct": -5.44,
+      "sum_net_pct": 103.66,
+      "portfolio_net_return_pct": 25.91,
+      "portfolio_max_drawdown_pct": 11.81,
+      "return_over_maxdd": 2.195,
+      "worst_trade_pct": -5.35,
+      "best_trade_pct": 34.75,
+      "worst_5pct_avg_pct": -3.71,
+      "avg_hold_hours": 95.9,
+      "long": {
+        "trades": 129,
+        "win_rate": 0.2093,
+        "sum_net_pct": 51.81,
+        "avg_net_pct": 0.402
+      },
+      "short": {
+        "trades": 38,
+        "win_rate": 0.3158,
+        "sum_net_pct": 51.85,
+        "avg_net_pct": 1.364
+      },
+      "by_symbol": {
+        "BNBUSDT": {
+          "trades": 74,
+          "win_rate": 0.2568,
+          "sum_net_pct": 48.15,
+          "avg_net_pct": 0.651
+        },
+        "BTCUSDT": {
+          "trades": 52,
+          "win_rate": 0.1538,
+          "sum_net_pct": -13.83,
+          "avg_net_pct": -0.266
+        },
+        "ETHUSDT": {
+          "trades": 21,
+          "win_rate": 0.1905,
+          "sum_net_pct": 9.22,
+          "avg_net_pct": 0.439
+        },
+        "SOLUSDT": {
+          "trades": 20,
+          "win_rate": 0.4,
+          "sum_net_pct": 60.12,
+          "avg_net_pct": 3.006
+        }
+      },
+      "exit_reasons": {
+        "stop": 104,
+        "max_hold": 36,
+        "reverse": 27
+      },
+      "by_quarter_net_pct": {
+        "2025Q1": -3.3,
+        "2025Q2": 1.86,
+        "2025Q3": 0.59,
+        "2025Q4": 0.21,
+        "2026Q1": -2.23,
+        "2026Q2": 11.21,
+        "2026Q3": 19.39,
+        "2026Q4": -1.81
+      },
+      "portfolio_net_excl_top10_pct": -20.76
+    }
+  }
+}
