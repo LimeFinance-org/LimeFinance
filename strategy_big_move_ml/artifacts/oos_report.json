@@ -1,0 +1,110 @@
+{
+  "run_at": "2026-11-07T15:21:32.342862+00:00",
+  "th_entry": 0.225,
+  "th_exit": 0.9,
+  "dev_passed": true,
+  "hash_mismatch": [],
+  "strategy": {
+    "trades": 376,
+    "trades_per_month": 17.13,
+    "win_rate": 0.2739,
+    "win_rate_95ci": [
+      0.2313,
+      0.3211
+    ],
+    "avg_net_per_trade_pct": 0.7,
+    "median_net_per_trade_pct": -1.198,
+    "avg_win_pct": 7.169,
+    "avg_loss_pct": -1.74,
+    "profit_factor": 1.554,
+    "sum_gross_pct": 324.85,
+    "sum_cost_pct": 52.64,
+    "sum_funding_pct": -8.9,
+    "sum_net_pct": 263.31,
+    "portfolio_net_return_pct": 65.83,
+    "portfolio_max_drawdown_pct": 14.93,
+    "return_over_maxdd": 4.409,
+    "worst_trade_pct": -12.1,
+    "best_trade_pct": 44.14,
+    "worst_5pct_avg_pct": -4.64,
+    "avg_hold_hours": 81.9,
+    "long": {
+      "trades": 251,
+      "win_rate": 0.2709,
+      "sum_net_pct": 146.61,
+      "avg_net_pct": 0.584
+    },
+    "short": {
+      "trades": 125,
+      "win_rate": 0.28,
+      "sum_net_pct": 116.7,
+      "avg_net_pct": 0.934
+    },
+    "by_symbol": {
+      "BNBUSDT": {
+        "trades": 139,
+        "win_rate": 0.2302,
+        "sum_net_pct": 45.3,
+        "avg_net_pct": 0.326
+      },
+      "BTCUSDT": {
+        "trades": 111,
+        "win_rate": 0.2072,
+        "sum_net_pct": -2.98,
+        "avg_net_pct": -0.027
+      },
+      "ETHUSDT": {
+        "trades": 67,
+        "win_rate": 0.4328,
+        "sum_net_pct": 162.1,
+        "avg_net_pct": 2.419
+      },
+      "SOLUSDT": {
+        "trades": 59,
+        "win_rate": 0.322,
+        "sum_net_pct": 58.88,
+        "avg_net_pct": 0.998
+      }
+    },
+    "exit_reasons": {
+      "stop": 197,
+      "reverse": 110,
+      "max_hold": 68,
+      "forced_end": 1
+    },
+    "by_quarter_net_pct": {
+      "2025Q1": 0.13,
+      "2025Q2": 24.86,
+      "2025Q3": 0.67,
+      "2025Q4": 7.57,
+      "2026Q1": -3.7,
+      "2026Q2": 13.7,
+      "2026Q3": 26.52,
+      "2026Q4": -3.92
+    }
+  },
+  "baseline_buy_and_hold": {
+    "portfolio_return_pct": -24.71,
+    "portfolio_max_drawdown_pct": 91.66,
+    "by_symbol_pct": {
+      "BTCUSDT": -17.13,
+      "ETHUSDT": -32.43,
+      "SOLUSDT": -49.56,
+      "BNBUSDT": 0.29
+    }
+  },
+  "baseline_random_direction": {
+    "sims": 2000,
+    "actual_portfolio_net_pct": 65.83,
+    "random_median_pct": -12.61,
+    "random_p95_pct": 32.06,
+    "share_random_ge_actual": 0.0015
+  },
+  "classification_auc": {
+    "auc_long_zone": 0.6128,
+    "auc_short_zone": 0.6315,
+    "auc_exit_long": 0.6931,
+    "auc_exit_short": 0.7146
+  },
+  "cost_per_side": 0.0007
+}
