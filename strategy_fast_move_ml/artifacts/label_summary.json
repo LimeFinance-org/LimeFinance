@@ -1,0 +1,198 @@
+{
+  "BTCUSDT": {
+    "dev": {
+      "events": 1200,
+      "per_day": 1.09,
+      "急涨": {
+        "count": 584,
+        "median_pct": 2.87,
+        "p90_pct": 5.11
+      },
+      "急跌": {
+        "count": 616,
+        "median_pct": 2.76,
+        "p90_pct": 5.3
+      },
+      "duration_share": {
+        "≤15分钟": 0.079,
+        "15–60分钟": 0.168,
+        "1–3小时": 0.382,
+        "3–6小时": 0.371
+      },
+      "median_minutes": 135.0
+    },
+    "test": {
+      "events": 651,
+      "per_day": 0.97,
+      "急涨": {
+        "count": 328,
+        "median_pct": 2.48,
+        "p90_pct": 4.01
+      },
+      "急跌": {
+        "count": 323,
+        "median_pct": 2.4,
+        "p90_pct": 4.6
+      },
+      "duration_share": {
+        "≤15分钟": 0.049,
+        "15–60分钟": 0.146,
+        "1–3小时": 0.393,
+        "3–6小时": 0.412
+      },
+      "median_minutes": 152.0
+    },
+    "entry_label_share": {
+      "long_zone": 0.0263,
+      "short_zone": 0.028
+    },
+    "valid_rows": 2525760
+  },
+  "ETHUSDT": {
+    "dev": {
+      "events": 1174,
+      "per_day": 1.07,
+      "急涨": {
+        "count": 551,
+        "median_pct": 3.3,
+        "p90_pct": 6.49
+      },
+      "急跌": {
+        "count": 623,
+        "median_pct": 3.27,
+        "p90_pct": 6.4
+      },
+      "duration_share": {
+        "≤15分钟": 0.093,
+        "15–60分钟": 0.149,
+        "1–3小时": 0.358,
+        "3–6小时": 0.4
+      },
+      "median_minutes": 148.0
+    },
+    "test": {
+      "events": 684,
+      "per_day": 1.02,
+      "急涨": {
+        "count": 323,
+        "median_pct": 3.47,
+        "p90_pct": 6.52
+      },
+      "急跌": {
+        "count": 361,
+        "median_pct": 3.47,
+        "p90_pct": 6.56
+      },
+      "duration_share": {
+        "≤15分钟": 0.063,
+        "15–60分钟": 0.13,
+        "1–3小时": 0.38,
+        "3–6小时": 0.427
+      },
+      "median_minutes": 157.5
+    },
+    "entry_label_share": {
+      "long_zone": 0.0263,
+      "short_zone": 0.0332
+    },
+    "valid_rows": 2525760
+  },
+  "SOLUSDT": {
+    "dev": {
+      "events": 815,
+      "per_day": 0.74,
+      "急涨": {
+        "count": 418,
+        "median_pct": 5.67,
+        "p90_pct": 12.01
+      },
+      "急跌": {
+        "count": 397,
+        "median_pct": 5.74,
+        "p90_pct": 10.78
+      },
+      "duration_share": {
+        "≤15分钟": 0.087,
+        "15–60分钟": 0.129,
+        "1–3小时": 0.325,
+        "3–6小时": 0.459
+      },
+      "median_minutes": 166.0
+    },
+    "test": {
+      "events": 507,
+      "per_day": 0.76,
+      "急涨": {
+        "count": 251,
+        "median_pct": 4.36,
+        "p90_pct": 7.86
+      },
+      "急跌": {
+        "count": 256,
+        "median_pct": 4.46,
+        "p90_pct": 7.77
+      },
+      "duration_share": {
+        "≤15分钟": 0.051,
+        "15–60分钟": 0.099,
+        "1–3小时": 0.373,
+        "3–6小时": 0.477
+      },
+      "median_minutes": 170.0
+    },
+    "entry_label_share": {
+      "long_zone": 0.0214,
+      "short_zone": 0.0226
+    },
+    "valid_rows": 2498400
+  },
+  "BNBUSDT": {
+    "dev": {
+      "events": 1009,
+      "per_day": 0.92,
+      "急涨": {
+        "count": 465,
+        "median_pct": 3.31,
+        "p90_pct": 6.49
+      },
+      "急跌": {
+        "count": 544,
+        "median_pct": 3.28,
+        "p90_pct": 6.12
+      },
+      "duration_share": {
+        "≤15分钟": 0.077,
+        "15–60分钟": 0.134,
+        "1–3小时": 0.369,
+        "3–6小时": 0.42
+      },
+      "median_minutes": 152.0
+    },
+    "test": {
+      "events": 654,
+      "per_day": 0.98,
+      "急涨": {
+        "count": 298,
+        "median_pct": 2.58,
+        "p90_pct": 4.97
+      },
+      "急跌": {
+        "count": 356,
+        "median_pct": 2.71,
+        "p90_pct": 5.06
+      },
+      "duration_share": {
+        "≤15分钟": 0.054,
+        "15–60分钟": 0.11,
+        "1–3小时": 0.437,
+        "3–6小时": 0.399
+      },
+      "median_minutes": 152.0
+    },
+    "entry_label_share": {
+      "long_zone": 0.0204,
+      "short_zone": 0.0281
+    },
+    "valid_rows": 2525760
+  }
+}

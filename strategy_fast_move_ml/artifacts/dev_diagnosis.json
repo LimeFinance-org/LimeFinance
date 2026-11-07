@@ -1,0 +1,44 @@
+{
+ "0.1": {
+  "trades": 9686,
+  "gross_mean_pct": 0.0238,
+  "cost_mean_pct": 0.14,
+  "net_mean_pct": -0.1157,
+  "gross_win_rate": 0.389,
+  "median_hold_min": 43.0,
+  "share_inside_fast_move": 0.276,
+  "inside_same_direction": 0.435,
+  "inside_same_dir_median_progress_at_entry": 0.206,
+  "gross_mean_pct_inside_same": 0.983,
+  "gross_mean_pct_outside": -0.034,
+  "share_trades_outside_events": 0.724
+ },
+ "0.15": {
+  "trades": 2267,
+  "gross_mean_pct": 0.0854,
+  "cost_mean_pct": 0.14,
+  "net_mean_pct": -0.0534,
+  "gross_win_rate": 0.367,
+  "median_hold_min": 120.0,
+  "share_inside_fast_move": 0.274,
+  "inside_same_direction": 0.509,
+  "inside_same_dir_median_progress_at_entry": 0.205,
+  "gross_mean_pct_inside_same": 1.386,
+  "gross_mean_pct_outside": -0.044,
+  "share_trades_outside_events": 0.726
+ },
+ "0.22": {
+  "trades": 420,
+  "gross_mean_pct": -0.0028,
+  "cost_mean_pct": 0.14,
+  "net_mean_pct": -0.141,
+  "gross_win_rate": 0.364,
+  "median_hold_min": 171.5,
+  "share_inside_fast_move": 0.243,
+  "inside_same_direction": 0.578,
+  "inside_same_dir_median_progress_at_entry": 0.203,
+  "gross_mean_pct_inside_same": 1.251,
+  "gross_mean_pct_outside": -0.145,
+  "share_trades_outside_events": 0.757
+ }
+}

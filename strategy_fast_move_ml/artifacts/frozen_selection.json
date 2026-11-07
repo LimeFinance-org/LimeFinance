@@ -1,0 +1,412 @@
+{
+  "selection_rule": "4 个半年折；配置得分=各折 净收益/max(回撤,2%) 中位数；平滑得分=相邻入场阈值（含自身）平均；合格=每折交易≥MIN_FOLD_TRADES、≥MIN_POSITIVE_FOLDS 折为正、合计>0；合格者中取平滑得分最高",
+  "dev_passed": false,
+  "th_entry": 0.22,
+  "th_exit": 0.9,
+  "stop_sigma": 10.0,
+  "selected_row": {
+    "th_entry": 0.22,
+    "th_exit": 0.9,
+    "stop_sigma": 10.0,
+    "fold_trades": [
+      43,
+      190,
+      41,
+      158
+    ],
+    "fold_net_pct": [
+      -1.54,
+      -8.4,
+      1.23,
+      -3.72
+    ],
+    "fold_maxdd_pct": [
+      2.81,
+      11.13,
+      1.87,
+      6.66
+    ],
+    "fold_win_rate": [
+      0.2791,
+      0.3105,
+      0.3659,
+      0.3418
+    ],
+    "fold_pf": [
+      0.686,
+      0.602,
+      1.329,
+      0.77
+    ],
+    "fold_trades_per_day": [
+      0.24,
+      1.03,
+      0.23,
+      0.86
+    ],
+    "median_score": -0.553,
+    "sum_net_pct": -12.43,
+    "eligible": false,
+    "smoothed_score": -0.355
+  },
+  "walk_forward_folds": [
+    {
+      "fit_end": "2022-12-31 23:59",
+      "es_start": "2022-10-01 00:00:00",
+      "fit_rows_entry": 178740,
+      "fit_rows_exit": 150366,
+      "best_iteration": {
+        "entry": 22,
+        "exit_long": 40,
+        "exit_short": 62
+      },
+      "auc_long_zone": 0.6992,
+      "auc_short_zone": 0.6972,
+      "auc_exit_long": 0.697,
+      "auc_exit_short": 0.7152,
+      "p_long_q90_q99_q999": [
+        0.049,
+        0.101,
+        0.151
+      ],
+      "p_short_q90_q99_q999": [
+        0.073,
+        0.14,
+        0.204
+      ]
+    },
+    {
+      "fit_end": "2023-06-30 23:59",
+      "es_start": "2023-04-01 00:00:00",
+      "fit_rows_entry": 320134,
+      "fit_rows_exit": 255314,
+      "best_iteration": {
+        "entry": 40,
+        "exit_long": 58,
+        "exit_short": 67
+      },
+      "auc_long_zone": 0.7264,
+      "auc_short_zone": 0.7496,
+      "auc_exit_long": 0.7036,
+      "auc_exit_short": 0.7136,
+      "p_long_q90_q99_q999": [
+        0.048,
+        0.113,
+        0.201
+      ],
+      "p_short_q90_q99_q999": [
+        0.074,
+        0.161,
+        0.267
+      ]
+    },
+    {
+      "fit_end": "2023-12-31 23:59",
+      "es_start": "2023-10-01 00:00:00",
+      "fit_rows_entry": 465442,
+      "fit_rows_exit": 360105,
+      "best_iteration": {
+        "entry": 30,
+        "exit_long": 57,
+        "exit_short": 69
+      },
+      "auc_long_zone": 0.7683,
+      "auc_short_zone": 0.7174,
+      "auc_exit_long": 0.709,
+      "auc_exit_short": 0.7341,
+      "p_long_q90_q99_q999": [
+        0.046,
+        0.091,
+        0.132
+      ],
+      "p_short_q90_q99_q999": [
+        0.064,
+        0.129,
+        0.204
+      ]
+    },
+    {
+      "fit_end": "2024-06-30 23:59",
+      "es_start": "2024-04-01 00:00:00",
+      "fit_rows_entry": 605262,
+      "fit_rows_exit": 465863,
+      "best_iteration": {
+        "entry": 76,
+        "exit_long": 115,
+        "exit_short": 142
+      },
+      "auc_long_zone": 0.778,
+      "auc_short_zone": 0.7825,
+      "auc_exit_long": 0.7215,
+      "auc_exit_short": 0.7442,
+      "p_long_q90_q99_q999": [
+        0.055,
+        0.117,
+        0.181
+      ],
+      "p_short_q90_q99_q999": [
+        0.067,
+        0.153,
+        0.248
+      ]
+    }
+  ],
+  "final_model": {
+    "fit_end": "2024-12-31 23:59",
+    "es_start": "2024-10-01 00:00:00",
+    "fit_rows_entry": 739767,
+    "fit_rows_exit": 570771,
+    "best_iteration": {
+      "entry": 83,
+      "exit_long": 88,
+      "exit_short": 89
+    },
+    "entry_top_features": [
+      [
+        "sigma",
+        514971.3
+      ],
+      [
+        "sig_ratio_60",
+        500687.1
+      ],
+      [
+        "sig_long_ratio",
+        364217.4
+      ],
+      [
+        "fund_mean3",
+        352228.1
+      ],
+      [
+        "sig_ratio_240",
+        301028.0
+      ],
+      [
+        "ret_10080",
+        288398.4
+      ],
+      [
+        "hour",
+        267655.2
+      ],
+      [
+        "fund_last",
+        263359.5
+      ],
+      [
+        "dow",
+        229642.0
+      ],
+      [
+        "dist_hi_60",
+        174374.3
+      ],
+      [
+        "ret_1440",
+        157900.4
+      ],
+      [
+        "dist_lo_60",
+        130185.3
+      ],
+      [
+        "ret_240",
+        114006.8
+      ],
+      [
+        "dist_hi_240",
+        112081.0
+      ],
+      [
+        "brk_hi_240",
+        105160.4
+      ],
+      [
+        "dist_hi_1440",
+        91519.5
+      ],
+      [
+        "ema1440_dist",
+        88262.7
+      ],
+      [
+        "dist_lo_1440",
+        85837.9
+      ],
+      [
+        "brk_lo_1440",
+        85580.1
+      ],
+      [
+        "brk_hi_1440",
+        82029.3
+      ]
+    ]
+  },
+  "feature_columns": [
+    "sigma",
+    "sig_ratio_15",
+    "sig_ratio_60",
+    "sig_ratio_240",
+    "sig_long_ratio",
+    "ret_1",
+    "ret_3",
+    "ret_5",
+    "ret_15",
+    "ret_30",
+    "ret_60",
+    "ret_240",
+    "ret_1440",
+    "ret_10080",
+    "rv_15_1440",
+    "rv_60_1440",
+    "vol_surge_1",
+    "vol_surge_5",
+    "vol_surge_15",
+    "vol_surge_60",
+    "vol_z_5",
+    "cnt_surge_5",
+    "taker_1",
+    "taker_5",
+    "taker_15",
+    "taker_60",
+    "rng_pos_60",
+    "dist_hi_60",
+    "dist_lo_60",
+    "brk_hi_60",
+    "brk_lo_60",
+    "rng_pos_240",
+    "dist_hi_240",
+    "dist_lo_240",
+    "brk_hi_240",
+    "brk_lo_240",
+    "rng_pos_1440",
+    "dist_hi_1440",
+    "dist_lo_1440",
+    "brk_hi_1440",
+    "brk_lo_1440",
+    "ema15_dist",
+    "ema60_dist",
+    "ema240_dist",
+    "ema1440_dist",
+    "body",
+    "upper_wick",
+    "lower_wick",
+    "bar_range_sig",
+    "fund_last",
+    "fund_mean3",
+    "hour",
+    "dow",
+    "btc_ret_1",
+    "btc_ret_5",
+    "btc_ret_15",
+    "btc_ret_60",
+    "btc_vol_surge_5",
+    "btc_taker_5",
+    "btc_sig_ratio_15",
+    "btc_brk_hi_240",
+    "btc_brk_lo_240",
+    "rel_ret_15",
+    "rel_ret_60"
+  ],
+  "config": {
+    "BAR_MS": 60000,
+    "BIG_MIN_PCT": 0.015,
+    "BIG_SIGMA": 30.0,
+    "COOLDOWN_BARS": 5,
+    "DATA_END": "2026-10",
+    "DATA_START": "2022-01",
+    "DEV_END": "2024-12-31 23:59",
+    "DEV_START": "2022-01-01",
+    "ENTRY_THRESHOLDS": [
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.18,
+      0.22
+    ],
+    "ENTRY_ZONE_FRAC": 0.35,
+    "ES_MONTHS": 3,
+    "EXIT_SAMPLE": 0.1,
+    "EXIT_THRESHOLDS": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "EXIT_ZONE_FRAC": 0.8,
+    "FEE_PER_SIDE": 0.0005,
+    "INTERVAL": "1m",
+    "MAX_DURATION_MIN": 360,
+    "MAX_HOLD_BARS": 360,
+    "MIN_FOLD_TRADES": 30,
+    "MIN_POSITIVE_FOLDS": 3,
+    "NEG_SAMPLE": 0.08,
+    "RANDOM_SEED": 20261107,
+    "REV_MIN_PCT": 0.006,
+    "REV_SIGMA": 12.0,
+    "SLIPPAGE_PER_SIDE": 0.0002,
+    "STOP_SIGMA": [
+      10.0,
+      20.0
+    ],
+    "SYMBOLS": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT"
+    ],
+    "TEST_END": "2026-10-31 23:59",
+    "TEST_START": "2025-01-01",
+    "USE_FUNDING": true,
+    "VOL_LEN": 1440,
+    "WALK_FORWARD_FOLDS": [
+      {
+        "fit_end": "2022-12-31 23:59",
+        "eval_start": "2023-01-01",
+        "eval_end": "2023-06-30 23:59"
+      },
+      {
+        "fit_end": "2023-06-30 23:59",
+        "eval_start": "2023-07-01",
+        "eval_end": "2023-12-31 23:59"
+      },
+      {
+        "fit_end": "2023-12-31 23:59",
+        "eval_start": "2024-01-01",
+        "eval_end": "2024-06-30 23:59"
+      },
+      {
+        "fit_end": "2024-06-30 23:59",
+        "eval_start": "2024-07-01",
+        "eval_end": "2024-12-31 23:59"
+      }
+    ]
+  },
+  "dataset_sha256": {
+    "BTCUSDT": "30a2ef943581d448d74f03c827ca51b58e487bd1c976f91c32ab6d7defe2c2ff",
+    "ETHUSDT": "2d8e9f17dcbede6a0d6f6c1dce08c844959165933a1c825f32ca41705a2ecfbd",
+    "SOLUSDT": "6cd2eb24ccdb9c0e25db8f33ea6065dd3bc294c8afbfdb686444e557b8da0f11",
+    "BNBUSDT": "37987500ed517ba278b6bb13c8be4e5823cf6d22f11927c04f35479e421a6407"
+  },
+  "manifest_sha256": "e9c99199e9ed2666a467434d845fd4c4125751c4ddb334b211e4190fc136bbd6",
+  "model_sha256": {
+    "entry": "d9e3351fc111fdf7c73f3556f90b0ec8682afbc7a4ece0ce8e511e3ea64e739e",
+    "exit_long": "e7ca188e83e0fa9be6d3d05f95409e9e6731308ec12e1b4c1cb54dc48995a946",
+    "exit_short": "d2833a3759274e2245ea4322ae317600d51cc9317e6361089b7bc57af2e63133"
+  },
+  "code_sha256": {
+    "backtest.py": "b50a1a7962ce360002fec75bf4dbb0eeef929c9daf75e32e2bc7d67818abb99c",
+    "build_dataset.py": "505e5efc69c88553b60ae9c0bda06f548ca8636d7abdd575cec29b11a5e5606c",
+    "config.py": "6a464b09ed11e3503d72f89ae8fb22ebdbae30af5d02e2ad104456103483c252",
+    "evaluate_oos.py": "6195d63c0605516c7ee6f96fe9c02166e222bf8add54262d83386553f0b30057",
+    "features.py": "d7b5f79f0bdbde743a684c17e3afc5339c0aec304f1c622c1250a7d54e854587",
+    "fetch_data.py": "d7c494b0c930bae4d19efae2aeaa6a3eccebd416a73e5bb37be94d13fc5d7a36",
+    "labeling.py": "e8d0f6c0117777ff6992bf9bd668622e96751b174005538f268b85e1951de9a5",
+    "plot.py": "1502d0d5640f1bf53f0f35891489fbc11e168bf0861471297a9efe3cab7d64e4",
+    "train.py": "ae0b672863c3c7eb5b3b84c0320d9a757ac060254e559c341adbbfb8ea4e09cc"
+  },
+  "git_head_at_freeze": "86a0ab5642aca21b0022671e8cd914f0f56185d8"
+}
