@@ -1,0 +1,494 @@
+{
+  "version": "v2",
+  "note": "2025-01→2026-10 已被 v1 OOS 看过；v2 在该区间的结果只能作为复看，不是独立验证。",
+  "selection_rule": "与 v1 相同（每折交易≥15、≥2/3 折为正、合计>0；取各折 收益/max(回撤,2%) 中位数最高）",
+  "dev_gate_rule": "v2 中位数得分 ≥ v1 冻结配置，且至少 2/3 折回撤不高于 v1（同一套折模型）",
+  "dev_eligible": true,
+  "dev_beats_v1": false,
+  "selected_is_v1": true,
+  "dev_conclusion": "在 dev 上没有改进：按预登记规则选中的仍是 v1 配置",
+  "selected": {
+    "th_entry": 0.225,
+    "th_exit": 0.9,
+    "trail": null,
+    "act": null,
+    "sizing": "fixed"
+  },
+  "selected_row": {
+    "th_entry": 0.225,
+    "th_exit": 0.9,
+    "trail": null,
+    "act": null,
+    "sizing": "fixed",
+    "fold_trades": [
+      243,
+      292,
+      88
+    ],
+    "fold_net_pct": [
+      12.87,
+      77.97,
+      38.96
+    ],
+    "fold_maxdd_pct": [
+      52.26,
+      30.34,
+      14.48
+    ],
+    "fold_win_rate": [
+      0.2716,
+      0.3048,
+      0.375
+    ],
+    "fold_pf": [
+      1.083,
+      1.683,
+      1.782
+    ],
+    "fold_max_gross": [
+      1.25,
+      1.5,
+      1.25
+    ],
+    "fold_scores": [
+      0.246,
+      2.57,
+      2.691
+    ],
+    "median_score": 2.57,
+    "sum_net_pct": 129.8,
+    "eligible": true
+  },
+  "comparison_dev": {
+    "v1_frozen": {
+      "th_entry": 0.225,
+      "th_exit": 0.9,
+      "trail": null,
+      "act": null,
+      "sizing": "fixed",
+      "fold_trades": [
+        243,
+        292,
+        88
+      ],
+      "fold_net_pct": [
+        12.87,
+        77.97,
+        38.96
+      ],
+      "fold_maxdd_pct": [
+        52.26,
+        30.34,
+        14.48
+      ],
+      "fold_win_rate": [
+        0.2716,
+        0.3048,
+        0.375
+      ],
+      "fold_pf": [
+        1.083,
+        1.683,
+        1.782
+      ],
+      "fold_max_gross": [
+        1.25,
+        1.5,
+        1.25
+      ],
+      "fold_scores": [
+        0.246,
+        2.57,
+        2.691
+      ],
+      "median_score": 2.57,
+      "sum_net_pct": 129.8,
+      "eligible": true
+    },
+    "v1_rule_on_reduced_grid": {
+      "th_entry": 0.225,
+      "th_exit": 0.9,
+      "trail": null,
+      "act": null,
+      "sizing": "fixed",
+      "fold_trades": [
+        243,
+        292,
+        88
+      ],
+      "fold_net_pct": [
+        12.87,
+        77.97,
+        38.96
+      ],
+      "fold_maxdd_pct": [
+        52.26,
+        30.34,
+        14.48
+      ],
+      "fold_win_rate": [
+        0.2716,
+        0.3048,
+        0.375
+      ],
+      "fold_pf": [
+        1.083,
+        1.683,
+        1.782
+      ],
+      "fold_max_gross": [
+        1.25,
+        1.5,
+        1.25
+      ],
+      "fold_scores": [
+        0.246,
+        2.57,
+        2.691
+      ],
+      "median_score": 2.57,
+      "sum_net_pct": 129.8,
+      "eligible": true
+    },
+    "only_risk_sizing": {
+      "th_entry": 0.25,
+      "th_exit": 0.9,
+      "trail": null,
+      "act": null,
+      "sizing": "risk",
+      "fold_trades": [
+        189,
+        190,
+        50
+      ],
+      "fold_net_pct": [
+        -17.73,
+        83.02,
+        27.61
+      ],
+      "fold_maxdd_pct": [
+        36.95,
+        33.33,
+        17.69
+      ],
+      "fold_win_rate": [
+        0.2381,
+        0.3158,
+        0.34
+      ],
+      "fold_pf": [
+        0.839,
+        1.835,
+        2.093
+      ],
+      "fold_max_gross": [
+        1.814,
+        3.028,
+        1.552
+      ],
+      "fold_scores": [
+        -0.48,
+        2.491,
+        1.561
+      ],
+      "median_score": 1.561,
+      "sum_net_pct": 92.9,
+      "eligible": true
+    },
+    "only_risk_capped": {
+      "th_entry": 0.25,
+      "th_exit": 0.9,
+      "trail": null,
+      "act": null,
+      "sizing": "risk_capped",
+      "fold_trades": [
+        189,
+        190,
+        50
+      ],
+      "fold_net_pct": [
+        -13.63,
+        55.18,
+        20.82
+      ],
+      "fold_maxdd_pct": [
+        35.61,
+        18.2,
+        8.79
+      ],
+      "fold_win_rate": [
+        0.2381,
+        0.3158,
+        0.34
+      ],
+      "fold_pf": [
+        0.861,
+        1.84,
+        2.021
+      ],
+      "fold_max_gross": [
+        1.0,
+        1.25,
+        0.718
+      ],
+      "fold_scores": [
+        -0.383,
+        3.032,
+        2.369
+      ],
+      "median_score": 2.369,
+      "sum_net_pct": 62.37,
+      "eligible": true
+    },
+    "only_trailing": {
+      "th_entry": 0.225,
+      "th_exit": 0.8,
+      "trail": 12.0,
+      "act": 2.0,
+      "sizing": "fixed",
+      "fold_trades": [
+        256,
+        308,
+        98
+      ],
+      "fold_net_pct": [
+        19.64,
+        71.55,
+        48.95
+      ],
+      "fold_maxdd_pct": [
+        54.31,
+        30.27,
+        14.22
+      ],
+      "fold_win_rate": [
+        0.2852,
+        0.3019,
+        0.3776
+      ],
+      "fold_pf": [
+        1.128,
+        1.598,
+        1.97
+      ],
+      "fold_max_gross": [
+        1.25,
+        1.5,
+        1.25
+      ],
+      "fold_scores": [
+        0.362,
+        2.364,
+        3.442
+      ],
+      "median_score": 2.364,
+      "sum_net_pct": 140.14,
+      "eligible": true
+    },
+    "trailing_plus_sizing": {
+      "th_entry": 0.25,
+      "th_exit": 0.8,
+      "trail": 12.0,
+      "act": 2.0,
+      "sizing": "risk_capped",
+      "fold_trades": [
+        203,
+        202,
+        51
+      ],
+      "fold_net_pct": [
+        -5.52,
+        46.81,
+        22.9
+      ],
+      "fold_maxdd_pct": [
+        36.58,
+        15.09,
+        9.11
+      ],
+      "fold_win_rate": [
+        0.2611,
+        0.3317,
+        0.3529
+      ],
+      "fold_pf": [
+        0.944,
+        1.712,
+        2.133
+      ],
+      "fold_max_gross": [
+        1.0,
+        1.25,
+        0.715
+      ],
+      "fold_scores": [
+        -0.151,
+        3.102,
+        2.514
+      ],
+      "median_score": 2.514,
+      "sum_net_pct": 64.19,
+      "eligible": true
+    },
+    "v2_selected": {
+      "th_entry": 0.225,
+      "th_exit": 0.9,
+      "trail": null,
+      "act": null,
+      "sizing": "fixed",
+      "fold_trades": [
+        243,
+        292,
+        88
+      ],
+      "fold_net_pct": [
+        12.87,
+        77.97,
+        38.96
+      ],
+      "fold_maxdd_pct": [
+        52.26,
+        30.34,
+        14.48
+      ],
+      "fold_win_rate": [
+        0.2716,
+        0.3048,
+        0.375
+      ],
+      "fold_pf": [
+        1.083,
+        1.683,
+        1.782
+      ],
+      "fold_max_gross": [
+        1.25,
+        1.5,
+        1.25
+      ],
+      "fold_scores": [
+        0.246,
+        2.57,
+        2.691
+      ],
+      "median_score": 2.57,
+      "sum_net_pct": 129.8,
+      "eligible": true
+    }
+  },
+  "risk_per_trade": 0.0075,
+  "max_pos_weight": 0.75,
+  "feature_columns": [
+    "atr24",
+    "atr168",
+    "atr_ratio",
+    "atr14",
+    "ret_1",
+    "ret_1_atr",
+    "ret_3",
+    "ret_3_atr",
+    "ret_6",
+    "ret_6_atr",
+    "ret_12",
+    "ret_12_atr",
+    "ret_24",
+    "ret_24_atr",
+    "ret_48",
+    "ret_48_atr",
+    "ret_96",
+    "ret_96_atr",
+    "ret_168",
+    "ret_168_atr",
+    "ret_336",
+    "ret_336_atr",
+    "ret_720",
+    "ret_720_atr",
+    "vol24",
+    "vol168",
+    "vol_ratio",
+    "skew168",
+    "ema20_dist",
+    "ema20_slope",
+    "ema50_dist",
+    "ema50_slope",
+    "ema100_dist",
+    "ema100_slope",
+    "ema200_dist",
+    "ema200_slope",
+    "ema500_dist",
+    "ema500_slope",
+    "ema20_50",
+    "ema50_200",
+    "rsi14",
+    "rsi56",
+    "rsi14_d",
+    "bb_pos",
+    "bb_width",
+    "rng_pos_24",
+    "dd_24",
+    "ru_24",
+    "hh_age_24",
+    "ll_age_24",
+    "rng_pos_72",
+    "dd_72",
+    "ru_72",
+    "hh_age_72",
+    "ll_age_72",
+    "rng_pos_168",
+    "dd_168",
+    "ru_168",
+    "hh_age_168",
+    "ll_age_168",
+    "rng_pos_720",
+    "dd_720",
+    "ru_720",
+    "hh_age_720",
+    "ll_age_720",
+    "vol_z24",
+    "vol_ratio_24_168",
+    "taker_buy",
+    "taker_buy_24",
+    "taker_buy_168",
+    "count_ratio",
+    "body",
+    "upper_wick",
+    "lower_wick",
+    "bar_range_atr",
+    "fund_last",
+    "fund_mean3",
+    "fund_mean21",
+    "hour",
+    "dow",
+    "btc_ret_24",
+    "btc_ret_168",
+    "btc_ret_720",
+    "btc_rng_pos_168",
+    "btc_ema50_200",
+    "btc_atr_ratio",
+    "btc_vol_ratio",
+    "rel_ret_24",
+    "rel_ret_168"
+  ],
+  "dataset_sha256": "14fce5251b73e97fc5376f5d518d7f86d4e773301c8d9d1f782896248aa4495c",
+  "model_sha256": {
+    "entry": "48d0ae14d0dffde5db94679fa7fe60393103ab6abe8421d6d6f1b6581521753a",
+    "exit_long": "0a99ec45b32dbd6dd0ecfad304ca68b1ce78294352eaf9ab454dd742c199ac7f",
+    "exit_short": "92f8907bc458ee92926a808e0ed004bc85d8fa8c8b73a78f7d15aadaecb8332a"
+  },
+  "code_sha256": {
+    "backtest.py": "cbfdd537b8cb71a0f1120bdff51a0aac26ec3a16761cc637dc6c68614013e1ab",
+    "backtest_v2.py": "513e224656abb77b426b115ed43d4e192240d362235b56b91985730cbbde1055",
+    "build_dataset.py": "883af482af04618a6bdf821990f7848598e429ac60e3ee62a05433fb7c953fdd",
+    "config.py": "d1c7cfe808310df628e74385a3a92c85d2a7667730d9bb4bb48e6d06b50eee52",
+    "config_v2.py": "77b205a755fc104ad810882343c1732dba3ecc4223eaaa7688b9772c9ae66dae",
+    "evaluate_oos.py": "bcdea104bac6f5f77f39071faaad81c0c954d316c922eb0e18dc1eaec7830862",
+    "evaluate_v2.py": "3b693410716658c2c0ce3ff5799cced1ac01a5ca03b1fa4c1e1d9fc7c1f569e1",
+    "features.py": "c9b82798a8ed9146cddaf3592dd1af2f9dfb7426b8d824a046c90766360a7b76",
+    "fetch_data.py": "d627d548b7c52564afcb838d748baa1885f981f16770e247d3e3857d966de9fa",
+    "labeling.py": "bde9dafc2ea2ad57953a2add26ef1f7b2e3ad6cfeb1baa61026fc3b10f8ed244",
+    "plot.py": "c9e3a2ff5bc23994c22b543e5bd52a289487e2af86cc70568feb5258174e02bf",
+    "predict.py": "4e1621858a55a3ff9418764e7e9caa4aa5442f7c5d5d3f27754fe0b201b45fa0",
+    "train.py": "b6a2139094c0a4417b55dc74613de5265528e32c95c319c29be25ce635edb7ed",
+    "train_v2.py": "15a510f8f15ce1954a6b1d82fff8fba3c2ff6d303e81806fd04aee66b93fefdc"
+  }
+}
