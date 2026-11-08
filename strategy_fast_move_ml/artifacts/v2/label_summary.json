@@ -1,0 +1,26 @@
+{
+  "BTCUSDT": {
+    "entry_rows_removed_short_events": 351,
+    "short_events": 127,
+    "tb_long_win_rate_dev": 0.157,
+    "tb_short_win_rate_dev": 0.1598
+  },
+  "ETHUSDT": {
+    "entry_rows_removed_short_events": 474,
+    "short_events": 152,
+    "tb_long_win_rate_dev": 0.1499,
+    "tb_short_win_rate_dev": 0.1686
+  },
+  "SOLUSDT": {
+    "entry_rows_removed_short_events": 294,
+    "short_events": 97,
+    "tb_long_win_rate_dev": 0.131,
+    "tb_short_win_rate_dev": 0.1393
+  },
+  "BNBUSDT": {
+    "entry_rows_removed_short_events": 251,
+    "short_events": 113,
+    "tb_long_win_rate_dev": 0.1367,
+    "tb_short_win_rate_dev": 0.1648
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "dev_passed": false,
+  "selected": {
+    "variant": "meta",
+    "th_entry": 0.18,
+    "th_meta": 0.3,
+    "th_exit": 0.9,
+    "stop_sigma": 20.0
+  },
+  "selected_row": {
+    "variant": "meta",
+    "th_entry": 0.18,
+    "th_meta": 0.3,
+    "th_exit": 0.9,
+    "stop_sigma": 20.0,
+    "fold_trades": [
+      0,
+      62,
+      35,
+      62
+    ],
+    "fold_net_pct": [
+      0,
+      -0.63,
+      1.99,
+      -0.57
+    ],
+    "fold_maxdd_pct": [
+      null,
+      4.98,
+      1.59,
+      2.88
+    ],
+    "fold_win_rate": [
+      null,
+      0.2903,
+      0.3714,
+      0.3226
+    ],
+    "fold_pf": [
+      null,
+      0.928,
+      1.609,
+      0.911
+    ],
+    "fold_avg_net_pct": [
+      null,
+      -0.0408,
+      0.2278,
+      -0.0367
+    ],
+    "median_score": -0.162,
+    "sum_net_pct": 0.79,
+    "eligible": false,
+    "smoothed_score": -0.032
+  },
+  "walk_forward_folds": [
+    {
+      "fit_end": "2022-12-31 23:59",
+      "es_start": "2022-10-01 00:00:00",
+      "fit_rows_entry": 178659,
+      "fit_rows_exit": 150366,
+      "best_iteration": {
+        "entry": 20,
+        "exit_long": 40,
+        "exit_short": 62
+      },
+      "meta_fit_candidates": 95638,
+      "meta_fit_win_rate": 0.2142,
+      "meta_es_candidates": 77524,
+      "meta_es_win_rate": 0.22,
+      "meta_best_iteration": 1,
+      "eval_meta_auc": 0.518,
+      "eval_candidate_win_rate": 0.2346,
+      "eval_win_rate_meta_ge_0.3": [
+        0,
+        null
+      ],
+      "eval_win_rate_meta_ge_0.4": [
+        0,
+        null
+      ],
+      "eval_win_rate_meta_ge_0.5": [
+        0,
+        null
+      ],
+      "eval_win_rate_meta_ge_0.6": [
+        0,
+        null
+      ]
+    },
+    {
+      "fit_end": "2023-06-30 23:59",
+      "es_start": "2023-04-01 00:00:00",
+      "fit_rows_entry": 319843,
+      "fit_rows_exit": 255314,
+      "best_iteration": {
+        "entry": 43,
+        "exit_long": 58,
+        "exit_short": 67
+      },
+      "meta_fit_candidates": 339884,
+      "meta_fit_win_rate": 0.2258,
+      "meta_es_candidates": 104657,
+      "meta_es_win_rate": 0.2459,
+      "meta_best_iteration": 23,
+      "eval_meta_auc": 0.5588,
+      "eval_candidate_win_rate": 0.232,
+      "eval_win_rate_meta_ge_0.3": [
+        15140,
+        0.3117
+      ],
+      "eval_win_rate_meta_ge_0.4": [
+        290,
+        0.2241
+      ],
+      "eval_win_rate_meta_ge_0.5": [
+        0,
+        null
+      ],
+      "eval_win_rate_meta_ge_0.6": [
+        0,
+        null
+      ]
+    },
+    {
+      "fit_end": "2023-12-31 23:59",
+      "es_start": "2023-10-01 00:00:00",
+      "fit_rows_entry": 464849,
+      "fit_rows_exit": 360105,
+      "best_iteration": {
+        "entry": 33,
+        "exit_long": 57,
+        "exit_short": 69
+      },
+      "meta_fit_candidates": 493698,
+      "meta_fit_win_rate": 0.2353,
+      "meta_es_candidates": 93897,
+      "meta_es_win_rate": 0.2308,
+      "meta_best_iteration": 38,
+      "eval_meta_auc": 0.5663,
+      "eval_candidate_win_rate": 0.2153,
+      "eval_win_rate_meta_ge_0.3": [
+        10687,
+        0.3253
+      ],
+      "eval_win_rate_meta_ge_0.4": [
+        497,
+        0.2938
+      ],
+      "eval_win_rate_meta_ge_0.5": [
+        0,
+        null
+      ],
+      "eval_win_rate_meta_ge_0.6": [
+        0,
+        null
+      ]
+    },
+    {
+      "fit_end": "2024-06-30 23:59",
+      "es_start": "2024-04-01 00:00:00",
+      "fit_rows_entry": 604454,
+      "fit_rows_exit": 465863,
+      "best_iteration": {
+        "entry": 70,
+        "exit_long": 115,
+        "exit_short": 142
+      },
+      "meta_fit_candidates": 831270,
+      "meta_fit_win_rate": 0.22,
+      "meta_es_candidates": 97754,
+      "meta_es_win_rate": 0.2389,
+      "meta_best_iteration": 75,
+      "eval_meta_auc": 0.5782,
+      "eval_candidate_win_rate": 0.2489,
+      "eval_win_rate_meta_ge_0.3": [
+        11660,
+        0.3274
+      ],
+      "eval_win_rate_meta_ge_0.4": [
+        1173,
+        0.3043
+      ],
+      "eval_win_rate_meta_ge_0.5": [
+        27,
+        0.0741
+      ],
+      "eval_win_rate_meta_ge_0.6": [
+        0,
+        null
+      ]
+    }
+  ],
+  "feature_columns": [
+    "sigma",
+    "sig_ratio_15",
+    "sig_ratio_60",
+    "sig_ratio_240",
+    "sig_long_ratio",
+    "ret_1",
+    "ret_3",
+    "ret_5",
+    "ret_15",
+    "ret_30",
+    "ret_60",
+    "ret_240",
+    "ret_1440",
+    "ret_10080",
+    "rv_15_1440",
+    "rv_60_1440",
+    "vol_surge_1",
+    "vol_surge_5",
+    "vol_surge_15",
+    "vol_surge_60",
+    "vol_z_5",
+    "cnt_surge_5",
+    "taker_1",
+    "taker_5",
+    "taker_15",
+    "taker_60",
+    "rng_pos_60",
+    "dist_hi_60",
+    "dist_lo_60",
+    "brk_hi_60",
+    "brk_lo_60",
+    "rng_pos_240",
+    "dist_hi_240",
+    "dist_lo_240",
+    "brk_hi_240",
+    "brk_lo_240",
+    "rng_pos_1440",
+    "dist_hi_1440",
+    "dist_lo_1440",
+    "brk_hi_1440",
+    "brk_lo_1440",
+    "ema15_dist",
+    "ema60_dist",
+    "ema240_dist",
+    "ema1440_dist",
+    "body",
+    "upper_wick",
+    "lower_wick",
+    "bar_range_sig",
+    "fund_last",
+    "fund_mean3",
+    "hour",
+    "dow",
+    "btc_ret_1",
+    "btc_ret_5",
+    "btc_ret_15",
+    "btc_ret_60",
+    "btc_vol_surge_5",
+    "btc_taker_5",
+    "btc_sig_ratio_15",
+    "btc_brk_hi_240",
+    "btc_brk_lo_240",
+    "rel_ret_15",
+    "rel_ret_60"
+  ],
+  "dataset_sha256": {
+    "BTCUSDT": "e8585db38e98475e7b84437dd8065bdd198c55b6dbf9b9ee57d79cfd829db7ae",
+    "ETHUSDT": "c473d7073f6dad9f845130cd6e6ae99f7f310507c0a8b0799258c57437068fa8",
+    "SOLUSDT": "ced87c24ac309adb218a949c2c2082d3ed7008584d322bcb050f54b889b8e622",
+    "BNBUSDT": "33b954b5d7303d6cdd3c8eeb8ec6794db37eea5a41dcc0d6d6080fd34efae643"
+  },
+  "code_sha256": {
+    "backtest.py": "b50a1a7962ce360002fec75bf4dbb0eeef929c9daf75e32e2bc7d67818abb99c",
+    "build_dataset.py": "505e5efc69c88553b60ae9c0bda06f548ca8636d7abdd575cec29b11a5e5606c",
+    "build_v2.py": "76469c39516e9c40b4a61d78f4d8020f2cd6589bac50fbf5cb82a06f4db0ea61",
+    "config.py": "6a464b09ed11e3503d72f89ae8fb22ebdbae30af5d02e2ad104456103483c252",
+    "config_v2.py": "95a80c43c769385b140a1a69fa1abf06f69137de9e8afab55ee160a54c8733ad",
+    "diag_dev.py": "e60b197564a2c5ecf950c65a810af789e477d4d5411e6134bdcabc472fcb35f9",
+    "evaluate_oos.py": "6195d63c0605516c7ee6f96fe9c02166e222bf8add54262d83386553f0b30057",
+    "features.py": "d7b5f79f0bdbde743a684c17e3afc5339c0aec304f1c622c1250a7d54e854587",
+    "fetch_data.py": "d7c494b0c930bae4d19efae2aeaa6a3eccebd416a73e5bb37be94d13fc5d7a36",
+    "labeling.py": "e8d0f6c0117777ff6992bf9bd668622e96751b174005538f268b85e1951de9a5",
+    "meta.py": "a7e58440ce443770d8ddcdac3e796813d9fc2dba96e66289640b4d9be6cceef6",
+    "plot.py": "364c52cd3cadc168abd89cc9a8dee666dede2751fa49c810e23869f4728ef189",
+    "train.py": "ae0b672863c3c7eb5b3b84c0320d9a757ac060254e559c341adbbfb8ea4e09cc",
+    "train_v2.py": "9ea219269605e1491efedea567dc5e75051414af512622d0aa6927946a650656"
+  }
+}
