@@ -1,0 +1,53 @@
+{
+ "coins": 86,
+ "trades": 817,
+ "avg_R": 0.1132,
+ "avg_net_pct": 0.549,
+ "by_group_avg_R": {
+  "holdout2": 0.044,
+  "nb24": 0.231,
+  "new14": 0.191,
+  "orig12": 0.103
+ },
+ "by_group_trades": {
+  "holdout2": 393,
+  "nb24": 177,
+  "new14": 102,
+  "orig12": 145
+ },
+ "coin_share_positive": 0.75,
+ "worst_trade_pct": -22.7,
+ "risk_0.25%": {
+  "cagr_pct": 11.9,
+  "max_dd_pct": 8.5,
+  "sharpe_monthly": 0.93,
+  "worst_month_pct": -4.9,
+  "max_leverage": 3.0
+ },
+ "risk_0.50%": {
+  "cagr_pct": 16.9,
+  "max_dd_pct": 14.9,
+  "sharpe_monthly": 0.94,
+  "worst_month_pct": -9.4,
+  "max_leverage": 2.99
+ },
+ "risk_1.00%": {
+  "cagr_pct": 17.1,
+  "max_dd_pct": 26.5,
+  "sharpe_monthly": 0.73,
+  "worst_month_pct": -18.7,
+  "max_leverage": 2.99
+ },
+ "risk_2.00%": {
+  "cagr_pct": 22.5,
+  "max_dd_pct": 34.7,
+  "sharpe_monthly": 0.73,
+  "worst_month_pct": -25.4,
+  "max_leverage": 2.97
+ },
+ "notional_1x": {
+  "cagr_pct": 5.4,
+  "max_dd_pct": 50.5,
+  "worst_month_pct": -31.4
+ }
+}
