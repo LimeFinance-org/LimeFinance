@@ -1,0 +1,221 @@
+{
+  "run_at": "2026-11-10T19:17:29.392594+00:00",
+  "primary": {
+    "side": "long",
+    "k": 24.0,
+    "tp_frac": 0.8,
+    "stop_frac": 1.0,
+    "max_hold": 120
+  },
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "DOTUSDT",
+    "TRXUSDT"
+  ],
+  "strategy": {
+    "trades": 202,
+    "trades_per_day": 0.3,
+    "win_rate": 0.6139,
+    "avg_net_pct": 0.3793,
+    "portfolio_net_return_pct": 6.38,
+    "portfolio_max_drawdown_pct": 5.92,
+    "profit_factor": 1.439,
+    "avg_win_pct": 2.025,
+    "avg_loss_pct": -2.236,
+    "worst_trade_pct": -13.09,
+    "worst_day_portfolio_pct": -3.25,
+    "worst_5pct_avg_pct": -6.75,
+    "portfolio_net_excl_top10_pct": 1.17,
+    "max_consecutive_losses": 11,
+    "median_hold_minutes": 6.0,
+    "sum_gross_pct": 91.82,
+    "sum_cost_pct": 15.25,
+    "sum_funding_pct": 0.04,
+    "long": {
+      "trades": 202,
+      "win_rate": 0.6139,
+      "sum_net_pct": 76.61
+    },
+    "short": {
+      "trades": 0
+    },
+    "by_symbol": {
+      "ADAUSDT": {
+        "trades": 14,
+        "win_rate": 0.6429,
+        "sum_net_pct": 3.79
+      },
+      "AVAXUSDT": {
+        "trades": 14,
+        "win_rate": 0.6429,
+        "sum_net_pct": -7.81
+      },
+      "BNBUSDT": {
+        "trades": 12,
+        "win_rate": 0.8333,
+        "sum_net_pct": 11.05
+      },
+      "BTCUSDT": {
+        "trades": 11,
+        "win_rate": 0.6364,
+        "sum_net_pct": 1.13
+      },
+      "DOGEUSDT": {
+        "trades": 23,
+        "win_rate": 0.7391,
+        "sum_net_pct": 23.27
+      },
+      "DOTUSDT": {
+        "trades": 9,
+        "win_rate": 0.7778,
+        "sum_net_pct": 12.34
+      },
+      "ETHUSDT": {
+        "trades": 21,
+        "win_rate": 0.619,
+        "sum_net_pct": 17.2
+      },
+      "LINKUSDT": {
+        "trades": 10,
+        "win_rate": 0.5,
+        "sum_net_pct": 0.18
+      },
+      "LTCUSDT": {
+        "trades": 16,
+        "win_rate": 0.6875,
+        "sum_net_pct": 22.76
+      },
+      "SOLUSDT": {
+        "trades": 15,
+        "win_rate": 0.6,
+        "sum_net_pct": 3.33
+      },
+      "TRXUSDT": {
+        "trades": 40,
+        "win_rate": 0.4,
+        "sum_net_pct": -13.42
+      },
+      "XRPUSDT": {
+        "trades": 17,
+        "win_rate": 0.6471,
+        "sum_net_pct": 2.79
+      }
+    },
+    "exit_reasons": {
+      "tp": 97,
+      "stop": 45,
+      "timeout": 41,
+      "stop_fillbar": 19
+    },
+    "by_quarter_net_pct": {
+      "2025Q1": 1.67,
+      "2025Q2": 0.65,
+      "2025Q3": 0.26,
+      "2025Q4": 0.13,
+      "2026Q1": 0.98,
+      "2026Q2": 0.23,
+      "2026Q3": 0.93,
+      "2026Q4": 1.54
+    },
+    "pessimistic_avg_net_pct": 0.3332,
+    "pessimistic_portfolio_net_pct": 5.61,
+    "t_by_day": 1.24,
+    "symbols_positive": 10
+  },
+  "gates": {
+    "组合净收益 > 0": true,
+    "Profit Factor ≥ 1.2": true,
+    "最大回撤 ≤ 10%": true,
+    "交易数 ≥ 150": true,
+    "加重成本后净收益 > 0": true,
+    "≥ 7/12 币种净收益为正": true,
+    "针深关系重现：每笔净收益 40σ ≥ 24σ ≥ 16σ": false
+  },
+  "passed": false,
+  "long_by_depth": {
+    "16": {
+      "trades": 563,
+      "win_rate": 0.5755,
+      "avg_net_pct": 0.0674,
+      "pessimistic_avg_net_pct": 0.0149,
+      "portfolio_net_return_pct": 3.16,
+      "t_by_day": 0.46,
+      "symbols_positive": 8
+    },
+    "20": {
+      "trades": 336,
+      "win_rate": 0.5774,
+      "avg_net_pct": 0.1473,
+      "pessimistic_avg_net_pct": 0.0997,
+      "portfolio_net_return_pct": 4.12,
+      "t_by_day": 0.69,
+      "symbols_positive": 7
+    },
+    "24": {
+      "trades": 202,
+      "win_rate": 0.6139,
+      "avg_net_pct": 0.3793,
+      "pessimistic_avg_net_pct": 0.3332,
+      "portfolio_net_return_pct": 6.38,
+      "t_by_day": 1.24,
+      "symbols_positive": 10
+    },
+    "28": {
+      "trades": 137,
+      "win_rate": 0.6058,
+      "avg_net_pct": 0.2101,
+      "pessimistic_avg_net_pct": 0.1621,
+      "portfolio_net_return_pct": 2.4,
+      "t_by_day": 0.38,
+      "symbols_positive": 6
+    },
+    "32": {
+      "trades": 100,
+      "win_rate": 0.61,
+      "avg_net_pct": -0.0518,
+      "pessimistic_avg_net_pct": -0.1012,
+      "portfolio_net_return_pct": -0.43,
+      "t_by_day": -0.06,
+      "symbols_positive": 6
+    },
+    "40": {
+      "trades": 51,
+      "win_rate": 0.5882,
+      "avg_net_pct": -0.9903,
+      "pessimistic_avg_net_pct": -1.0444,
+      "portfolio_net_return_pct": -4.21,
+      "t_by_day": -0.61,
+      "symbols_positive": 5
+    },
+    "48": {
+      "trades": 32,
+      "win_rate": 0.5625,
+      "avg_net_pct": -1.6723,
+      "pessimistic_avg_net_pct": -1.728,
+      "portfolio_net_return_pct": -4.46,
+      "t_by_day": -0.61,
+      "symbols_positive": 3
+    }
+  },
+  "short_side_same_config": {
+    "trades": 124,
+    "win_rate": 0.5081,
+    "avg_net_pct": -0.6364,
+    "portfolio_net_return_pct": -6.58
+  },
+  "trade_through_0.1pct": {
+    "trades": 175,
+    "win_rate": 0.5486,
+    "avg_net_pct": 0.2363,
+    "portfolio_net_return_pct": 3.45
+  }
+}
