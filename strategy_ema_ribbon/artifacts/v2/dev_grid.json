@@ -1,0 +1,7210 @@
+[
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   123,
+   148,
+   147,
+   148,
+   158,
+   181
+  ],
+  "fold_net_pct": [
+   10.85,
+   -24.17,
+   15.19,
+   24.85,
+   5.47,
+   -7.58
+  ],
+  "fold_avg_R": [
+   0.1763,
+   -0.3267,
+   0.2067,
+   0.3358,
+   0.0693,
+   -0.0837
+  ],
+  "score": 0.571,
+  "sum_net_pct": 24.61,
+  "trades": 905,
+  "tp_rate": 0.2431,
+  "win_rate": 0.3006,
+  "avg_R": 0.0544,
+  "avg_cost_R": 0.0359,
+  "realized_payoff": 2.504,
+  "portfolio_max_drawdown_pct": 30.71,
+  "profit_factor": 1.076,
+  "median_stop_pct": 5.154,
+  "max_consecutive_losses": 26,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 15,
+    "sum_R": 4.8
+   },
+   "stop": {
+    "n": 607,
+    "sum_R": -638.5
+   },
+   "timeout": {
+    "n": 63,
+    "sum_R": 31.7
+   },
+   "tp": {
+    "n": 220,
+    "sum_R": 651.1
+   }
+  },
+  "eligible": true,
+  "neighbor_median_avg_R": 0.0144
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   178,
+   213,
+   216,
+   232,
+   211,
+   241
+  ],
+  "fold_net_pct": [
+   3.34,
+   -13.82,
+   15.55,
+   9.24,
+   9.42,
+   9.76
+  ],
+  "fold_avg_R": [
+   0.0375,
+   -0.1298,
+   0.144,
+   0.0796,
+   0.0893,
+   0.081
+  ],
+  "score": 0.548,
+  "sum_net_pct": 33.49,
+  "trades": 1291,
+  "tp_rate": 0.22,
+  "win_rate": 0.2471,
+  "avg_R": 0.0519,
+  "avg_cost_R": 0.038,
+  "realized_payoff": 3.305,
+  "portfolio_max_drawdown_pct": 36.25,
+  "profit_factor": 1.085,
+  "median_stop_pct": 4.451,
+  "max_consecutive_losses": 33,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 247,
+    "sum_R": -16.0
+   },
+   "forced_end": {
+    "n": 9,
+    "sum_R": 1.9
+   },
+   "stop": {
+    "n": 738,
+    "sum_R": -771.4
+   },
+   "timeout": {
+    "n": 13,
+    "sum_R": 11.3
+   },
+   "tp": {
+    "n": 284,
+    "sum_R": 841.1
+   }
+  },
+  "eligible": true,
+  "neighbor_median_avg_R": 0.0126
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   122,
+   137,
+   145,
+   143,
+   137,
+   177
+  ],
+  "fold_net_pct": [
+   -0.82,
+   -16.85,
+   14.9,
+   22.62,
+   9.84,
+   -2.5
+  ],
+  "fold_avg_R": [
+   -0.0134,
+   -0.246,
+   0.2055,
+   0.3164,
+   0.1436,
+   -0.0282
+  ],
+  "score": 0.436,
+  "sum_net_pct": 27.19,
+  "trades": 861,
+  "tp_rate": 0.2056,
+  "win_rate": 0.2764,
+  "avg_R": 0.0632,
+  "avg_cost_R": 0.0245,
+  "realized_payoff": 2.896,
+  "portfolio_max_drawdown_pct": 29.51,
+  "profit_factor": 1.106,
+  "median_stop_pct": 6.969,
+  "max_consecutive_losses": 36,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 133,
+    "sum_R": -7.3
+   },
+   "forced_end": {
+    "n": 14,
+    "sum_R": 0.2
+   },
+   "stop": {
+    "n": 479,
+    "sum_R": -494.0
+   },
+   "timeout": {
+    "n": 58,
+    "sum_R": 30.9
+   },
+   "tp": {
+    "n": 177,
+    "sum_R": 524.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0294
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   161,
+   191,
+   193,
+   195,
+   186,
+   224
+  ],
+  "fold_net_pct": [
+   9.57,
+   -18.95,
+   25.39,
+   10.98,
+   2.42,
+   6.71
+  ],
+  "fold_avg_R": [
+   0.1189,
+   -0.1985,
+   0.2631,
+   0.1126,
+   0.026,
+   0.0599
+  ],
+  "score": 0.387,
+  "sum_net_pct": 36.12,
+  "trades": 1150,
+  "tp_rate": 0.2661,
+  "win_rate": 0.287,
+  "avg_R": 0.0628,
+  "avg_cost_R": 0.0364,
+  "realized_payoff": 2.695,
+  "portfolio_max_drawdown_pct": 38.58,
+  "profit_factor": 1.085,
+  "median_stop_pct": 4.539,
+  "max_consecutive_losses": 46,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 11,
+    "sum_R": 3.7
+   },
+   "stop": {
+    "n": 813,
+    "sum_R": -851.8
+   },
+   "timeout": {
+    "n": 20,
+    "sum_R": 15.4
+   },
+   "tp": {
+    "n": 306,
+    "sum_R": 904.9
+   }
+  },
+  "eligible": true,
+  "neighbor_median_avg_R": 0.0089
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   113,
+   133,
+   133,
+   133,
+   120,
+   160
+  ],
+  "fold_net_pct": [
+   -0.99,
+   -21.75,
+   12.39,
+   22.38,
+   7.76,
+   -5.13
+  ],
+  "fold_avg_R": [
+   -0.0175,
+   -0.327,
+   0.1863,
+   0.3365,
+   0.1293,
+   -0.0642
+  ],
+  "score": 0.371,
+  "sum_net_pct": 14.66,
+  "trades": 792,
+  "tp_rate": 0.2235,
+  "win_rate": 0.303,
+  "avg_R": 0.037,
+  "avg_cost_R": 0.024,
+  "realized_payoff": 2.422,
+  "portfolio_max_drawdown_pct": 32.41,
+  "profit_factor": 1.053,
+  "median_stop_pct": 7.007,
+  "max_consecutive_losses": 36,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 17,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 521,
+    "sum_R": -539.2
+   },
+   "timeout": {
+    "n": 77,
+    "sum_R": 43.6
+   },
+   "tp": {
+    "n": 177,
+    "sum_R": 524.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0224
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   100,
+   108,
+   96,
+   123,
+   112,
+   128
+  ],
+  "fold_net_pct": [
+   9.82,
+   -22.81,
+   3.52,
+   19.38,
+   3.5,
+   -16.26
+  ],
+  "fold_avg_R": [
+   0.1963,
+   -0.4225,
+   0.0734,
+   0.3151,
+   0.0625,
+   -0.2541
+  ],
+  "score": 0.354,
+  "sum_net_pct": -2.85,
+  "trades": 667,
+  "tp_rate": 0.2069,
+  "win_rate": 0.2909,
+  "avg_R": -0.0086,
+  "avg_cost_R": 0.0243,
+  "realized_payoff": 2.409,
+  "portfolio_max_drawdown_pct": 31.23,
+  "profit_factor": 0.988,
+  "median_stop_pct": 6.969,
+  "max_consecutive_losses": 32,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 15,
+    "sum_R": 1.3
+   },
+   "stop": {
+    "n": 449,
+    "sum_R": -464.7
+   },
+   "timeout": {
+    "n": 65,
+    "sum_R": 47.4
+   },
+   "tp": {
+    "n": 138,
+    "sum_R": 410.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0116
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   101,
+   90,
+   115,
+   129,
+   113,
+   144
+  ],
+  "fold_net_pct": [
+   7.28,
+   -16.22,
+   4.93,
+   18.44,
+   4.02,
+   -6.47
+  ],
+  "fold_avg_R": [
+   0.1442,
+   -0.3604,
+   0.0857,
+   0.2858,
+   0.0712,
+   -0.0899
+  ],
+  "score": 0.297,
+  "sum_net_pct": 11.98,
+  "trades": 692,
+  "tp_rate": 0.2399,
+  "win_rate": 0.2962,
+  "avg_R": 0.0346,
+  "avg_cost_R": 0.0368,
+  "realized_payoff": 2.489,
+  "portfolio_max_drawdown_pct": 31.55,
+  "profit_factor": 1.048,
+  "median_stop_pct": 4.975,
+  "max_consecutive_losses": 22,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 5,
+    "sum_R": 0.7
+   },
+   "stop": {
+    "n": 470,
+    "sum_R": -494.9
+   },
+   "timeout": {
+    "n": 51,
+    "sum_R": 27.6
+   },
+   "tp": {
+    "n": 166,
+    "sum_R": 490.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0024
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   84,
+   66,
+   53,
+   87,
+   73,
+   97
+  ],
+  "fold_net_pct": [
+   3.89,
+   -5.33,
+   1.56,
+   1.69,
+   5.35,
+   -3.49
+  ],
+  "fold_avg_R": [
+   0.0926,
+   -0.1616,
+   0.059,
+   0.0389,
+   0.1465,
+   -0.0719
+  ],
+  "score": 0.235,
+  "sum_net_pct": 3.67,
+  "trades": 460,
+  "tp_rate": 0.1957,
+  "win_rate": 0.2696,
+  "avg_R": 0.016,
+  "avg_cost_R": 0.0254,
+  "realized_payoff": 2.779,
+  "portfolio_max_drawdown_pct": 19.84,
+  "profit_factor": 1.026,
+  "median_stop_pct": 6.769,
+  "max_consecutive_losses": 37,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 62,
+    "sum_R": -4.6
+   },
+   "forced_end": {
+    "n": 7,
+    "sum_R": -1.7
+   },
+   "stop": {
+    "n": 268,
+    "sum_R": -277.5
+   },
+   "timeout": {
+    "n": 33,
+    "sum_R": 24.6
+   },
+   "tp": {
+    "n": 90,
+    "sum_R": 266.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0011
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   130,
+   116,
+   141,
+   154,
+   124,
+   172
+  ],
+  "fold_net_pct": [
+   8.13,
+   -12.18,
+   3.63,
+   2.82,
+   2.85,
+   4.3
+  ],
+  "fold_avg_R": [
+   0.125,
+   -0.21,
+   0.0515,
+   0.0367,
+   0.046,
+   0.05
+  ],
+  "score": 0.226,
+  "sum_net_pct": 9.55,
+  "trades": 837,
+  "tp_rate": 0.2593,
+  "win_rate": 0.2748,
+  "avg_R": 0.0228,
+  "avg_cost_R": 0.0373,
+  "realized_payoff": 2.719,
+  "portfolio_max_drawdown_pct": 34.21,
+  "profit_factor": 1.03,
+  "median_stop_pct": 4.409,
+  "max_consecutive_losses": 41,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 1.1
+   },
+   "stop": {
+    "n": 603,
+    "sum_R": -633.5
+   },
+   "timeout": {
+    "n": 15,
+    "sum_R": 10.6
+   },
+   "tp": {
+    "n": 217,
+    "sum_R": 641.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0043
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   135,
+   161,
+   170,
+   175,
+   185,
+   201
+  ],
+  "fold_net_pct": [
+   4.93,
+   -16.38,
+   16.8,
+   24.1,
+   -0.54,
+   2.4
+  ],
+  "fold_avg_R": [
+   0.0731,
+   -0.2034,
+   0.1976,
+   0.2755,
+   -0.0058,
+   0.0239
+  ],
+  "score": 0.214,
+  "sum_net_pct": 31.31,
+  "trades": 1027,
+  "tp_rate": 0.2093,
+  "win_rate": 0.2648,
+  "avg_R": 0.061,
+  "avg_cost_R": 0.0383,
+  "realized_payoff": 3.062,
+  "portfolio_max_drawdown_pct": 26.38,
+  "profit_factor": 1.103,
+  "median_stop_pct": 4.966,
+  "max_consecutive_losses": 31,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 190,
+    "sum_R": -12.3
+   },
+   "forced_end": {
+    "n": 14,
+    "sum_R": 3.7
+   },
+   "stop": {
+    "n": 561,
+    "sum_R": -588.9
+   },
+   "timeout": {
+    "n": 47,
+    "sum_R": 23.1
+   },
+   "tp": {
+    "n": 215,
+    "sum_R": 637.0
+   }
+  },
+  "eligible": true,
+  "neighbor_median_avg_R": 0.0158
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   79,
+   69,
+   59,
+   92,
+   73,
+   80
+  ],
+  "fold_net_pct": [
+   15.12,
+   -3.62,
+   -2.23,
+   5.93,
+   6.76,
+   -8.6
+  ],
+  "fold_avg_R": [
+   0.3828,
+   -0.1048,
+   -0.0754,
+   0.1289,
+   0.1853,
+   -0.215
+  ],
+  "score": 0.2,
+  "sum_net_pct": 13.36,
+  "trades": 452,
+  "tp_rate": 0.1991,
+  "win_rate": 0.2743,
+  "avg_R": 0.0592,
+  "avg_cost_R": 0.0176,
+  "realized_payoff": 2.905,
+  "portfolio_max_drawdown_pct": 19.22,
+  "profit_factor": 1.098,
+  "median_stop_pct": 6.514,
+  "max_consecutive_losses": 24,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 69,
+    "sum_R": -5.2
+   },
+   "forced_end": {
+    "n": 6,
+    "sum_R": -0.5
+   },
+   "stop": {
+    "n": 257,
+    "sum_R": -263.1
+   },
+   "timeout": {
+    "n": 30,
+    "sum_R": 27.8
+   },
+   "tp": {
+    "n": 90,
+    "sum_R": 267.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0092
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   146,
+   133,
+   153,
+   181,
+   145,
+   188
+  ],
+  "fold_net_pct": [
+   4.99,
+   -11.4,
+   -2.69,
+   6.09,
+   1.46,
+   8.89
+  ],
+  "fold_avg_R": [
+   0.0684,
+   -0.1714,
+   -0.0352,
+   0.0673,
+   0.0202,
+   0.0945
+  ],
+  "score": 0.166,
+  "sum_net_pct": 7.34,
+  "trades": 946,
+  "tp_rate": 0.2135,
+  "win_rate": 0.2347,
+  "avg_R": 0.0155,
+  "avg_cost_R": 0.0386,
+  "realized_payoff": 3.342,
+  "portfolio_max_drawdown_pct": 31.44,
+  "profit_factor": 1.025,
+  "median_stop_pct": 4.374,
+  "max_consecutive_losses": 29,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 179,
+    "sum_R": -12.0
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.2
+   },
+   "stop": {
+    "n": 553,
+    "sum_R": -579.0
+   },
+   "timeout": {
+    "n": 10,
+    "sum_R": 7.9
+   },
+   "tp": {
+    "n": 202,
+    "sum_R": 597.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0084
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   74,
+   68,
+   58,
+   87,
+   66,
+   75
+  ],
+  "fold_net_pct": [
+   15.23,
+   -7.33,
+   -3.6,
+   5.88,
+   6.38,
+   -13.33
+  ],
+  "fold_avg_R": [
+   0.4115,
+   -0.2157,
+   -0.1242,
+   0.1352,
+   0.1933,
+   -0.3554
+  ],
+  "score": 0.158,
+  "sum_net_pct": 3.23,
+  "trades": 428,
+  "tp_rate": 0.2173,
+  "win_rate": 0.2921,
+  "avg_R": 0.0151,
+  "avg_cost_R": 0.0172,
+  "realized_payoff": 2.476,
+  "portfolio_max_drawdown_pct": 22.54,
+  "profit_factor": 1.021,
+  "median_stop_pct": 6.498,
+  "max_consecutive_losses": 21,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 7,
+    "sum_R": -0.5
+   },
+   "stop": {
+    "n": 288,
+    "sum_R": -297.0
+   },
+   "timeout": {
+    "n": 40,
+    "sum_R": 27.7
+   },
+   "tp": {
+    "n": 93,
+    "sum_R": 276.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0083
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   112,
+   102,
+   130,
+   147,
+   133,
+   160
+  ],
+  "fold_net_pct": [
+   3.2,
+   -12.91,
+   2.15,
+   17.38,
+   -1.87,
+   1.63
+  ],
+  "fold_avg_R": [
+   0.0572,
+   -0.2531,
+   0.0331,
+   0.2365,
+   -0.0282,
+   0.0203
+  ],
+  "score": 0.134,
+  "sum_net_pct": 9.58,
+  "trades": 784,
+  "tp_rate": 0.2015,
+  "win_rate": 0.2526,
+  "avg_R": 0.0244,
+  "avg_cost_R": 0.0388,
+  "realized_payoff": 3.08,
+  "portfolio_max_drawdown_pct": 31.17,
+  "profit_factor": 1.041,
+  "median_stop_pct": 4.838,
+  "max_consecutive_losses": 24,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 148,
+    "sum_R": -9.6
+   },
+   "forced_end": {
+    "n": 5,
+    "sum_R": 0.1
+   },
+   "stop": {
+    "n": 436,
+    "sum_R": -458.4
+   },
+   "timeout": {
+    "n": 37,
+    "sum_R": 19.3
+   },
+   "tp": {
+    "n": 158,
+    "sum_R": 467.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0126
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   87,
+   69,
+   79,
+   116,
+   84,
+   106
+  ],
+  "fold_net_pct": [
+   7.68,
+   -15.36,
+   -0.21,
+   10.12,
+   3.25,
+   -14.27
+  ],
+  "fold_avg_R": [
+   0.1765,
+   -0.4451,
+   -0.0054,
+   0.1745,
+   0.0775,
+   -0.2692
+  ],
+  "score": 0.13,
+  "sum_net_pct": -8.79,
+  "trades": 541,
+  "tp_rate": 0.2033,
+  "win_rate": 0.2791,
+  "avg_R": -0.0325,
+  "avg_cost_R": 0.025,
+  "realized_payoff": 2.467,
+  "portfolio_max_drawdown_pct": 31.81,
+  "profit_factor": 0.955,
+  "median_stop_pct": 6.669,
+  "max_consecutive_losses": 32,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 7,
+    "sum_R": -1.3
+   },
+   "stop": {
+    "n": 372,
+    "sum_R": -385.9
+   },
+   "timeout": {
+    "n": 52,
+    "sum_R": 43.2
+   },
+   "tp": {
+    "n": 110,
+    "sum_R": 326.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0158
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   104,
+   115,
+   127,
+   135,
+   122,
+   139
+  ],
+  "fold_net_pct": [
+   6.87,
+   -14.31,
+   -2.92,
+   23.36,
+   13.96,
+   -15.47
+  ],
+  "fold_avg_R": [
+   0.132,
+   -0.2488,
+   -0.0459,
+   0.3461,
+   0.2288,
+   -0.2226
+  ],
+  "score": 0.122,
+  "sum_net_pct": 11.49,
+  "trades": 742,
+  "tp_rate": 0.217,
+  "win_rate": 0.2992,
+  "avg_R": 0.031,
+  "avg_cost_R": 0.0165,
+  "realized_payoff": 2.447,
+  "portfolio_max_drawdown_pct": 26.72,
+  "profit_factor": 1.045,
+  "median_stop_pct": 6.767,
+  "max_consecutive_losses": 22,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 17,
+    "sum_R": 4.3
+   },
+   "stop": {
+    "n": 492,
+    "sum_R": -504.5
+   },
+   "timeout": {
+    "n": 72,
+    "sum_R": 43.9
+   },
+   "tp": {
+    "n": 161,
+    "sum_R": 479.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0185
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   111,
+   119,
+   130,
+   150,
+   139,
+   145
+  ],
+  "fold_net_pct": [
+   6.81,
+   -7.15,
+   -3.16,
+   23.97,
+   14.67,
+   -8.3
+  ],
+  "fold_avg_R": [
+   0.1227,
+   -0.1202,
+   -0.0487,
+   0.3196,
+   0.2111,
+   -0.1144
+  ],
+  "score": 0.114,
+  "sum_net_pct": 26.84,
+  "trades": 794,
+  "tp_rate": 0.1977,
+  "win_rate": 0.2809,
+  "avg_R": 0.0676,
+  "avg_cost_R": 0.0169,
+  "realized_payoff": 2.857,
+  "portfolio_max_drawdown_pct": 21.33,
+  "profit_factor": 1.116,
+  "median_stop_pct": 6.752,
+  "max_consecutive_losses": 29,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 132,
+    "sum_R": -7.7
+   },
+   "forced_end": {
+    "n": 17,
+    "sum_R": 4.7
+   },
+   "stop": {
+    "n": 440,
+    "sum_R": -449.3
+   },
+   "timeout": {
+    "n": 48,
+    "sum_R": 38.5
+   },
+   "tp": {
+    "n": 157,
+    "sum_R": 467.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0308
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   122,
+   110,
+   83,
+   132,
+   108,
+   126
+  ],
+  "fold_net_pct": [
+   8.51,
+   -9.24,
+   -5.93,
+   0.61,
+   2.62,
+   1.71
+  ],
+  "fold_avg_R": [
+   0.1396,
+   -0.168,
+   -0.143,
+   0.0093,
+   0.0486,
+   0.0272
+  ],
+  "score": 0.097,
+  "sum_net_pct": -1.72,
+  "trades": 681,
+  "tp_rate": 0.21,
+  "win_rate": 0.2335,
+  "avg_R": -0.005,
+  "avg_cost_R": 0.0402,
+  "realized_payoff": 3.257,
+  "portfolio_max_drawdown_pct": 28.57,
+  "profit_factor": 0.992,
+  "median_stop_pct": 4.248,
+  "max_consecutive_losses": 29,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 129,
+    "sum_R": -9.1
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.2
+   },
+   "stop": {
+    "n": 400,
+    "sum_R": -419.7
+   },
+   "timeout": {
+    "n": 7,
+    "sum_R": 2.9
+   },
+   "tp": {
+    "n": 143,
+    "sum_R": 422.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0011
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   72,
+   60,
+   42,
+   78,
+   62,
+   72
+  ],
+  "fold_net_pct": [
+   13.05,
+   -12.32,
+   -0.95,
+   3.56,
+   2.6,
+   -13.53
+  ],
+  "fold_avg_R": [
+   0.3625,
+   -0.4106,
+   -0.0455,
+   0.0913,
+   0.084,
+   -0.3758
+  ],
+  "score": 0.088,
+  "sum_net_pct": -7.59,
+  "trades": 386,
+  "tp_rate": 0.2021,
+  "win_rate": 0.2772,
+  "avg_R": -0.0393,
+  "avg_cost_R": 0.0252,
+  "realized_payoff": 2.467,
+  "portfolio_max_drawdown_pct": 28.02,
+  "profit_factor": 0.946,
+  "median_stop_pct": 6.671,
+  "max_consecutive_losses": 32,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 7,
+    "sum_R": -2.1
+   },
+   "stop": {
+    "n": 265,
+    "sum_R": -275.8
+   },
+   "timeout": {
+    "n": 36,
+    "sum_R": 31.2
+   },
+   "tp": {
+    "n": 78,
+    "sum_R": 231.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0243
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   99,
+   81,
+   115,
+   128,
+   109,
+   118
+  ],
+  "fold_net_pct": [
+   7.58,
+   -5.84,
+   -7.04,
+   21.29,
+   9.22,
+   -6.95
+  ],
+  "fold_avg_R": [
+   0.1531,
+   -0.1441,
+   -0.1224,
+   0.3326,
+   0.1692,
+   -0.1178
+  ],
+  "score": 0.087,
+  "sum_net_pct": 18.26,
+  "trades": 650,
+  "tp_rate": 0.1985,
+  "win_rate": 0.2754,
+  "avg_R": 0.0562,
+  "avg_cost_R": 0.0172,
+  "realized_payoff": 2.88,
+  "portfolio_max_drawdown_pct": 24.03,
+  "profit_factor": 1.094,
+  "median_stop_pct": 6.541,
+  "max_consecutive_losses": 31,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 104,
+    "sum_R": -6.4
+   },
+   "forced_end": {
+    "n": 7,
+    "sum_R": 0.1
+   },
+   "stop": {
+    "n": 367,
+    "sum_R": -375.5
+   },
+   "timeout": {
+    "n": 43,
+    "sum_R": 34.6
+   },
+   "tp": {
+    "n": 129,
+    "sum_R": 383.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0219
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   446,
+   511,
+   512,
+   521,
+   533,
+   495
+  ],
+  "fold_net_pct": [
+   40.39,
+   -1.66,
+   3.06,
+   1.4,
+   -17.27,
+   17.29
+  ],
+  "fold_avg_R": [
+   0.1811,
+   -0.0065,
+   0.012,
+   0.0054,
+   -0.0648,
+   0.0699
+  ],
+  "score": 0.064,
+  "sum_net_pct": 43.21,
+  "trades": 3018,
+  "tp_rate": 0.228,
+  "win_rate": 0.3015,
+  "avg_R": 0.0286,
+  "avg_cost_R": 0.0361,
+  "realized_payoff": 2.409,
+  "portfolio_max_drawdown_pct": 69.3,
+  "profit_factor": 1.04,
+  "median_stop_pct": 3.142,
+  "max_consecutive_losses": 38,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 12,
+    "sum_R": 7.3
+   },
+   "stop": {
+    "n": 2050,
+    "sum_R": -2150.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 267,
+    "sum_R": 182.7
+   },
+   "tp": {
+    "n": 688,
+    "sum_R": 2047.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0103
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   95,
+   87,
+   68,
+   114,
+   108,
+   113
+  ],
+  "fold_net_pct": [
+   6.97,
+   -11.74,
+   1.56,
+   8.48,
+   -1.18,
+   -1.95
+  ],
+  "fold_avg_R": [
+   0.1468,
+   -0.27,
+   0.046,
+   0.1488,
+   -0.0219,
+   -0.0345
+  ],
+  "score": 0.064,
+  "sum_net_pct": 2.14,
+  "trades": 585,
+  "tp_rate": 0.2051,
+  "win_rate": 0.2479,
+  "avg_R": 0.0073,
+  "avg_cost_R": 0.0414,
+  "realized_payoff": 3.07,
+  "portfolio_max_drawdown_pct": 22.44,
+  "profit_factor": 1.012,
+  "median_stop_pct": 4.432,
+  "max_consecutive_losses": 22,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 99,
+    "sum_R": -7.5
+   },
+   "forced_end": {
+    "n": 5,
+    "sum_R": -0.5
+   },
+   "stop": {
+    "n": 337,
+    "sum_R": -355.7
+   },
+   "timeout": {
+    "n": 24,
+    "sum_R": 13.0
+   },
+   "tp": {
+    "n": 120,
+    "sum_R": 355.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0011
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   107,
+   109,
+   102,
+   137,
+   125,
+   131
+  ],
+  "fold_net_pct": [
+   8.47,
+   -16.77,
+   0.83,
+   20.04,
+   0.38,
+   -10.63
+  ],
+  "fold_avg_R": [
+   0.1584,
+   -0.3077,
+   0.0163,
+   0.2926,
+   0.0061,
+   -0.1622
+  ],
+  "score": 0.061,
+  "sum_net_pct": 2.32,
+  "trades": 711,
+  "tp_rate": 0.1857,
+  "win_rate": 0.2658,
+  "avg_R": 0.0066,
+  "avg_cost_R": 0.0247,
+  "realized_payoff": 2.792,
+  "portfolio_max_drawdown_pct": 28.62,
+  "profit_factor": 1.011,
+  "median_stop_pct": 7.018,
+  "max_consecutive_losses": 31,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 112,
+    "sum_R": -6.7
+   },
+   "forced_end": {
+    "n": 14,
+    "sum_R": 1.8
+   },
+   "stop": {
+    "n": 409,
+    "sum_R": -421.9
+   },
+   "timeout": {
+    "n": 44,
+    "sum_R": 38.8
+   },
+   "tp": {
+    "n": 132,
+    "sum_R": 392.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0041
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   78,
+   64,
+   52,
+   84,
+   67,
+   84
+  ],
+  "fold_net_pct": [
+   5.27,
+   -8.78,
+   0.58,
+   0.3,
+   3.87,
+   -6.55
+  ],
+  "fold_avg_R": [
+   0.1352,
+   -0.2742,
+   0.0225,
+   0.0071,
+   0.1155,
+   -0.1559
+  ],
+  "score": 0.059,
+  "sum_net_pct": -5.31,
+  "trades": 429,
+  "tp_rate": 0.2098,
+  "win_rate": 0.289,
+  "avg_R": -0.0247,
+  "avg_cost_R": 0.025,
+  "realized_payoff": 2.375,
+  "portfolio_max_drawdown_pct": 23.26,
+  "profit_factor": 0.966,
+  "median_stop_pct": 6.823,
+  "max_consecutive_losses": 37,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 8,
+    "sum_R": -2.1
+   },
+   "stop": {
+    "n": 290,
+    "sum_R": -302.0
+   },
+   "timeout": {
+    "n": 41,
+    "sum_R": 27.4
+   },
+   "tp": {
+    "n": 90,
+    "sum_R": 266.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0024
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   92,
+   78,
+   113,
+   118,
+   94,
+   112
+  ],
+  "fold_net_pct": [
+   8.66,
+   -10.51,
+   -9.02,
+   21.29,
+   8.69,
+   -12.47
+  ],
+  "fold_avg_R": [
+   0.1883,
+   -0.2696,
+   -0.1596,
+   0.3608,
+   0.185,
+   -0.2227
+  ],
+  "score": 0.029,
+  "sum_net_pct": 6.64,
+  "trades": 607,
+  "tp_rate": 0.2175,
+  "win_rate": 0.2932,
+  "avg_R": 0.0219,
+  "avg_cost_R": 0.0168,
+  "realized_payoff": 2.485,
+  "portfolio_max_drawdown_pct": 29.28,
+  "profit_factor": 1.031,
+  "median_stop_pct": 6.525,
+  "max_consecutive_losses": 29,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 7,
+    "sum_R": 0.1
+   },
+   "stop": {
+    "n": 407,
+    "sum_R": -418.0
+   },
+   "timeout": {
+    "n": 61,
+    "sum_R": 38.9
+   },
+   "tp": {
+    "n": 132,
+    "sum_R": 392.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0069
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   471,
+   553,
+   557,
+   567,
+   571,
+   538
+  ],
+  "fold_net_pct": [
+   35.37,
+   -0.25,
+   1.59,
+   0.4,
+   -9.96,
+   22.65
+  ],
+  "fold_avg_R": [
+   0.1502,
+   -0.0009,
+   0.0057,
+   0.0014,
+   -0.0349,
+   0.0842
+  ],
+  "score": 0.025,
+  "sum_net_pct": 49.8,
+  "trades": 3257,
+  "tp_rate": 0.1977,
+  "win_rate": 0.2551,
+  "avg_R": 0.0306,
+  "avg_cost_R": 0.0372,
+  "realized_payoff": 3.067,
+  "portfolio_max_drawdown_pct": 65.56,
+  "profit_factor": 1.051,
+  "median_stop_pct": 3.16,
+  "max_consecutive_losses": 34,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 592,
+    "sum_R": -32.5
+   },
+   "forced_end": {
+    "n": 10,
+    "sum_R": 5.5
+   },
+   "stop": {
+    "n": 1838,
+    "sum_R": -1924.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 172,
+    "sum_R": 134.6
+   },
+   "tp": {
+    "n": 644,
+    "sum_R": 1917.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0092
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   102,
+   82,
+   112,
+   117,
+   96,
+   136
+  ],
+  "fold_net_pct": [
+   -0.96,
+   -8.13,
+   1.17,
+   11.36,
+   5.4,
+   -1.81
+  ],
+  "fold_avg_R": [
+   -0.0188,
+   -0.1982,
+   0.0209,
+   0.1942,
+   0.1126,
+   -0.0266
+  ],
+  "score": 0.023,
+  "sum_net_pct": 7.03,
+  "trades": 645,
+  "tp_rate": 0.1938,
+  "win_rate": 0.2651,
+  "avg_R": 0.0218,
+  "avg_cost_R": 0.0247,
+  "realized_payoff": 2.871,
+  "portfolio_max_drawdown_pct": 25.86,
+  "profit_factor": 1.036,
+  "median_stop_pct": 6.908,
+  "max_consecutive_losses": 37,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 94,
+    "sum_R": -5.7
+   },
+   "forced_end": {
+    "n": 7,
+    "sum_R": -1.0
+   },
+   "stop": {
+    "n": 370,
+    "sum_R": -382.1
+   },
+   "timeout": {
+    "n": 49,
+    "sum_R": 33.0
+   },
+   "tp": {
+    "n": 125,
+    "sum_R": 369.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0158
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   88,
+   79,
+   65,
+   105,
+   92,
+   102
+  ],
+  "fold_net_pct": [
+   11.47,
+   -12.67,
+   -0.29,
+   7.09,
+   0.98,
+   -8.13
+  ],
+  "fold_avg_R": [
+   0.2608,
+   -0.3207,
+   -0.0089,
+   0.1351,
+   0.0214,
+   -0.1595
+  ],
+  "score": 0.014,
+  "sum_net_pct": -1.55,
+  "trades": 531,
+  "tp_rate": 0.2354,
+  "win_rate": 0.2825,
+  "avg_R": -0.0058,
+  "avg_cost_R": 0.0395,
+  "realized_payoff": 2.52,
+  "portfolio_max_drawdown_pct": 25.31,
+  "profit_factor": 0.992,
+  "median_stop_pct": 4.498,
+  "max_consecutive_losses": 18,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 5,
+    "sum_R": 0.0
+   },
+   "stop": {
+    "n": 369,
+    "sum_R": -390.2
+   },
+   "timeout": {
+    "n": 32,
+    "sum_R": 18.2
+   },
+   "tp": {
+    "n": 125,
+    "sum_R": 368.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0167
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   310,
+   306,
+   316,
+   352,
+   349,
+   322
+  ],
+  "fold_net_pct": [
+   38.51,
+   2.94,
+   -16.22,
+   -2.1,
+   -17.03,
+   6.34
+  ],
+  "fold_avg_R": [
+   0.2484,
+   0.0192,
+   -0.1026,
+   -0.0119,
+   -0.0976,
+   0.0394
+  ],
+  "score": 0.01,
+  "sum_net_pct": 12.44,
+  "trades": 1955,
+  "tp_rate": 0.2261,
+  "win_rate": 0.2967,
+  "avg_R": 0.0127,
+  "avg_cost_R": 0.0355,
+  "realized_payoff": 2.412,
+  "portfolio_max_drawdown_pct": 65.22,
+  "profit_factor": 1.018,
+  "median_stop_pct": 3.171,
+  "max_consecutive_losses": 26,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 1331,
+    "sum_R": -1398.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 178,
+    "sum_R": 109.9
+   },
+   "tp": {
+    "n": 442,
+    "sum_R": 1314.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0066
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   79,
+   60,
+   43,
+   83,
+   68,
+   74
+  ],
+  "fold_net_pct": [
+   10.8,
+   -10.29,
+   -0.33,
+   4.5,
+   0.66,
+   -9.4
+  ],
+  "fold_avg_R": [
+   0.2733,
+   -0.3429,
+   -0.0152,
+   0.1085,
+   0.0194,
+   -0.254
+  ],
+  "score": 0.01,
+  "sum_net_pct": -4.06,
+  "trades": 407,
+  "tp_rate": 0.1794,
+  "win_rate": 0.258,
+  "avg_R": -0.0199,
+  "avg_cost_R": 0.0255,
+  "realized_payoff": 2.785,
+  "portfolio_max_drawdown_pct": 23.54,
+  "profit_factor": 0.968,
+  "median_stop_pct": 6.766,
+  "max_consecutive_losses": 33,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 62,
+    "sum_R": -4.7
+   },
+   "forced_end": {
+    "n": 5,
+    "sum_R": -1.4
+   },
+   "stop": {
+    "n": 240,
+    "sum_R": -248.4
+   },
+   "timeout": {
+    "n": 27,
+    "sum_R": 29.3
+   },
+   "tp": {
+    "n": 73,
+    "sum_R": 217.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.01
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   136,
+   164,
+   149,
+   198,
+   190,
+   174
+  ],
+  "fold_net_pct": [
+   10.2,
+   -18.64,
+   1.91,
+   19.9,
+   -11.96,
+   -2.31
+  ],
+  "fold_avg_R": [
+   0.15,
+   -0.2273,
+   0.0256,
+   0.201,
+   -0.1259,
+   -0.0265
+  ],
+  "score": 0.01,
+  "sum_net_pct": -0.9,
+  "trades": 1011,
+  "tp_rate": 0.1978,
+  "win_rate": 0.2384,
+  "avg_R": -0.0018,
+  "avg_cost_R": 0.0443,
+  "realized_payoff": 3.186,
+  "portfolio_max_drawdown_pct": 33.19,
+  "profit_factor": 0.997,
+  "median_stop_pct": 4.214,
+  "max_consecutive_losses": 22,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 202,
+    "sum_R": -13.6
+   },
+   "forced_end": {
+    "n": 11,
+    "sum_R": 1.4
+   },
+   "stop": {
+    "n": 574,
+    "sum_R": -605.0
+   },
+   "timeout": {
+    "n": 24,
+    "sum_R": 22.3
+   },
+   "tp": {
+    "n": 200,
+    "sum_R": 593.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0001
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   258,
+   272,
+   157,
+   256,
+   252,
+   218
+  ],
+  "fold_net_pct": [
+   35.06,
+   0.15,
+   -21.12,
+   -0.06,
+   -12.35,
+   0.6
+  ],
+  "fold_avg_R": [
+   0.2718,
+   0.0011,
+   -0.269,
+   -0.0005,
+   -0.098,
+   0.0055
+  ],
+  "score": 0.001,
+  "sum_net_pct": 2.28,
+  "trades": 1413,
+  "tp_rate": 0.1932,
+  "win_rate": 0.2498,
+  "avg_R": 0.0032,
+  "avg_cost_R": 0.0368,
+  "realized_payoff": 3.018,
+  "portfolio_max_drawdown_pct": 56.64,
+  "profit_factor": 1.005,
+  "median_stop_pct": 3.228,
+  "max_consecutive_losses": 33,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 234,
+    "sum_R": -14.9
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": -0.1
+   },
+   "stop": {
+    "n": 815,
+    "sum_R": -854.6
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 88,
+    "sum_R": 64.1
+   },
+   "tp": {
+    "n": 273,
+    "sum_R": 811.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0086
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   94,
+   79,
+   104,
+   109,
+   84,
+   121
+  ],
+  "fold_net_pct": [
+   -0.54,
+   -12.05,
+   0.34,
+   11.59,
+   4.93,
+   -3.97
+  ],
+  "fold_avg_R": [
+   -0.0115,
+   -0.305,
+   0.0065,
+   0.2127,
+   0.1173,
+   -0.0657
+  ],
+  "score": -0.002,
+  "sum_net_pct": 0.3,
+  "trades": 591,
+  "tp_rate": 0.2098,
+  "win_rate": 0.2978,
+  "avg_R": 0.001,
+  "avg_cost_R": 0.0244,
+  "realized_payoff": 2.361,
+  "portfolio_max_drawdown_pct": 29.46,
+  "profit_factor": 1.001,
+  "median_stop_pct": 6.938,
+  "max_consecutive_losses": 37,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 8,
+    "sum_R": -1.4
+   },
+   "stop": {
+    "n": 394,
+    "sum_R": -408.6
+   },
+   "timeout": {
+    "n": 65,
+    "sum_R": 43.8
+   },
+   "tp": {
+    "n": 124,
+    "sum_R": 366.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": 0.0219
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   117,
+   151,
+   125,
+   164,
+   169,
+   161
+  ],
+  "fold_net_pct": [
+   5.43,
+   -25.08,
+   4.79,
+   27.37,
+   -6.94,
+   -9.81
+  ],
+  "fold_avg_R": [
+   0.0928,
+   -0.3322,
+   0.0767,
+   0.3337,
+   -0.0821,
+   -0.1219
+  ],
+  "score": -0.021,
+  "sum_net_pct": -4.24,
+  "trades": 887,
+  "tp_rate": 0.2356,
+  "win_rate": 0.2751,
+  "avg_R": -0.0096,
+  "avg_cost_R": 0.042,
+  "realized_payoff": 2.602,
+  "portfolio_max_drawdown_pct": 34.83,
+  "profit_factor": 0.987,
+  "median_stop_pct": 4.353,
+  "max_consecutive_losses": 29,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 11,
+    "sum_R": 2.0
+   },
+   "stop": {
+    "n": 629,
+    "sum_R": -663.4
+   },
+   "timeout": {
+    "n": 38,
+    "sum_R": 34.4
+   },
+   "tp": {
+    "n": 209,
+    "sum_R": 618.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0116
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   324,
+   329,
+   338,
+   379,
+   372,
+   350
+  ],
+  "fold_net_pct": [
+   39.6,
+   4.24,
+   -13.17,
+   -3.83,
+   -15.34,
+   13.23
+  ],
+  "fold_avg_R": [
+   0.2445,
+   0.0258,
+   -0.0779,
+   -0.0202,
+   -0.0824,
+   0.0756
+  ],
+  "score": -0.022,
+  "sum_net_pct": 24.73,
+  "trades": 2092,
+  "tp_rate": 0.1989,
+  "win_rate": 0.2495,
+  "avg_R": 0.0236,
+  "avg_cost_R": 0.0365,
+  "realized_payoff": 3.124,
+  "portfolio_max_drawdown_pct": 53.51,
+  "profit_factor": 1.039,
+  "median_stop_pct": 3.184,
+  "max_consecutive_losses": 39,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 359,
+    "sum_R": -21.3
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": -0.1
+   },
+   "stop": {
+    "n": 1193,
+    "sum_R": -1250.1
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 121,
+    "sum_R": 84.5
+   },
+   "tp": {
+    "n": 416,
+    "sum_R": 1237.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0022
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   153,
+   181,
+   186,
+   226,
+   213,
+   206
+  ],
+  "fold_net_pct": [
+   2.74,
+   -8.82,
+   -12.11,
+   22.3,
+   8.59,
+   -7.02
+  ],
+  "fold_avg_R": [
+   0.0359,
+   -0.0975,
+   -0.1302,
+   0.1973,
+   0.0806,
+   -0.0681
+  ],
+  "score": -0.024,
+  "sum_net_pct": 5.68,
+  "trades": 1165,
+  "tp_rate": 0.1983,
+  "win_rate": 0.2386,
+  "avg_R": 0.0097,
+  "avg_cost_R": 0.0263,
+  "realized_payoff": 3.243,
+  "portfolio_max_drawdown_pct": 28.81,
+  "profit_factor": 1.016,
+  "median_stop_pct": 4.335,
+  "max_consecutive_losses": 30,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 253,
+    "sum_R": -13.4
+   },
+   "forced_end": {
+    "n": 11,
+    "sum_R": 4.2
+   },
+   "stop": {
+    "n": 657,
+    "sum_R": -678.3
+   },
+   "timeout": {
+    "n": 13,
+    "sum_R": 10.9
+   },
+   "tp": {
+    "n": 231,
+    "sum_R": 687.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0054
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   445,
+   541,
+   556,
+   531,
+   562,
+   545
+  ],
+  "fold_net_pct": [
+   29.77,
+   -4.03,
+   -9.55,
+   0.63,
+   -21.5,
+   26.55
+  ],
+  "fold_avg_R": [
+   0.1338,
+   -0.0149,
+   -0.0343,
+   0.0024,
+   -0.0765,
+   0.0974
+  ],
+  "score": -0.047,
+  "sum_net_pct": 21.87,
+  "trades": 3180,
+  "tp_rate": 0.227,
+  "win_rate": 0.3066,
+  "avg_R": 0.0138,
+  "avg_cost_R": 0.0527,
+  "realized_payoff": 2.304,
+  "portfolio_max_drawdown_pct": 76.45,
+  "profit_factor": 1.019,
+  "median_stop_pct": 3.249,
+  "max_consecutive_losses": 39,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 15,
+    "sum_R": 7.4
+   },
+   "stop": {
+    "n": 2153,
+    "sum_R": -2297.6
+   },
+   "timeout": {
+    "n": 290,
+    "sum_R": 201.5
+   },
+   "tp": {
+    "n": 722,
+    "sum_R": 2132.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0174
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   88,
+   93,
+   75,
+   122,
+   101,
+   110
+  ],
+  "fold_net_pct": [
+   5.26,
+   -5.73,
+   -7.78,
+   4.84,
+   5.16,
+   -16.53
+  ],
+  "fold_avg_R": [
+   0.1195,
+   -0.1231,
+   -0.2074,
+   0.0793,
+   0.1022,
+   -0.3005
+  ],
+  "score": -0.047,
+  "sum_net_pct": -14.78,
+  "trades": 589,
+  "tp_rate": 0.2326,
+  "win_rate": 0.2581,
+  "avg_R": -0.0502,
+  "avg_cost_R": 0.0265,
+  "realized_payoff": 2.687,
+  "portfolio_max_drawdown_pct": 30.94,
+  "profit_factor": 0.935,
+  "median_stop_pct": 4.219,
+  "max_consecutive_losses": 30,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": 0.6
+   },
+   "stop": {
+    "n": 433,
+    "sum_R": -450.9
+   },
+   "timeout": {
+    "n": 15,
+    "sum_R": 14.7
+   },
+   "tp": {
+    "n": 137,
+    "sum_R": 406.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0353
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   151,
+   169,
+   161,
+   207,
+   181,
+   187
+  ],
+  "fold_net_pct": [
+   5.81,
+   -10.98,
+   -10.13,
+   15.12,
+   -0.09,
+   -2.72
+  ],
+  "fold_avg_R": [
+   0.0769,
+   -0.13,
+   -0.1258,
+   0.1461,
+   -0.001,
+   -0.0291
+  ],
+  "score": -0.06,
+  "sum_net_pct": -2.99,
+  "trades": 1056,
+  "tp_rate": 0.2027,
+  "win_rate": 0.2282,
+  "avg_R": -0.0057,
+  "avg_cost_R": 0.0381,
+  "realized_payoff": 3.351,
+  "portfolio_max_drawdown_pct": 33.98,
+  "profit_factor": 0.991,
+  "median_stop_pct": 4.509,
+  "max_consecutive_losses": 37,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 211,
+    "sum_R": -13.6
+   },
+   "forced_end": {
+    "n": 9,
+    "sum_R": 3.8
+   },
+   "stop": {
+    "n": 614,
+    "sum_R": -641.7
+   },
+   "timeout": {
+    "n": 8,
+    "sum_R": 11.7
+   },
+   "tp": {
+    "n": 214,
+    "sum_R": 633.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0082
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   94,
+   69,
+   85,
+   125,
+   95,
+   108
+  ],
+  "fold_net_pct": [
+   5.82,
+   -12.35,
+   -0.68,
+   11.47,
+   -0.73,
+   -10.13
+  ],
+  "fold_avg_R": [
+   0.1238,
+   -0.3579,
+   -0.016,
+   0.1836,
+   -0.0153,
+   -0.1876
+  ],
+  "score": -0.06,
+  "sum_net_pct": -6.6,
+  "trades": 576,
+  "tp_rate": 0.1806,
+  "win_rate": 0.2535,
+  "avg_R": -0.0229,
+  "avg_cost_R": 0.0253,
+  "realized_payoff": 2.839,
+  "portfolio_max_drawdown_pct": 30.06,
+  "profit_factor": 0.964,
+  "median_stop_pct": 6.671,
+  "max_consecutive_losses": 33,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 84,
+    "sum_R": -5.5
+   },
+   "forced_end": {
+    "n": 6,
+    "sum_R": -0.8
+   },
+   "stop": {
+    "n": 343,
+    "sum_R": -354.7
+   },
+   "timeout": {
+    "n": 39,
+    "sum_R": 38.8
+   },
+   "tp": {
+    "n": 104,
+    "sum_R": 309.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0067
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   481,
+   595,
+   601,
+   601,
+   607,
+   593
+  ],
+  "fold_net_pct": [
+   29.87,
+   -0.12,
+   -12.81,
+   -5.48,
+   -16.75,
+   31.77
+  ],
+  "fold_avg_R": [
+   0.1242,
+   -0.0004,
+   -0.0426,
+   -0.0182,
+   -0.0552,
+   0.1071
+  ],
+  "score": -0.094,
+  "sum_net_pct": 26.48,
+  "trades": 3478,
+  "tp_rate": 0.1981,
+  "win_rate": 0.2513,
+  "avg_R": 0.0152,
+  "avg_cost_R": 0.0537,
+  "realized_payoff": 3.053,
+  "portfolio_max_drawdown_pct": 81.24,
+  "profit_factor": 1.025,
+  "median_stop_pct": 3.256,
+  "max_consecutive_losses": 56,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 644,
+    "sum_R": -46.9
+   },
+   "forced_end": {
+    "n": 12,
+    "sum_R": 6.2
+   },
+   "stop": {
+    "n": 1953,
+    "sum_R": -2078.7
+   },
+   "timeout": {
+    "n": 180,
+    "sum_R": 136.7
+   },
+   "tp": {
+    "n": 689,
+    "sum_R": 2035.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.005
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   245,
+   255,
+   150,
+   237,
+   237,
+   203
+  ],
+  "fold_net_pct": [
+   39.31,
+   -1.35,
+   -18.54,
+   0.46,
+   -10.96,
+   -3.62
+  ],
+  "fold_avg_R": [
+   0.3209,
+   -0.0106,
+   -0.2473,
+   0.0039,
+   -0.0924,
+   -0.0357
+  ],
+  "score": -0.123,
+  "sum_net_pct": 5.3,
+  "trades": 1327,
+  "tp_rate": 0.2231,
+  "win_rate": 0.2984,
+  "avg_R": 0.008,
+  "avg_cost_R": 0.036,
+  "realized_payoff": 2.377,
+  "portfolio_max_drawdown_pct": 57.43,
+  "profit_factor": 1.011,
+  "median_stop_pct": 3.179,
+  "max_consecutive_losses": 31,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 901,
+    "sum_R": -948.1
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 126,
+    "sum_R": 80.6
+   },
+   "tp": {
+    "n": 296,
+    "sum_R": 878.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0131
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   115,
+   98,
+   110,
+   167,
+   132,
+   145
+  ],
+  "fold_net_pct": [
+   8.17,
+   -12.1,
+   -0.39,
+   21.51,
+   -8.51,
+   -4.95
+  ],
+  "fold_avg_R": [
+   0.1421,
+   -0.2469,
+   -0.0071,
+   0.2576,
+   -0.129,
+   -0.0683
+  ],
+  "score": -0.146,
+  "sum_net_pct": 3.73,
+  "trades": 767,
+  "tp_rate": 0.2047,
+  "win_rate": 0.2464,
+  "avg_R": 0.0097,
+  "avg_cost_R": 0.0436,
+  "realized_payoff": 3.106,
+  "portfolio_max_drawdown_pct": 30.37,
+  "profit_factor": 1.015,
+  "median_stop_pct": 4.324,
+  "max_consecutive_losses": 22,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 139,
+    "sum_R": -9.9
+   },
+   "forced_end": {
+    "n": 4,
+    "sum_R": -1.2
+   },
+   "stop": {
+    "n": 444,
+    "sum_R": -468.2
+   },
+   "timeout": {
+    "n": 23,
+    "sum_R": 21.6
+   },
+   "tp": {
+    "n": 157,
+    "sum_R": 465.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0157
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   130,
+   157,
+   165,
+   201,
+   188,
+   198
+  ],
+  "fold_net_pct": [
+   3.55,
+   -11.77,
+   -8.33,
+   23.87,
+   9.45,
+   -19.38
+  ],
+  "fold_avg_R": [
+   0.0546,
+   -0.1499,
+   -0.101,
+   0.2375,
+   0.1005,
+   -0.1957
+  ],
+  "score": -0.148,
+  "sum_net_pct": -2.61,
+  "trades": 1039,
+  "tp_rate": 0.2425,
+  "win_rate": 0.2685,
+  "avg_R": -0.005,
+  "avg_cost_R": 0.0253,
+  "realized_payoff": 2.706,
+  "portfolio_max_drawdown_pct": 37.21,
+  "profit_factor": 0.993,
+  "median_stop_pct": 4.341,
+  "max_consecutive_losses": 28,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 11,
+    "sum_R": 4.2
+   },
+   "stop": {
+    "n": 752,
+    "sum_R": -779.3
+   },
+   "timeout": {
+    "n": 24,
+    "sum_R": 20.8
+   },
+   "tp": {
+    "n": 252,
+    "sum_R": 749.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0249
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   102,
+   107,
+   83,
+   136,
+   115,
+   116
+  ],
+  "fold_net_pct": [
+   3.96,
+   -7.02,
+   -6.4,
+   8.9,
+   2.57,
+   -9.16
+  ],
+  "fold_avg_R": [
+   0.0777,
+   -0.1312,
+   -0.1542,
+   0.1309,
+   0.0446,
+   -0.1579
+  ],
+  "score": -0.154,
+  "sum_net_pct": -7.15,
+  "trades": 659,
+  "tp_rate": 0.1927,
+  "win_rate": 0.2261,
+  "avg_R": -0.0217,
+  "avg_cost_R": 0.0274,
+  "realized_payoff": 3.301,
+  "portfolio_max_drawdown_pct": 25.79,
+  "profit_factor": 0.964,
+  "median_stop_pct": 4.214,
+  "max_consecutive_losses": 21,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 143,
+    "sum_R": -8.8
+   },
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.5
+   },
+   "stop": {
+    "n": 378,
+    "sum_R": -391.3
+   },
+   "timeout": {
+    "n": 8,
+    "sum_R": 8.0
+   },
+   "tp": {
+    "n": 127,
+    "sum_R": 377.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0384
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   134,
+   166,
+   147,
+   188,
+   179,
+   175
+  ],
+  "fold_net_pct": [
+   12.9,
+   -17.7,
+   -0.29,
+   14.49,
+   -8.05,
+   -19.21
+  ],
+  "fold_avg_R": [
+   0.1925,
+   -0.2132,
+   -0.0039,
+   0.1542,
+   -0.0899,
+   -0.2196
+  ],
+  "score": -0.156,
+  "sum_net_pct": -17.86,
+  "trades": 989,
+  "tp_rate": 0.2326,
+  "win_rate": 0.2639,
+  "avg_R": -0.0361,
+  "avg_cost_R": 0.0307,
+  "realized_payoff": 2.657,
+  "portfolio_max_drawdown_pct": 48.26,
+  "profit_factor": 0.952,
+  "median_stop_pct": 3.889,
+  "max_consecutive_losses": 26,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 12,
+    "sum_R": 3.3
+   },
+   "stop": {
+    "n": 718,
+    "sum_R": -747.5
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.0
+   },
+   "timeout": {
+    "n": 28,
+    "sum_R": 25.3
+   },
+   "tp": {
+    "n": 230,
+    "sum_R": 684.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0073
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   133,
+   153,
+   139,
+   174,
+   161,
+   179
+  ],
+  "fold_net_pct": [
+   7.93,
+   -16.16,
+   -7.47,
+   18.15,
+   -0.18,
+   -9.07
+  ],
+  "fold_avg_R": [
+   0.1192,
+   -0.2112,
+   -0.1074,
+   0.2086,
+   -0.0022,
+   -0.1014
+  ],
+  "score": -0.157,
+  "sum_net_pct": -6.8,
+  "trades": 939,
+  "tp_rate": 0.246,
+  "win_rate": 0.2673,
+  "avg_R": -0.0145,
+  "avg_cost_R": 0.0371,
+  "realized_payoff": 2.689,
+  "portfolio_max_drawdown_pct": 39.88,
+  "profit_factor": 0.981,
+  "median_stop_pct": 4.511,
+  "max_consecutive_losses": 36,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 9,
+    "sum_R": 4.5
+   },
+   "stop": {
+    "n": 681,
+    "sum_R": -714.0
+   },
+   "timeout": {
+    "n": 18,
+    "sum_R": 13.1
+   },
+   "tp": {
+    "n": 231,
+    "sum_R": 682.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0091
+ },
+ {
+  "tf": "4h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   109,
+   96,
+   76,
+   116,
+   92,
+   112
+  ],
+  "fold_net_pct": [
+   9.39,
+   -9.09,
+   -4.78,
+   -3.36,
+   5.35,
+   -0.38
+  ],
+  "fold_avg_R": [
+   0.1722,
+   -0.1893,
+   -0.1258,
+   -0.0579,
+   0.1163,
+   -0.0068
+  ],
+  "score": -0.164,
+  "sum_net_pct": -2.87,
+  "trades": 601,
+  "tp_rate": 0.2512,
+  "win_rate": 0.2679,
+  "avg_R": -0.0095,
+  "avg_cost_R": 0.0388,
+  "realized_payoff": 2.699,
+  "portfolio_max_drawdown_pct": 30.82,
+  "profit_factor": 0.987,
+  "median_stop_pct": 4.332,
+  "max_consecutive_losses": 36,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.5
+   },
+   "stop": {
+    "n": 434,
+    "sum_R": -456.9
+   },
+   "timeout": {
+    "n": 13,
+    "sum_R": 5.5
+   },
+   "tp": {
+    "n": 151,
+    "sum_R": 445.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0152
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   657,
+   779,
+   754,
+   802,
+   792,
+   743
+  ],
+  "fold_net_pct": [
+   30.03,
+   -45.36,
+   -60.32,
+   7.28,
+   -33.52,
+   21.87
+  ],
+  "fold_avg_R": [
+   0.0914,
+   -0.1165,
+   -0.1584,
+   0.0182,
+   -0.0852,
+   0.0582
+  ],
+  "score": -0.166,
+  "sum_net_pct": -80.02,
+  "trades": 4527,
+  "tp_rate": 0.249,
+  "win_rate": 0.262,
+  "avg_R": -0.0353,
+  "avg_cost_R": 0.0545,
+  "realized_payoff": 2.691,
+  "portfolio_max_drawdown_pct": 179.11,
+  "profit_factor": 0.955,
+  "median_stop_pct": 2.094,
+  "max_consecutive_losses": 44,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 9,
+    "sum_R": 5.3
+   },
+   "stop": {
+    "n": 3325,
+    "sum_R": -3559.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 65,
+    "sum_R": 47.2
+   },
+   "tp": {
+    "n": 1127,
+    "sum_R": 3348.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0387
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   99,
+   89,
+   96,
+   143,
+   117,
+   132
+  ],
+  "fold_net_pct": [
+   4.85,
+   -14.74,
+   -0.36,
+   20.23,
+   -5.38,
+   -7.46
+  ],
+  "fold_avg_R": [
+   0.098,
+   -0.3312,
+   -0.0076,
+   0.2829,
+   -0.092,
+   -0.113
+  ],
+  "score": -0.174,
+  "sum_net_pct": -2.86,
+  "trades": 676,
+  "tp_rate": 0.2352,
+  "win_rate": 0.2751,
+  "avg_R": -0.0085,
+  "avg_cost_R": 0.0419,
+  "realized_payoff": 2.605,
+  "portfolio_max_drawdown_pct": 31.26,
+  "profit_factor": 0.989,
+  "median_stop_pct": 4.448,
+  "max_consecutive_losses": 24,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.7
+   },
+   "stop": {
+    "n": 479,
+    "sum_R": -505.8
+   },
+   "timeout": {
+    "n": 34,
+    "sum_R": 30.7
+   },
+   "tp": {
+    "n": 159,
+    "sum_R": 470.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0282
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   128,
+   123,
+   156,
+   192,
+   164,
+   171
+  ],
+  "fold_net_pct": [
+   -2.37,
+   -8.2,
+   -15.96,
+   15.35,
+   4.05,
+   -6.14
+  ],
+  "fold_avg_R": [
+   -0.0371,
+   -0.1333,
+   -0.2046,
+   0.1599,
+   0.0494,
+   -0.0718
+  ],
+  "score": -0.192,
+  "sum_net_pct": -13.27,
+  "trades": 934,
+  "tp_rate": 0.1906,
+  "win_rate": 0.2227,
+  "avg_R": -0.0284,
+  "avg_cost_R": 0.0268,
+  "realized_payoff": 3.328,
+  "portfolio_max_drawdown_pct": 33.03,
+  "profit_factor": 0.953,
+  "median_stop_pct": 4.244,
+  "max_consecutive_losses": 25,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 202,
+    "sum_R": -11.8
+   },
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.0
+   },
+   "stop": {
+    "n": 537,
+    "sum_R": -555.2
+   },
+   "timeout": {
+    "n": 13,
+    "sum_R": 10.9
+   },
+   "tp": {
+    "n": 178,
+    "sum_R": 529.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0353
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   388,
+   463,
+   468,
+   462,
+   493,
+   458
+  ],
+  "fold_net_pct": [
+   44.38,
+   -19.76,
+   0.03,
+   -17.64,
+   -30.17,
+   4.59
+  ],
+  "fold_avg_R": [
+   0.2288,
+   -0.0853,
+   0.0001,
+   -0.0764,
+   -0.1224,
+   0.0201
+  ],
+  "score": -0.196,
+  "sum_net_pct": -18.57,
+  "trades": 2732,
+  "tp_rate": 0.224,
+  "win_rate": 0.2928,
+  "avg_R": -0.0136,
+  "avg_cost_R": 0.0533,
+  "realized_payoff": 2.371,
+  "portfolio_max_drawdown_pct": 118.72,
+  "profit_factor": 0.982,
+  "median_stop_pct": 3.176,
+  "max_consecutive_losses": 46,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 15,
+    "sum_R": 6.2
+   },
+   "stop": {
+    "n": 1872,
+    "sum_R": -1996.6
+   },
+   "timeout": {
+    "n": 233,
+    "sum_R": 144.1
+   },
+   "tp": {
+    "n": 612,
+    "sum_R": 1809.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.019
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   720,
+   852,
+   876,
+   897,
+   878,
+   835
+  ],
+  "fold_net_pct": [
+   29.05,
+   -28.63,
+   -54.5,
+   0.44,
+   -20.49,
+   9.46
+  ],
+  "fold_avg_R": [
+   0.0807,
+   -0.0672,
+   -0.123,
+   0.0019,
+   -0.0472,
+   0.0223
+  ],
+  "score": -0.196,
+  "sum_net_pct": -64.67,
+  "trades": 5058,
+  "tp_rate": 0.2086,
+  "win_rate": 0.2198,
+  "avg_R": -0.0253,
+  "avg_cost_R": 0.0568,
+  "realized_payoff": 3.411,
+  "portfolio_max_drawdown_pct": 150.58,
+  "profit_factor": 0.961,
+  "median_stop_pct": 2.081,
+  "max_consecutive_losses": 50,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 940,
+    "sum_R": -71.2
+   },
+   "forced_end": {
+    "n": 9,
+    "sum_R": 3.0
+   },
+   "stop": {
+    "n": 3016,
+    "sum_R": -3223.7
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.1
+   },
+   "timeout": {
+    "n": 36,
+    "sum_R": 30.1
+   },
+   "tp": {
+    "n": 1055,
+    "sum_R": 3135.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0401
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   315,
+   342,
+   356,
+   403,
+   379,
+   370
+  ],
+  "fold_net_pct": [
+   30.44,
+   -3.03,
+   -21.67,
+   -11.68,
+   -9.49,
+   7.3
+  ],
+  "fold_avg_R": [
+   0.1933,
+   -0.0177,
+   -0.1217,
+   -0.058,
+   -0.0501,
+   0.0395
+  ],
+  "score": -0.208,
+  "sum_net_pct": -8.13,
+  "trades": 2165,
+  "tp_rate": 0.1963,
+  "win_rate": 0.243,
+  "avg_R": -0.0075,
+  "avg_cost_R": 0.0532,
+  "realized_payoff": 3.079,
+  "portfolio_max_drawdown_pct": 67.41,
+  "profit_factor": 0.988,
+  "median_stop_pct": 3.256,
+  "max_consecutive_losses": 40,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 376,
+    "sum_R": -28.5
+   },
+   "forced_end": {
+    "n": 1,
+    "sum_R": -0.6
+   },
+   "stop": {
+    "n": 1245,
+    "sum_R": -1325.7
+   },
+   "timeout": {
+    "n": 118,
+    "sum_R": 84.0
+   },
+   "tp": {
+    "n": 425,
+    "sum_R": 1254.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0236
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   348,
+   381,
+   206,
+   363,
+   339,
+   288
+  ],
+  "fold_net_pct": [
+   34.76,
+   -42.98,
+   -31.92,
+   7.98,
+   -29.8,
+   5.99
+  ],
+  "fold_avg_R": [
+   0.1998,
+   -0.2256,
+   -0.3099,
+   0.0426,
+   -0.1765,
+   0.0416
+  ],
+  "score": -0.22,
+  "sum_net_pct": -55.97,
+  "trades": 1925,
+  "tp_rate": 0.2447,
+  "win_rate": 0.2587,
+  "avg_R": -0.0585,
+  "avg_cost_R": 0.0546,
+  "realized_payoff": 2.654,
+  "portfolio_max_drawdown_pct": 125.23,
+  "profit_factor": 0.927,
+  "median_stop_pct": 2.119,
+  "max_consecutive_losses": 41,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.8
+   },
+   "stop": {
+    "n": 1419,
+    "sum_R": -1524.4
+   },
+   "timeout": {
+    "n": 33,
+    "sum_R": 15.0
+   },
+   "tp": {
+    "n": 471,
+    "sum_R": 1395.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0505
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   110,
+   104,
+   142,
+   173,
+   142,
+   162
+  ],
+  "fold_net_pct": [
+   -0.11,
+   -6.74,
+   -14.7,
+   11.35,
+   6.35,
+   -16.49
+  ],
+  "fold_avg_R": [
+   -0.0019,
+   -0.1297,
+   -0.207,
+   0.1313,
+   0.0894,
+   -0.2036
+  ],
+  "score": -0.228,
+  "sum_net_pct": -20.34,
+  "trades": 833,
+  "tp_rate": 0.2341,
+  "win_rate": 0.2557,
+  "avg_R": -0.0488,
+  "avg_cost_R": 0.0259,
+  "realized_payoff": 2.725,
+  "portfolio_max_drawdown_pct": 40.07,
+  "profit_factor": 0.936,
+  "median_stop_pct": 4.248,
+  "max_consecutive_losses": 28,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.0
+   },
+   "stop": {
+    "n": 613,
+    "sum_R": -637.1
+   },
+   "timeout": {
+    "n": 21,
+    "sum_R": 17.8
+   },
+   "tp": {
+    "n": 195,
+    "sum_R": 578.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0393
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   411,
+   494,
+   504,
+   506,
+   531,
+   503
+  ],
+  "fold_net_pct": [
+   41.32,
+   -15.62,
+   -8.24,
+   -15.77,
+   -18.08,
+   12.64
+  ],
+  "fold_avg_R": [
+   0.2011,
+   -0.0632,
+   -0.0327,
+   -0.0623,
+   -0.0681,
+   0.0503
+  ],
+  "score": -0.252,
+  "sum_net_pct": -3.75,
+  "trades": 2949,
+  "tp_rate": 0.1933,
+  "win_rate": 0.2414,
+  "avg_R": -0.0025,
+  "avg_cost_R": 0.0543,
+  "realized_payoff": 3.129,
+  "portfolio_max_drawdown_pct": 97.26,
+  "profit_factor": 0.996,
+  "median_stop_pct": 3.197,
+  "max_consecutive_losses": 49,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 562,
+    "sum_R": -41.0
+   },
+   "forced_end": {
+    "n": 11,
+    "sum_R": 7.0
+   },
+   "stop": {
+    "n": 1665,
+    "sum_R": -1771.8
+   },
+   "timeout": {
+    "n": 141,
+    "sum_R": 112.8
+   },
+   "tp": {
+    "n": 570,
+    "sum_R": 1685.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0194
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   129,
+   110,
+   124,
+   180,
+   130,
+   159
+  ],
+  "fold_net_pct": [
+   2.72,
+   -14.56,
+   -12.55,
+   12.78,
+   -4.09,
+   -5.86
+  ],
+  "fold_avg_R": [
+   0.0422,
+   -0.2648,
+   -0.2024,
+   0.142,
+   -0.0629,
+   -0.0737
+  ],
+  "score": -0.26,
+  "sum_net_pct": -21.56,
+  "trades": 832,
+  "tp_rate": 0.1947,
+  "win_rate": 0.2103,
+  "avg_R": -0.0518,
+  "avg_cost_R": 0.0389,
+  "realized_payoff": 3.45,
+  "portfolio_max_drawdown_pct": 48.32,
+  "profit_factor": 0.919,
+  "median_stop_pct": 4.391,
+  "max_consecutive_losses": 35,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 166,
+    "sum_R": -11.3
+   },
+   "forced_end": {
+    "n": 3,
+    "sum_R": -0.2
+   },
+   "stop": {
+    "n": 496,
+    "sum_R": -519.5
+   },
+   "timeout": {
+    "n": 5,
+    "sum_R": 8.3
+   },
+   "tp": {
+    "n": 162,
+    "sum_R": 479.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0256
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   291,
+   315,
+   329,
+   357,
+   357,
+   345
+  ],
+  "fold_net_pct": [
+   28.79,
+   -3.49,
+   -23.95,
+   -10.23,
+   -17.2,
+   4.96
+  ],
+  "fold_avg_R": [
+   0.1979,
+   -0.0222,
+   -0.1456,
+   -0.0573,
+   -0.0963,
+   0.0288
+  ],
+  "score": -0.27,
+  "sum_net_pct": -21.12,
+  "trades": 1994,
+  "tp_rate": 0.2212,
+  "win_rate": 0.2939,
+  "avg_R": -0.0212,
+  "avg_cost_R": 0.0523,
+  "realized_payoff": 2.334,
+  "portfolio_max_drawdown_pct": 80.43,
+  "profit_factor": 0.971,
+  "median_stop_pct": 3.255,
+  "max_consecutive_losses": 28,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.0
+   },
+   "stop": {
+    "n": 1373,
+    "sum_R": -1466.6
+   },
+   "timeout": {
+    "n": 177,
+    "sum_R": 123.1
+   },
+   "tp": {
+    "n": 441,
+    "sum_R": 1301.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0243
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   98,
+   84,
+   61,
+   122,
+   102,
+   110
+  ],
+  "fold_net_pct": [
+   11.02,
+   -9.82,
+   -0.51,
+   13.92,
+   -9.03,
+   -4.77
+  ],
+  "fold_avg_R": [
+   0.225,
+   -0.2339,
+   -0.0168,
+   0.2282,
+   -0.177,
+   -0.0868
+  ],
+  "score": -0.273,
+  "sum_net_pct": 0.81,
+  "trades": 577,
+  "tp_rate": 0.2028,
+  "win_rate": 0.2392,
+  "avg_R": 0.0028,
+  "avg_cost_R": 0.0454,
+  "realized_payoff": 3.195,
+  "portfolio_max_drawdown_pct": 23.25,
+  "profit_factor": 1.004,
+  "median_stop_pct": 4.143,
+  "max_consecutive_losses": 21,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 105,
+    "sum_R": -8.4
+   },
+   "forced_end": {
+    "n": 4,
+    "sum_R": -1.2
+   },
+   "stop": {
+    "n": 333,
+    "sum_R": -351.9
+   },
+   "timeout": {
+    "n": 18,
+    "sum_R": 17.0
+   },
+   "tp": {
+    "n": 117,
+    "sum_R": 346.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0219
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   258,
+   292,
+   173,
+   270,
+   265,
+   236
+  ],
+  "fold_net_pct": [
+   26.52,
+   -12.59,
+   -22.11,
+   3.71,
+   -13.5,
+   -1.44
+  ],
+  "fold_avg_R": [
+   0.2056,
+   -0.0862,
+   -0.2556,
+   0.0275,
+   -0.1019,
+   -0.0122
+  ],
+  "score": -0.279,
+  "sum_net_pct": -19.41,
+  "trades": 1494,
+  "tp_rate": 0.1914,
+  "win_rate": 0.241,
+  "avg_R": -0.026,
+  "avg_cost_R": 0.0537,
+  "realized_payoff": 3.021,
+  "portfolio_max_drawdown_pct": 62.15,
+  "profit_factor": 0.959,
+  "median_stop_pct": 3.281,
+  "max_consecutive_losses": 36,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 256,
+    "sum_R": -21.1
+   },
+   "forced_end": {
+    "n": 1,
+    "sum_R": -0.6
+   },
+   "stop": {
+    "n": 866,
+    "sum_R": -923.0
+   },
+   "timeout": {
+    "n": 85,
+    "sum_R": 63.1
+   },
+   "tp": {
+    "n": 286,
+    "sum_R": 842.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0164
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   114,
+   98,
+   109,
+   153,
+   114,
+   149
+  ],
+  "fold_net_pct": [
+   5.79,
+   -17.89,
+   -10.68,
+   11.36,
+   -4.04,
+   -9.66
+  ],
+  "fold_avg_R": [
+   0.1015,
+   -0.365,
+   -0.196,
+   0.1485,
+   -0.0708,
+   -0.1297
+  ],
+  "score": -0.283,
+  "sum_net_pct": -25.12,
+  "trades": 737,
+  "tp_rate": 0.2374,
+  "win_rate": 0.2497,
+  "avg_R": -0.0682,
+  "avg_cost_R": 0.0381,
+  "realized_payoff": 2.744,
+  "portfolio_max_drawdown_pct": 55.14,
+  "profit_factor": 0.913,
+  "median_stop_pct": 4.378,
+  "max_consecutive_losses": 31,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.6
+   },
+   "stop": {
+    "n": 547,
+    "sum_R": -575.3
+   },
+   "timeout": {
+    "n": 12,
+    "sum_R": 7.6
+   },
+   "tp": {
+    "n": 175,
+    "sum_R": 516.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0407
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   147,
+   185,
+   164,
+   213,
+   204,
+   191
+  ],
+  "fold_net_pct": [
+   9.46,
+   -7.9,
+   -3.77,
+   19.67,
+   -8.61,
+   -10.29
+  ],
+  "fold_avg_R": [
+   0.1287,
+   -0.0854,
+   -0.0459,
+   0.1847,
+   -0.0845,
+   -0.1078
+  ],
+  "score": -0.291,
+  "sum_net_pct": -1.44,
+  "trades": 1104,
+  "tp_rate": 0.1966,
+  "win_rate": 0.2373,
+  "avg_R": -0.0026,
+  "avg_cost_R": 0.0324,
+  "realized_payoff": 3.2,
+  "portfolio_max_drawdown_pct": 43.93,
+  "profit_factor": 0.996,
+  "median_stop_pct": 3.769,
+  "max_consecutive_losses": 39,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 225,
+    "sum_R": -11.1
+   },
+   "forced_end": {
+    "n": 11,
+    "sum_R": 3.7
+   },
+   "stop": {
+    "n": 633,
+    "sum_R": -659.1
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.0
+   },
+   "timeout": {
+    "n": 17,
+    "sum_R": 18.6
+   },
+   "tp": {
+    "n": 217,
+    "sum_R": 646.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0185
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   97,
+   81,
+   62,
+   110,
+   86,
+   101
+  ],
+  "fold_net_pct": [
+   8.99,
+   -13.08,
+   -7.55,
+   1.87,
+   -1.7,
+   -6.58
+  ],
+  "fold_avg_R": [
+   0.1853,
+   -0.3229,
+   -0.2436,
+   0.034,
+   -0.0396,
+   -0.1303
+  ],
+  "score": -0.295,
+  "sum_net_pct": -18.05,
+  "trades": 537,
+  "tp_rate": 0.2365,
+  "win_rate": 0.2514,
+  "avg_R": -0.0672,
+  "avg_cost_R": 0.039,
+  "realized_payoff": 2.721,
+  "portfolio_max_drawdown_pct": 41.46,
+  "profit_factor": 0.914,
+  "median_stop_pct": 4.265,
+  "max_consecutive_losses": 34,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": 0.2
+   },
+   "stop": {
+    "n": 395,
+    "sum_R": -416.9
+   },
+   "timeout": {
+    "n": 11,
+    "sum_R": 5.6
+   },
+   "tp": {
+    "n": 127,
+    "sum_R": 374.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0447
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   226,
+   256,
+   140,
+   244,
+   227,
+   210
+  ],
+  "fold_net_pct": [
+   31.38,
+   -11.77,
+   -20.01,
+   0.89,
+   -12.68,
+   -4.31
+  ],
+  "fold_avg_R": [
+   0.2777,
+   -0.0919,
+   -0.2859,
+   0.0073,
+   -0.1117,
+   -0.0411
+  ],
+  "score": -0.305,
+  "sum_net_pct": -16.5,
+  "trades": 1303,
+  "tp_rate": 0.1911,
+  "win_rate": 0.2379,
+  "avg_R": -0.0253,
+  "avg_cost_R": 0.0539,
+  "realized_payoff": 3.074,
+  "portfolio_max_drawdown_pct": 66.7,
+  "profit_factor": 0.96,
+  "median_stop_pct": 3.243,
+  "max_consecutive_losses": 28,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 235,
+    "sum_R": -19.4
+   },
+   "stop": {
+    "n": 748,
+    "sum_R": -797.3
+   },
+   "timeout": {
+    "n": 71,
+    "sum_R": 49.7
+   },
+   "tp": {
+    "n": 249,
+    "sum_R": 734.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0277
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   381,
+   410,
+   231,
+   412,
+   381,
+   318
+  ],
+  "fold_net_pct": [
+   34.32,
+   -34.4,
+   -29.77,
+   0.09,
+   -29.07,
+   7.24
+  ],
+  "fold_avg_R": [
+   0.1801,
+   -0.1678,
+   -0.2578,
+   0.0007,
+   -0.1532,
+   0.0455
+  ],
+  "score": -0.307,
+  "sum_net_pct": -51.59,
+  "trades": 2133,
+  "tp_rate": 0.2058,
+  "win_rate": 0.2152,
+  "avg_R": -0.0484,
+  "avg_cost_R": 0.0567,
+  "realized_payoff": 3.381,
+  "portfolio_max_drawdown_pct": 116.13,
+  "profit_factor": 0.927,
+  "median_stop_pct": 2.113,
+  "max_consecutive_losses": 45,
+  "coins_positive": 7,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 380,
+    "sum_R": -32.2
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": -0.1
+   },
+   "stop": {
+    "n": 1291,
+    "sum_R": -1382.5
+   },
+   "timeout": {
+    "n": 21,
+    "sum_R": 9.2
+   },
+   "tp": {
+    "n": 439,
+    "sum_R": 1302.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.054
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   111,
+   92,
+   73,
+   127,
+   96,
+   109
+  ],
+  "fold_net_pct": [
+   5.6,
+   -12.24,
+   -8.42,
+   4.98,
+   -3.08,
+   -4.76
+  ],
+  "fold_avg_R": [
+   0.1009,
+   -0.2662,
+   -0.2306,
+   0.0784,
+   -0.0641,
+   -0.0873
+  ],
+  "score": -0.313,
+  "sum_net_pct": -17.92,
+  "trades": 608,
+  "tp_rate": 0.1941,
+  "win_rate": 0.2122,
+  "avg_R": -0.0589,
+  "avg_cost_R": 0.0398,
+  "realized_payoff": 3.371,
+  "portfolio_max_drawdown_pct": 37.25,
+  "profit_factor": 0.908,
+  "median_stop_pct": 4.306,
+  "max_consecutive_losses": 34,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 122,
+    "sum_R": -8.7
+   },
+   "forced_end": {
+    "n": 3,
+    "sum_R": -0.2
+   },
+   "stop": {
+    "n": 362,
+    "sum_R": -379.9
+   },
+   "timeout": {
+    "n": 3,
+    "sum_R": 4.1
+   },
+   "tp": {
+    "n": 118,
+    "sum_R": 348.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0208
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   238,
+   265,
+   162,
+   239,
+   252,
+   217
+  ],
+  "fold_net_pct": [
+   24.24,
+   -11.07,
+   -21.38,
+   2.87,
+   -19.48,
+   -3.3
+  ],
+  "fold_avg_R": [
+   0.2037,
+   -0.0835,
+   -0.264,
+   0.024,
+   -0.1546,
+   -0.0304
+  ],
+  "score": -0.322,
+  "sum_net_pct": -28.12,
+  "trades": 1373,
+  "tp_rate": 0.217,
+  "win_rate": 0.2899,
+  "avg_R": -0.041,
+  "avg_cost_R": 0.0529,
+  "realized_payoff": 2.316,
+  "portfolio_max_drawdown_pct": 68.02,
+  "profit_factor": 0.945,
+  "median_stop_pct": 3.291,
+  "max_consecutive_losses": 28,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.0
+   },
+   "stop": {
+    "n": 954,
+    "sum_R": -1020.9
+   },
+   "timeout": {
+    "n": 118,
+    "sum_R": 87.2
+   },
+   "tp": {
+    "n": 298,
+    "sum_R": 877.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0253
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   98,
+   89,
+   72,
+   133,
+   106,
+   108
+  ],
+  "fold_net_pct": [
+   6.17,
+   -6.39,
+   -2.69,
+   -2.03,
+   -3.85,
+   -13.1
+  ],
+  "fold_avg_R": [
+   0.126,
+   -0.1436,
+   -0.0746,
+   -0.0305,
+   -0.0727,
+   -0.2426
+  ],
+  "score": -0.344,
+  "sum_net_pct": -21.89,
+  "trades": 606,
+  "tp_rate": 0.1766,
+  "win_rate": 0.2129,
+  "avg_R": -0.0722,
+  "avg_cost_R": 0.0341,
+  "realized_payoff": 3.272,
+  "portfolio_max_drawdown_pct": 35.02,
+  "profit_factor": 0.885,
+  "median_stop_pct": 3.555,
+  "max_consecutive_losses": 32,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 129,
+    "sum_R": -7.2
+   },
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 355,
+    "sum_R": -371.6
+   },
+   "timeout": {
+    "n": 12,
+    "sum_R": 15.9
+   },
+   "tp": {
+    "n": 107,
+    "sum_R": 318.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0122
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   321,
+   342,
+   182,
+   328,
+   295,
+   294
+  ],
+  "fold_net_pct": [
+   40.45,
+   -30.36,
+   -30.8,
+   -3.78,
+   -15.47,
+   -4.4
+  ],
+  "fold_avg_R": [
+   0.2521,
+   -0.1775,
+   -0.3385,
+   -0.0257,
+   -0.1049,
+   -0.0301
+  ],
+  "score": -0.348,
+  "sum_net_pct": -44.36,
+  "trades": 1762,
+  "tp_rate": 0.252,
+  "win_rate": 0.2684,
+  "avg_R": -0.0509,
+  "avg_cost_R": 0.0801,
+  "realized_payoff": 2.552,
+  "portfolio_max_drawdown_pct": 107.86,
+  "profit_factor": 0.937,
+  "median_stop_pct": 2.138,
+  "max_consecutive_losses": 45,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.7
+   },
+   "stop": {
+    "n": 1283,
+    "sum_R": -1409.8
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 31,
+    "sum_R": 18.4
+   },
+   "tp": {
+    "n": 444,
+    "sum_R": 1303.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.059
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   438,
+   454,
+   459,
+   539,
+   494,
+   478
+  ],
+  "fold_net_pct": [
+   29.74,
+   -46.41,
+   -43.45,
+   -1.67,
+   -35.34,
+   10.74
+  ],
+  "fold_avg_R": [
+   0.1358,
+   -0.2044,
+   -0.1893,
+   -0.0071,
+   -0.1435,
+   0.0449
+  ],
+  "score": -0.351,
+  "sum_net_pct": -86.39,
+  "trades": 2862,
+  "tp_rate": 0.2435,
+  "win_rate": 0.2565,
+  "avg_R": -0.0606,
+  "avg_cost_R": 0.0538,
+  "realized_payoff": 2.678,
+  "portfolio_max_drawdown_pct": 163.47,
+  "profit_factor": 0.924,
+  "median_stop_pct": 2.116,
+  "max_consecutive_losses": 42,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.8
+   },
+   "stop": {
+    "n": 2118,
+    "sum_R": -2269.6
+   },
+   "timeout": {
+    "n": 45,
+    "sum_R": 27.6
+   },
+   "tp": {
+    "n": 697,
+    "sum_R": 2067.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0568
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   113,
+   94,
+   121,
+   157,
+   135,
+   144
+  ],
+  "fold_net_pct": [
+   7.46,
+   -12.59,
+   -5.82,
+   6.7,
+   -6.64,
+   -18.59
+  ],
+  "fold_avg_R": [
+   0.1321,
+   -0.2679,
+   -0.0962,
+   0.0853,
+   -0.0984,
+   -0.2581
+  ],
+  "score": -0.36,
+  "sum_net_pct": -29.48,
+  "trades": 764,
+  "tp_rate": 0.2225,
+  "win_rate": 0.2526,
+  "avg_R": -0.0772,
+  "avg_cost_R": 0.0304,
+  "realized_payoff": 2.663,
+  "portfolio_max_drawdown_pct": 50.24,
+  "profit_factor": 0.9,
+  "median_stop_pct": 3.976,
+  "max_consecutive_losses": 24,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.1
+   },
+   "stop": {
+    "n": 564,
+    "sum_R": -588.1
+   },
+   "timeout": {
+    "n": 26,
+    "sum_R": 23.5
+   },
+   "tp": {
+    "n": 170,
+    "sum_R": 505.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0425
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   588,
+   687,
+   670,
+   716,
+   701,
+   684
+  ],
+  "fold_net_pct": [
+   45.64,
+   -44.36,
+   -55.89,
+   -21.66,
+   -14.37,
+   9.79
+  ],
+  "fold_avg_R": [
+   0.1552,
+   -0.1291,
+   -0.1669,
+   -0.0613,
+   -0.041,
+   0.0281
+  ],
+  "score": -0.361,
+  "sum_net_pct": -80.85,
+  "trades": 4046,
+  "tp_rate": 0.2526,
+  "win_rate": 0.2687,
+  "avg_R": -0.0402,
+  "avg_cost_R": 0.0806,
+  "realized_payoff": 2.585,
+  "portfolio_max_drawdown_pct": 182.18,
+  "profit_factor": 0.95,
+  "median_stop_pct": 2.117,
+  "max_consecutive_losses": 40,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 11,
+    "sum_R": 7.1
+   },
+   "stop": {
+    "n": 2943,
+    "sum_R": -3226.5
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 68,
+    "sum_R": 51.9
+   },
+   "tp": {
+    "n": 1022,
+    "sum_R": 3007.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.041
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   269,
+   284,
+   290,
+   320,
+   313,
+   308
+  ],
+  "fold_net_pct": [
+   36.13,
+   -11.44,
+   -22.3,
+   -9.83,
+   -25.28,
+   -6.68
+  ],
+  "fold_avg_R": [
+   0.2686,
+   -0.0806,
+   -0.1538,
+   -0.0614,
+   -0.1615,
+   -0.0433
+  ],
+  "score": -0.371,
+  "sum_net_pct": -39.4,
+  "trades": 1784,
+  "tp_rate": 0.2197,
+  "win_rate": 0.2825,
+  "avg_R": -0.0442,
+  "avg_cost_R": 0.0524,
+  "realized_payoff": 2.39,
+  "portfolio_max_drawdown_pct": 108.55,
+  "profit_factor": 0.941,
+  "median_stop_pct": 3.196,
+  "max_consecutive_losses": 31,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.8
+   },
+   "stop": {
+    "n": 1238,
+    "sum_R": -1321.9
+   },
+   "timeout": {
+    "n": 150,
+    "sum_R": 86.6
+   },
+   "tp": {
+    "n": 392,
+    "sum_R": 1157.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0309
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   649,
+   776,
+   771,
+   796,
+   805,
+   744
+  ],
+  "fold_net_pct": [
+   27.55,
+   -45.62,
+   -14.05,
+   -30.51,
+   -21.39,
+   4.37
+  ],
+  "fold_avg_R": [
+   0.0849,
+   -0.1178,
+   -0.04,
+   -0.0713,
+   -0.0545,
+   0.0108
+  ],
+  "score": -0.377,
+  "sum_net_pct": -79.65,
+  "trades": 4541,
+  "tp_rate": 0.2055,
+  "win_rate": 0.224,
+  "avg_R": -0.0352,
+  "avg_cost_R": 0.0723,
+  "realized_payoff": 3.28,
+  "portfolio_max_drawdown_pct": 152.07,
+  "profit_factor": 0.946,
+  "median_stop_pct": 1.732,
+  "max_consecutive_losses": 56,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 851,
+    "sum_R": -77.5
+   },
+   "forced_end": {
+    "n": 6,
+    "sum_R": 3.5
+   },
+   "stop": {
+    "n": 2672,
+    "sum_R": -2907.8
+   },
+   "stop_gap": {
+    "n": 3,
+    "sum_R": -3.4
+   },
+   "timeout": {
+    "n": 76,
+    "sum_R": 57.0
+   },
+   "tp": {
+    "n": 933,
+    "sum_R": 2768.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0487
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   333,
+   372,
+   207,
+   348,
+   345,
+   300
+  ],
+  "fold_net_pct": [
+   19.2,
+   -41.6,
+   -5.27,
+   -9.74,
+   -20.26,
+   0.95
+  ],
+  "fold_avg_R": [
+   0.1153,
+   -0.2241,
+   -0.0474,
+   -0.0447,
+   -0.1192,
+   0.0057
+  ],
+  "score": -0.387,
+  "sum_net_pct": -56.72,
+  "trades": 1905,
+  "tp_rate": 0.1995,
+  "win_rate": 0.221,
+  "avg_R": -0.0576,
+  "avg_cost_R": 0.0735,
+  "realized_payoff": 3.22,
+  "portfolio_max_drawdown_pct": 99.27,
+  "profit_factor": 0.91,
+  "median_stop_pct": 1.689,
+  "max_consecutive_losses": 47,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 348,
+    "sum_R": -35.2
+   },
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 1130,
+    "sum_R": -1232.5
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.2
+   },
+   "timeout": {
+    "n": 45,
+    "sum_R": 33.4
+   },
+   "tp": {
+    "n": 380,
+    "sum_R": 1125.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0573
+ },
+ {
+  "tf": "4h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   84,
+   77,
+   56,
+   104,
+   90,
+   98
+  ],
+  "fold_net_pct": [
+   9.05,
+   -11.01,
+   -2.35,
+   10.72,
+   -6.2,
+   -6.28
+  ],
+  "fold_avg_R": [
+   0.2155,
+   -0.2859,
+   -0.0838,
+   0.2062,
+   -0.1377,
+   -0.1281
+  ],
+  "score": -0.389,
+  "sum_net_pct": -6.07,
+  "trades": 509,
+  "tp_rate": 0.2318,
+  "win_rate": 0.2692,
+  "avg_R": -0.0238,
+  "avg_cost_R": 0.0438,
+  "realized_payoff": 2.63,
+  "portfolio_max_drawdown_pct": 25.2,
+  "profit_factor": 0.969,
+  "median_stop_pct": 4.214,
+  "max_consecutive_losses": 29,
+  "coins_positive": 8,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 5,
+    "sum_R": -0.9
+   },
+   "stop": {
+    "n": 361,
+    "sum_R": -382.6
+   },
+   "timeout": {
+    "n": 25,
+    "sum_R": 23.4
+   },
+   "tp": {
+    "n": 118,
+    "sum_R": 348.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0244
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   652,
+   773,
+   772,
+   806,
+   786,
+   778
+  ],
+  "fold_net_pct": [
+   36.91,
+   -47.08,
+   -51.68,
+   -35.41,
+   -8.74,
+   3.81
+  ],
+  "fold_avg_R": [
+   0.1132,
+   -0.1218,
+   -0.1339,
+   -0.0881,
+   -0.0222,
+   0.0095
+  ],
+  "score": -0.398,
+  "sum_net_pct": -102.19,
+  "trades": 4567,
+  "tp_rate": 0.2082,
+  "win_rate": 0.2168,
+  "avg_R": -0.0448,
+  "avg_cost_R": 0.0828,
+  "realized_payoff": 3.37,
+  "portfolio_max_drawdown_pct": 181.02,
+  "profit_factor": 0.933,
+  "median_stop_pct": 2.109,
+  "max_consecutive_losses": 48,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 885,
+    "sum_R": -89.3
+   },
+   "forced_end": {
+    "n": 8,
+    "sum_R": 5.5
+   },
+   "stop": {
+    "n": 2691,
+    "sum_R": -2945.8
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 30,
+    "sum_R": 27.6
+   },
+   "tp": {
+    "n": 951,
+    "sum_R": 2799.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0431
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   600,
+   712,
+   691,
+   805,
+   759,
+   703
+  ],
+  "fold_net_pct": [
+   37.45,
+   -61.13,
+   -45.99,
+   -49.88,
+   -7.87,
+   7.35
+  ],
+  "fold_avg_R": [
+   0.1247,
+   -0.1733,
+   -0.135,
+   -0.1354,
+   -0.021,
+   0.0206
+  ],
+  "score": -0.398,
+  "sum_net_pct": -120.07,
+  "trades": 4270,
+  "tp_rate": 0.2021,
+  "win_rate": 0.2222,
+  "avg_R": -0.0591,
+  "avg_cost_R": 0.099,
+  "realized_payoff": 3.191,
+  "portfolio_max_drawdown_pct": 198.12,
+  "profit_factor": 0.916,
+  "median_stop_pct": 1.927,
+  "max_consecutive_losses": 38,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 833,
+    "sum_R": -100.1
+   },
+   "forced_end": {
+    "n": 8,
+    "sum_R": 1.9
+   },
+   "stop": {
+    "n": 2476,
+    "sum_R": -2758.5
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.3
+   },
+   "timeout": {
+    "n": 88,
+    "sum_R": 72.2
+   },
+   "tp": {
+    "n": 863,
+    "sum_R": 2534.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.048
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   216,
+   238,
+   133,
+   218,
+   215,
+   193
+  ],
+  "fold_net_pct": [
+   32.67,
+   -13.01,
+   -17.62,
+   3.59,
+   -15.29,
+   -8.23
+  ],
+  "fold_avg_R": [
+   0.3025,
+   -0.1094,
+   -0.265,
+   0.0329,
+   -0.1422,
+   -0.0853
+  ],
+  "score": -0.406,
+  "sum_net_pct": -17.89,
+  "trades": 1213,
+  "tp_rate": 0.2226,
+  "win_rate": 0.291,
+  "avg_R": -0.0295,
+  "avg_cost_R": 0.0529,
+  "realized_payoff": 2.34,
+  "portfolio_max_drawdown_pct": 70.79,
+  "profit_factor": 0.96,
+  "median_stop_pct": 3.215,
+  "max_consecutive_losses": 23,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": -0.8
+   },
+   "stop": {
+    "n": 834,
+    "sum_R": -892.3
+   },
+   "timeout": {
+    "n": 105,
+    "sum_R": 61.6
+   },
+   "tp": {
+    "n": 270,
+    "sum_R": 795.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0402
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   124,
+   109,
+   131,
+   176,
+   157,
+   160
+  ],
+  "fold_net_pct": [
+   2.54,
+   -7.67,
+   -9.57,
+   11.0,
+   -9.12,
+   -11.16
+  ],
+  "fold_avg_R": [
+   0.0409,
+   -0.1408,
+   -0.146,
+   0.125,
+   -0.1162,
+   -0.1396
+  ],
+  "score": -0.419,
+  "sum_net_pct": -23.98,
+  "trades": 857,
+  "tp_rate": 0.1832,
+  "win_rate": 0.2194,
+  "avg_R": -0.056,
+  "avg_cost_R": 0.0322,
+  "realized_payoff": 3.239,
+  "portfolio_max_drawdown_pct": 44.29,
+  "profit_factor": 0.91,
+  "median_stop_pct": 3.862,
+  "max_consecutive_losses": 33,
+  "coins_positive": 6,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 180,
+    "sum_R": -9.1
+   },
+   "forced_end": {
+    "n": 3,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 502,
+    "sum_R": -523.4
+   },
+   "timeout": {
+    "n": 15,
+    "sum_R": 16.9
+   },
+   "tp": {
+    "n": 157,
+    "sum_R": 467.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0155
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr3",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   280,
+   304,
+   312,
+   356,
+   335,
+   338
+  ],
+  "fold_net_pct": [
+   36.94,
+   -10.66,
+   -23.06,
+   -14.57,
+   -20.0,
+   0.29
+  ],
+  "fold_avg_R": [
+   0.2638,
+   -0.0701,
+   -0.1478,
+   -0.0819,
+   -0.1194,
+   0.0017
+  ],
+  "score": -0.421,
+  "sum_net_pct": -31.06,
+  "trades": 1925,
+  "tp_rate": 0.1886,
+  "win_rate": 0.2322,
+  "avg_R": -0.0323,
+  "avg_cost_R": 0.0536,
+  "realized_payoff": 3.137,
+  "portfolio_max_drawdown_pct": 100.12,
+  "profit_factor": 0.949,
+  "median_stop_pct": 3.21,
+  "max_consecutive_losses": 30,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 356,
+    "sum_R": -27.3
+   },
+   "stop": {
+    "n": 1107,
+    "sum_R": -1178.7
+   },
+   "timeout": {
+    "n": 99,
+    "sum_R": 71.7
+   },
+   "tp": {
+    "n": 363,
+    "sum_R": 1072.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0241
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   507,
+   534,
+   547,
+   639,
+   586,
+   590
+  ],
+  "fold_net_pct": [
+   26.9,
+   -27.33,
+   -47.09,
+   -54.99,
+   -14.49,
+   -2.26
+  ],
+  "fold_avg_R": [
+   0.1061,
+   -0.1024,
+   -0.1722,
+   -0.1727,
+   -0.0494,
+   -0.0078
+  ],
+  "score": -0.428,
+  "sum_net_pct": -119.26,
+  "trades": 3403,
+  "tp_rate": 0.201,
+  "win_rate": 0.2095,
+  "avg_R": -0.0702,
+  "avg_cost_R": 0.0828,
+  "realized_payoff": 3.376,
+  "portfolio_max_drawdown_pct": 179.94,
+  "profit_factor": 0.895,
+  "median_stop_pct": 2.132,
+  "max_consecutive_losses": 53,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 682,
+    "sum_R": -70.2
+   },
+   "stop": {
+    "n": 2010,
+    "sum_R": -2203.5
+   },
+   "timeout": {
+    "n": 27,
+    "sum_R": 24.9
+   },
+   "tp": {
+    "n": 684,
+    "sum_R": 2009.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0588
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   353,
+   384,
+   204,
+   361,
+   320,
+   324
+  ],
+  "fold_net_pct": [
+   33.07,
+   -31.76,
+   -28.85,
+   -7.83,
+   -14.14,
+   -1.79
+  ],
+  "fold_avg_R": [
+   0.1874,
+   -0.1654,
+   -0.2829,
+   -0.0446,
+   -0.0884,
+   -0.0112
+  ],
+  "score": -0.429,
+  "sum_net_pct": -51.3,
+  "trades": 1946,
+  "tp_rate": 0.2107,
+  "win_rate": 0.2184,
+  "avg_R": -0.053,
+  "avg_cost_R": 0.0817,
+  "realized_payoff": 3.299,
+  "portfolio_max_drawdown_pct": 103.0,
+  "profit_factor": 0.922,
+  "median_stop_pct": 2.166,
+  "max_consecutive_losses": 50,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 351,
+    "sum_R": -38.3
+   },
+   "stop": {
+    "n": 1168,
+    "sum_R": -1278.9
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 15,
+    "sum_R": 11.9
+   },
+   "tp": {
+    "n": 410,
+    "sum_R": 1204.5
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0549
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   587,
+   701,
+   660,
+   716,
+   723,
+   665
+  ],
+  "fold_net_pct": [
+   16.35,
+   -44.99,
+   -24.6,
+   -30.07,
+   -26.02,
+   14.73
+  ],
+  "fold_avg_R": [
+   0.0557,
+   -0.1274,
+   -0.077,
+   -0.0754,
+   -0.0752,
+   0.0435
+  ],
+  "score": -0.435,
+  "sum_net_pct": -94.6,
+  "trades": 4052,
+  "tp_rate": 0.2426,
+  "win_rate": 0.2692,
+  "avg_R": -0.0461,
+  "avg_cost_R": 0.0674,
+  "realized_payoff": 2.556,
+  "portfolio_max_drawdown_pct": 172.25,
+  "profit_factor": 0.941,
+  "median_stop_pct": 1.802,
+  "max_consecutive_losses": 47,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 8,
+    "sum_R": 7.2
+   },
+   "stop": {
+    "n": 2940,
+    "sum_R": -3194.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 120,
+    "sum_R": 84.4
+   },
+   "tp": {
+    "n": 983,
+    "sum_R": 2916.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0357
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   530,
+   633,
+   619,
+   707,
+   676,
+   612
+  ],
+  "fold_net_pct": [
+   20.37,
+   -23.1,
+   -16.04,
+   -35.86,
+   -29.53,
+   22.64
+  ],
+  "fold_avg_R": [
+   0.0777,
+   -0.0729,
+   -0.0539,
+   -0.108,
+   -0.0885,
+   0.0713
+  ],
+  "score": -0.44,
+  "sum_net_pct": -61.52,
+  "trades": 3777,
+  "tp_rate": 0.2343,
+  "win_rate": 0.2912,
+  "avg_R": -0.0347,
+  "avg_cost_R": 0.0827,
+  "realized_payoff": 2.325,
+  "portfolio_max_drawdown_pct": 152.87,
+  "profit_factor": 0.958,
+  "median_stop_pct": 2.364,
+  "max_consecutive_losses": 40,
+  "coins_positive": 5,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 11,
+    "sum_R": 5.1
+   },
+   "stop": {
+    "n": 2638,
+    "sum_R": -2909.3
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.2
+   },
+   "timeout": {
+    "n": 241,
+    "sum_R": 175.8
+   },
+   "tp": {
+    "n": 885,
+    "sum_R": 2599.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0487
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   420,
+   446,
+   461,
+   519,
+   503,
+   472
+  ],
+  "fold_net_pct": [
+   24.77,
+   -44.75,
+   -9.53,
+   -24.78,
+   -29.32,
+   3.69
+  ],
+  "fold_avg_R": [
+   0.1179,
+   -0.2011,
+   -0.0447,
+   -0.087,
+   -0.1185,
+   0.0152
+  ],
+  "score": -0.444,
+  "sum_net_pct": -79.92,
+  "trades": 2821,
+  "tp_rate": 0.1985,
+  "win_rate": 0.2191,
+  "avg_R": -0.0561,
+  "avg_cost_R": 0.0708,
+  "realized_payoff": 3.263,
+  "portfolio_max_drawdown_pct": 142.49,
+  "profit_factor": 0.914,
+  "median_stop_pct": 1.798,
+  "max_consecutive_losses": 49,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 525,
+    "sum_R": -50.1
+   },
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 1669,
+    "sum_R": -1814.3
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.3
+   },
+   "timeout": {
+    "n": 64,
+    "sum_R": 47.9
+   },
+   "tp": {
+    "n": 560,
+    "sum_R": 1660.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0568
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   607,
+   706,
+   705,
+   812,
+   758,
+   714
+  ],
+  "fold_net_pct": [
+   8.87,
+   -20.23,
+   -21.75,
+   -48.61,
+   -26.67,
+   2.11
+  ],
+  "fold_avg_R": [
+   0.0291,
+   -0.0572,
+   -0.0632,
+   -0.1247,
+   -0.0718,
+   0.0034
+  ],
+  "score": -0.447,
+  "sum_net_pct": -106.28,
+  "trades": 4302,
+  "tp_rate": 0.1962,
+  "win_rate": 0.2352,
+  "avg_R": -0.0513,
+  "avg_cost_R": 0.0882,
+  "realized_payoff": 2.998,
+  "portfolio_max_drawdown_pct": 169.9,
+  "profit_factor": 0.925,
+  "median_stop_pct": 2.261,
+  "max_consecutive_losses": 52,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 803,
+    "sum_R": -89.6
+   },
+   "forced_end": {
+    "n": 10,
+    "sum_R": 4.4
+   },
+   "stop": {
+    "n": 2484,
+    "sum_R": -2740.6
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 160,
+    "sum_R": 127.2
+   },
+   "tp": {
+    "n": 844,
+    "sum_R": 2479.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0406
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   407,
+   410,
+   412,
+   502,
+   435,
+   471
+  ],
+  "fold_net_pct": [
+   36.86,
+   -30.34,
+   -48.73,
+   -28.67,
+   -17.46,
+   -2.22
+  ],
+  "fold_avg_R": [
+   0.1811,
+   -0.148,
+   -0.2366,
+   -0.1159,
+   -0.0802,
+   -0.0095
+  ],
+  "score": -0.463,
+  "sum_net_pct": -90.56,
+  "trades": 2637,
+  "tp_rate": 0.2473,
+  "win_rate": 0.2617,
+  "avg_R": -0.069,
+  "avg_cost_R": 0.0793,
+  "realized_payoff": 2.581,
+  "portfolio_max_drawdown_pct": 165.18,
+  "profit_factor": 0.915,
+  "median_stop_pct": 2.139,
+  "max_consecutive_losses": 47,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.7
+   },
+   "stop": {
+    "n": 1938,
+    "sum_R": -2124.1
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 43,
+    "sum_R": 27.6
+   },
+   "tp": {
+    "n": 652,
+    "sum_R": 1916.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0632
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 1.5,
+  "fold_trades": [
+   784,
+   936,
+   949,
+   961,
+   959,
+   934
+  ],
+  "fold_net_pct": [
+   28.91,
+   -28.71,
+   -55.23,
+   -63.4,
+   -25.65,
+   17.41
+  ],
+  "fold_avg_R": [
+   0.0737,
+   -0.0613,
+   -0.1164,
+   -0.1316,
+   -0.0536,
+   0.0371
+  ],
+  "score": -0.475,
+  "sum_net_pct": -126.67,
+  "trades": 5523,
+  "tp_rate": 0.2053,
+  "win_rate": 0.2158,
+  "avg_R": -0.0459,
+  "avg_cost_R": 0.0829,
+  "realized_payoff": 3.38,
+  "portfolio_max_drawdown_pct": 212.88,
+  "profit_factor": 0.93,
+  "median_stop_pct": 2.125,
+  "max_consecutive_losses": 67,
+  "coins_positive": 2,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 1127,
+    "sum_R": -110.1
+   },
+   "forced_end": {
+    "n": 10,
+    "sum_R": 5.5
+   },
+   "stop": {
+    "n": 3211,
+    "sum_R": -3518.2
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 40,
+    "sum_R": 36.0
+   },
+   "tp": {
+    "n": 1134,
+    "sum_R": 3334.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.041
+ },
+ {
+  "tf": "4h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   92,
+   77,
+   63,
+   116,
+   93,
+   98
+  ],
+  "fold_net_pct": [
+   8.31,
+   -10.43,
+   -3.38,
+   -6.89,
+   -3.16,
+   -19.62
+  ],
+  "fold_avg_R": [
+   0.1806,
+   -0.271,
+   -0.1074,
+   -0.1187,
+   -0.068,
+   -0.4004
+  ],
+  "score": -0.478,
+  "sum_net_pct": -35.17,
+  "trades": 539,
+  "tp_rate": 0.2059,
+  "win_rate": 0.243,
+  "avg_R": -0.1305,
+  "avg_cost_R": 0.0324,
+  "realized_payoff": 2.597,
+  "portfolio_max_drawdown_pct": 48.22,
+  "profit_factor": 0.834,
+  "median_stop_pct": 3.709,
+  "max_consecutive_losses": 32,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 4,
+    "sum_R": 0.5
+   },
+   "stop": {
+    "n": 403,
+    "sum_R": -421.8
+   },
+   "timeout": {
+    "n": 21,
+    "sum_R": 20.9
+   },
+   "tp": {
+    "n": 111,
+    "sum_R": 330.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0432
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   297,
+   325,
+   187,
+   310,
+   311,
+   273
+  ],
+  "fold_net_pct": [
+   17.84,
+   -37.49,
+   -8.43,
+   -9.22,
+   -17.97,
+   1.51
+  ],
+  "fold_avg_R": [
+   0.1201,
+   -0.2287,
+   -0.0823,
+   -0.0377,
+   -0.1183,
+   0.011
+  ],
+  "score": -0.479,
+  "sum_net_pct": -53.76,
+  "trades": 1703,
+  "tp_rate": 0.2372,
+  "win_rate": 0.2713,
+  "avg_R": -0.0585,
+  "avg_cost_R": 0.0676,
+  "realized_payoff": 2.487,
+  "portfolio_max_drawdown_pct": 100.96,
+  "profit_factor": 0.92,
+  "median_stop_pct": 1.761,
+  "max_consecutive_losses": 38,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 1232,
+    "sum_R": -1343.0
+   },
+   "timeout": {
+    "n": 66,
+    "sum_R": 46.7
+   },
+   "tp": {
+    "n": 404,
+    "sum_R": 1196.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.061
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   406,
+   415,
+   405,
+   558,
+   466,
+   467
+  ],
+  "fold_net_pct": [
+   16.75,
+   -28.32,
+   -14.7,
+   -37.42,
+   -11.88,
+   -7.58
+  ],
+  "fold_avg_R": [
+   0.0823,
+   -0.1364,
+   -0.0733,
+   -0.1366,
+   -0.0519,
+   -0.0359
+  ],
+  "score": -0.483,
+  "sum_net_pct": -83.15,
+  "trades": 2717,
+  "tp_rate": 0.1969,
+  "win_rate": 0.2308,
+  "avg_R": -0.0626,
+  "avg_cost_R": 0.0873,
+  "realized_payoff": 3.023,
+  "portfolio_max_drawdown_pct": 137.28,
+  "profit_factor": 0.908,
+  "median_stop_pct": 2.274,
+  "max_consecutive_losses": 40,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 481,
+    "sum_R": -55.7
+   },
+   "stop": {
+    "n": 1601,
+    "sum_R": -1764.6
+   },
+   "timeout": {
+    "n": 100,
+    "sum_R": 80.1
+   },
+   "tp": {
+    "n": 535,
+    "sum_R": 1570.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0577
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   450,
+   466,
+   471,
+   550,
+   518,
+   513
+  ],
+  "fold_net_pct": [
+   35.83,
+   -30.34,
+   -49.11,
+   -38.45,
+   -18.54,
+   3.3
+  ],
+  "fold_avg_R": [
+   0.1593,
+   -0.1302,
+   -0.2085,
+   -0.1408,
+   -0.0715,
+   0.0127
+  ],
+  "score": -0.485,
+  "sum_net_pct": -97.31,
+  "trades": 2968,
+  "tp_rate": 0.2473,
+  "win_rate": 0.2642,
+  "avg_R": -0.0658,
+  "avg_cost_R": 0.08,
+  "realized_payoff": 2.558,
+  "portfolio_max_drawdown_pct": 176.87,
+  "profit_factor": 0.919,
+  "median_stop_pct": 2.149,
+  "max_consecutive_losses": 45,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.9
+   },
+   "stop": {
+    "n": 2179,
+    "sum_R": -2391.7
+   },
+   "timeout": {
+    "n": 53,
+    "sum_R": 40.3
+   },
+   "tp": {
+    "n": 734,
+    "sum_R": 2155.3
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0595
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   309,
+   353,
+   183,
+   377,
+   317,
+   295
+  ],
+  "fold_net_pct": [
+   39.02,
+   -44.82,
+   -18.76,
+   -23.7,
+   -5.78,
+   -3.18
+  ],
+  "fold_avg_R": [
+   0.2526,
+   -0.255,
+   -0.2026,
+   -0.1443,
+   -0.0359,
+   -0.0215
+  ],
+  "score": -0.485,
+  "sum_net_pct": -57.22,
+  "trades": 1834,
+  "tp_rate": 0.2028,
+  "win_rate": 0.2241,
+  "avg_R": -0.0661,
+  "avg_cost_R": 0.1003,
+  "realized_payoff": 3.126,
+  "portfolio_max_drawdown_pct": 109.59,
+  "profit_factor": 0.908,
+  "median_stop_pct": 1.938,
+  "max_consecutive_losses": 38,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 343,
+    "sum_R": -47.0
+   },
+   "stop": {
+    "n": 1073,
+    "sum_R": -1197.8
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.2
+   },
+   "timeout": {
+    "n": 45,
+    "sum_R": 34.0
+   },
+   "tp": {
+    "n": 372,
+    "sum_R": 1090.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0583
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   476,
+   492,
+   537,
+   609,
+   557,
+   537
+  ],
+  "fold_net_pct": [
+   28.0,
+   -35.43,
+   -40.03,
+   -11.57,
+   -30.18,
+   1.16
+  ],
+  "fold_avg_R": [
+   0.1177,
+   -0.144,
+   -0.1491,
+   -0.0379,
+   -0.1088,
+   0.0043
+  ],
+  "score": -0.485,
+  "sum_net_pct": -88.05,
+  "trades": 3208,
+  "tp_rate": 0.2001,
+  "win_rate": 0.2082,
+  "avg_R": -0.055,
+  "avg_cost_R": 0.0566,
+  "realized_payoff": 3.483,
+  "portfolio_max_drawdown_pct": 157.85,
+  "profit_factor": 0.916,
+  "median_stop_pct": 2.094,
+  "max_consecutive_losses": 50,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 621,
+    "sum_R": -49.7
+   },
+   "forced_end": {
+    "n": 2,
+    "sum_R": -0.1
+   },
+   "stop": {
+    "n": 1917,
+    "sum_R": -2049.8
+   },
+   "timeout": {
+    "n": 26,
+    "sum_R": 17.3
+   },
+   "tp": {
+    "n": 642,
+    "sum_R": 1906.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0522
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   534,
+   625,
+   619,
+   712,
+   669,
+   609
+  ],
+  "fold_net_pct": [
+   33.47,
+   -46.76,
+   -46.19,
+   -44.74,
+   -20.02,
+   19.06
+  ],
+  "fold_avg_R": [
+   0.1262,
+   -0.1517,
+   -0.1512,
+   -0.1382,
+   -0.0599,
+   0.0622
+  ],
+  "score": -0.492,
+  "sum_net_pct": -105.18,
+  "trades": 3768,
+  "tp_rate": 0.2412,
+  "win_rate": 0.2757,
+  "avg_R": -0.0588,
+  "avg_cost_R": 0.0942,
+  "realized_payoff": 2.434,
+  "portfolio_max_drawdown_pct": 192.23,
+  "profit_factor": 0.93,
+  "median_stop_pct": 2.001,
+  "max_consecutive_losses": 32,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 8,
+    "sum_R": 4.4
+   },
+   "stop": {
+    "n": 2696,
+    "sum_R": -3003.0
+   },
+   "stop_gap": {
+    "n": 3,
+    "sum_R": -3.4
+   },
+   "timeout": {
+    "n": 152,
+    "sum_R": 112.3
+   },
+   "tp": {
+    "n": 909,
+    "sum_R": 2668.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0432
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   290,
+   311,
+   182,
+   324,
+   299,
+   266
+  ],
+  "fold_net_pct": [
+   23.12,
+   -29.29,
+   -23.44,
+   -10.3,
+   -21.76,
+   1.06
+  ],
+  "fold_avg_R": [
+   0.1593,
+   -0.1882,
+   -0.2592,
+   -0.0733,
+   -0.1458,
+   0.0026
+  ],
+  "score": -0.498,
+  "sum_net_pct": -60.61,
+  "trades": 1672,
+  "tp_rate": 0.2279,
+  "win_rate": 0.2793,
+  "avg_R": -0.0755,
+  "avg_cost_R": 0.0844,
+  "realized_payoff": 2.335,
+  "portfolio_max_drawdown_pct": 105.79,
+  "profit_factor": 0.908,
+  "median_stop_pct": 2.325,
+  "max_consecutive_losses": 28,
+  "coins_positive": 2,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.8
+   },
+   "stop": {
+    "n": 1191,
+    "sum_R": -1318.0
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.2
+   },
+   "timeout": {
+    "n": 97,
+    "sum_R": 76.7
+   },
+   "tp": {
+    "n": 381,
+    "sum_R": 1116.6
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.059
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   365,
+   389,
+   219,
+   369,
+   358,
+   319
+  ],
+  "fold_net_pct": [
+   32.87,
+   -36.27,
+   -34.28,
+   -12.31,
+   -17.62,
+   7.76
+  ],
+  "fold_avg_R": [
+   0.1801,
+   -0.1865,
+   -0.3131,
+   -0.0676,
+   -0.0984,
+   0.0484
+  ],
+  "score": -0.502,
+  "sum_net_pct": -59.85,
+  "trades": 2019,
+  "tp_rate": 0.2481,
+  "win_rate": 0.268,
+  "avg_R": -0.0595,
+  "avg_cost_R": 0.0807,
+  "realized_payoff": 2.53,
+  "portfolio_max_drawdown_pct": 121.72,
+  "profit_factor": 0.926,
+  "median_stop_pct": 2.164,
+  "max_consecutive_losses": 40,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 2,
+    "sum_R": 0.9
+   },
+   "stop": {
+    "n": 1475,
+    "sum_R": -1622.3
+   },
+   "timeout": {
+    "n": 41,
+    "sum_R": 32.2
+   },
+   "tp": {
+    "n": 501,
+    "sum_R": 1469.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0547
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "atr2",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   446,
+   463,
+   476,
+   558,
+   486,
+   533
+  ],
+  "fold_net_pct": [
+   27.14,
+   -33.77,
+   -46.39,
+   -34.4,
+   -17.67,
+   -8.42
+  ],
+  "fold_avg_R": [
+   0.1217,
+   -0.1459,
+   -0.1949,
+   -0.1241,
+   -0.0726,
+   -0.0317
+  ],
+  "score": -0.504,
+  "sum_net_pct": -113.51,
+  "trades": 2962,
+  "tp_rate": 0.2029,
+  "win_rate": 0.2097,
+  "avg_R": -0.0768,
+  "avg_cost_R": 0.0816,
+  "realized_payoff": 3.344,
+  "portfolio_max_drawdown_pct": 172.29,
+  "profit_factor": 0.887,
+  "median_stop_pct": 2.137,
+  "max_consecutive_losses": 50,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 555,
+    "sum_R": -58.2
+   },
+   "stop": {
+    "n": 1785,
+    "sum_R": -1951.7
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.4
+   },
+   "timeout": {
+    "n": 19,
+    "sum_R": 17.4
+   },
+   "tp": {
+    "n": 601,
+    "sum_R": 1767.4
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.054
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 0.0,
+  "fold_trades": [
+   287,
+   310,
+   169,
+   324,
+   286,
+   271
+  ],
+  "fold_net_pct": [
+   33.14,
+   -38.6,
+   -21.81,
+   -18.65,
+   -8.02,
+   -3.26
+  ],
+  "fold_avg_R": [
+   0.231,
+   -0.2507,
+   -0.2555,
+   -0.1322,
+   -0.0546,
+   -0.024
+  ],
+  "score": -0.507,
+  "sum_net_pct": -57.2,
+  "trades": 1647,
+  "tp_rate": 0.2398,
+  "win_rate": 0.2744,
+  "avg_R": -0.0726,
+  "avg_cost_R": 0.0942,
+  "realized_payoff": 2.405,
+  "portfolio_max_drawdown_pct": 105.99,
+  "profit_factor": 0.913,
+  "median_stop_pct": 2.008,
+  "max_consecutive_losses": 35,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "stop": {
+    "n": 1181,
+    "sum_R": -1320.2
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.3
+   },
+   "timeout": {
+    "n": 69,
+    "sum_R": 45.6
+   },
+   "tp": {
+    "n": 395,
+    "sum_R": 1157.2
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0587
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   362,
+   373,
+   368,
+   485,
+   428,
+   406
+  ],
+  "fold_net_pct": [
+   23.49,
+   -27.96,
+   -26.9,
+   -28.79,
+   -17.91,
+   7.59
+  ],
+  "fold_avg_R": [
+   0.131,
+   -0.1498,
+   -0.147,
+   -0.1218,
+   -0.0841,
+   0.0338
+  ],
+  "score": -0.514,
+  "sum_net_pct": -70.48,
+  "trades": 2422,
+  "tp_rate": 0.2304,
+  "win_rate": 0.2832,
+  "avg_R": -0.0594,
+  "avg_cost_R": 0.0826,
+  "realized_payoff": 2.339,
+  "portfolio_max_drawdown_pct": 136.01,
+  "profit_factor": 0.925,
+  "median_stop_pct": 2.338,
+  "max_consecutive_losses": 34,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.8
+   },
+   "stop": {
+    "n": 1712,
+    "sum_R": -1888.9
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.2
+   },
+   "timeout": {
+    "n": 149,
+    "sum_R": 109.4
+   },
+   "tp": {
+    "n": 558,
+    "sum_R": 1637.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.063
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 1.5,
+  "fold_trades": [
+   399,
+   416,
+   406,
+   539,
+   461,
+   456
+  ],
+  "fold_net_pct": [
+   34.25,
+   -50.04,
+   -38.13,
+   -41.85,
+   -11.08,
+   -5.73
+  ],
+  "fold_avg_R": [
+   0.1715,
+   -0.2415,
+   -0.1903,
+   -0.1649,
+   -0.0487,
+   -0.0251
+  ],
+  "score": -0.541,
+  "sum_net_pct": -112.58,
+  "trades": 2677,
+  "tp_rate": 0.1954,
+  "win_rate": 0.2163,
+  "avg_R": -0.0867,
+  "avg_cost_R": 0.0963,
+  "realized_payoff": 3.162,
+  "portfolio_max_drawdown_pct": 167.61,
+  "profit_factor": 0.876,
+  "median_stop_pct": 2.023,
+  "max_consecutive_losses": 40,
+  "coins_positive": 2,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 506,
+    "sum_R": -62.6
+   },
+   "stop": {
+    "n": 1580,
+    "sum_R": -1756.2
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.2
+   },
+   "timeout": {
+    "n": 67,
+    "sum_R": 52.7
+   },
+   "tp": {
+    "n": 523,
+    "sum_R": 1535.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0609
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   415,
+   443,
+   247,
+   429,
+   398,
+   368
+  ],
+  "fold_net_pct": [
+   24.25,
+   -34.76,
+   -32.74,
+   -23.93,
+   -14.3,
+   5.63
+  ],
+  "fold_avg_R": [
+   0.1169,
+   -0.1569,
+   -0.2651,
+   -0.1123,
+   -0.0719,
+   0.0304
+  ],
+  "score": -0.544,
+  "sum_net_pct": -75.85,
+  "trades": 2300,
+  "tp_rate": 0.203,
+  "win_rate": 0.213,
+  "avg_R": -0.0661,
+  "avg_cost_R": 0.0831,
+  "realized_payoff": 3.33,
+  "portfolio_max_drawdown_pct": 118.68,
+  "profit_factor": 0.902,
+  "median_stop_pct": 2.164,
+  "max_consecutive_losses": 48,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 450,
+    "sum_R": -48.2
+   },
+   "stop": {
+    "n": 1361,
+    "sum_R": -1493.8
+   },
+   "timeout": {
+    "n": 22,
+    "sum_R": 19.2
+   },
+   "tp": {
+    "n": 467,
+    "sum_R": 1370.8
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0507
+ },
+ {
+  "tf": "1h",
+  "entry": "L_ema34",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   377,
+   392,
+   390,
+   465,
+   449,
+   423
+  ],
+  "fold_net_pct": [
+   20.13,
+   -39.54,
+   -19.05,
+   -24.13,
+   -28.58,
+   9.43
+  ],
+  "fold_avg_R": [
+   0.1068,
+   -0.2001,
+   -0.0984,
+   -0.0893,
+   -0.1321,
+   0.0445
+  ],
+  "score": -0.554,
+  "sum_net_pct": -81.74,
+  "trades": 2496,
+  "tp_rate": 0.2352,
+  "win_rate": 0.2684,
+  "avg_R": -0.0635,
+  "avg_cost_R": 0.0652,
+  "realized_payoff": 2.506,
+  "portfolio_max_drawdown_pct": 149.9,
+  "profit_factor": 0.917,
+  "median_stop_pct": 1.875,
+  "max_consecutive_losses": 40,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 1,
+    "sum_R": 0.3
+   },
+   "stop": {
+    "n": 1811,
+    "sum_R": -1967.1
+   },
+   "timeout": {
+    "n": 97,
+    "sum_R": 68.1
+   },
+   "tp": {
+    "n": 587,
+    "sum_R": 1740.1
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.059
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "ema80",
+  "htf": "d1_stack",
+  "be": 1.5,
+  "fold_trades": [
+   319,
+   342,
+   197,
+   380,
+   329,
+   299
+  ],
+  "fold_net_pct": [
+   22.22,
+   -28.0,
+   -22.18,
+   -16.36,
+   -16.94,
+   -5.49
+  ],
+  "fold_avg_R": [
+   0.1393,
+   -0.1636,
+   -0.2267,
+   -0.0945,
+   -0.1039,
+   -0.0421
+  ],
+  "score": -0.564,
+  "sum_net_pct": -66.75,
+  "trades": 1866,
+  "tp_rate": 0.1929,
+  "win_rate": 0.2283,
+  "avg_R": -0.0744,
+  "avg_cost_R": 0.0899,
+  "realized_payoff": 3.007,
+  "portfolio_max_drawdown_pct": 106.81,
+  "profit_factor": 0.893,
+  "median_stop_pct": 2.241,
+  "max_consecutive_losses": 36,
+  "coins_positive": 1,
+  "R_by_exit": {
+   "breakeven": {
+    "n": 337,
+    "sum_R": -42.5
+   },
+   "stop": {
+    "n": 1098,
+    "sum_R": -1213.1
+   },
+   "timeout": {
+    "n": 71,
+    "sum_R": 61.1
+   },
+   "tp": {
+    "n": 360,
+    "sum_R": 1055.7
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0601
+ },
+ {
+  "tf": "1h",
+  "entry": "M_align",
+  "stop": "atr2",
+  "htf": "none",
+  "be": 0.0,
+  "fold_trades": [
+   696,
+   815,
+   815,
+   829,
+   840,
+   818
+  ],
+  "fold_net_pct": [
+   34.21,
+   -34.91,
+   -50.02,
+   -32.29,
+   -32.39,
+   26.29
+  ],
+  "fold_avg_R": [
+   0.0983,
+   -0.0857,
+   -0.1227,
+   -0.0778,
+   -0.0772,
+   0.0641
+  ],
+  "score": -0.57,
+  "sum_net_pct": -89.11,
+  "trades": 4813,
+  "tp_rate": 0.2533,
+  "win_rate": 0.2705,
+  "avg_R": -0.0371,
+  "avg_cost_R": 0.0803,
+  "realized_payoff": 2.571,
+  "portfolio_max_drawdown_pct": 192.12,
+  "profit_factor": 0.954,
+  "median_stop_pct": 2.133,
+  "max_consecutive_losses": 57,
+  "coins_positive": 4,
+  "R_by_exit": {
+   "forced_end": {
+    "n": 13,
+    "sum_R": 7.4
+   },
+   "stop": {
+    "n": 3496,
+    "sum_R": -3832.3
+   },
+   "stop_gap": {
+    "n": 1,
+    "sum_R": -1.1
+   },
+   "timeout": {
+    "n": 84,
+    "sum_R": 64.6
+   },
+   "tp": {
+    "n": 1219,
+    "sum_R": 3583.0
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0377
+ },
+ {
+  "tf": "1h",
+  "entry": "M_pull",
+  "stop": "ema80",
+  "htf": "d1_200",
+  "be": 0.0,
+  "fold_trades": [
+   365,
+   372,
+   365,
+   473,
+   410,
+   398
+  ],
+  "fold_net_pct": [
+   31.6,
+   -46.31,
+   -41.63,
+   -38.9,
+   -15.92,
+   3.47
+  ],
+  "fold_avg_R": [
+   0.1745,
+   -0.2504,
+   -0.2308,
+   -0.1723,
+   -0.078,
+   0.0174
+  ],
+  "score": -0.624,
+  "sum_net_pct": -107.69,
+  "trades": 2383,
+  "tp_rate": 0.2321,
+  "win_rate": 0.269,
+  "avg_R": -0.0924,
+  "avg_cost_R": 0.0917,
+  "realized_payoff": 2.406,
+  "portfolio_max_drawdown_pct": 170.68,
+  "profit_factor": 0.887,
+  "median_stop_pct": 2.061,
+  "max_consecutive_losses": 37,
+  "coins_positive": 3,
+  "R_by_exit": {
+   "stop": {
+    "n": 1721,
+    "sum_R": -1915.2
+   },
+   "stop_gap": {
+    "n": 2,
+    "sum_R": -2.3
+   },
+   "timeout": {
+    "n": 107,
+    "sum_R": 75.3
+   },
+   "tp": {
+    "n": 553,
+    "sum_R": 1621.9
+   }
+  },
+  "eligible": false,
+  "neighbor_median_avg_R": -0.0615
+ }
+]

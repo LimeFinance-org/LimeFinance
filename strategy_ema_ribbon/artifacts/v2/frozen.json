@@ -1,0 +1,114 @@
+{
+  "selected": {
+    "tf": "4h",
+    "entry": "M_align",
+    "stop": "ema80",
+    "htf": "none",
+    "be": 0.0
+  },
+  "dev_row": {
+    "tf": "4h",
+    "entry": "M_align",
+    "stop": "ema80",
+    "htf": "none",
+    "be": 0.0,
+    "fold_trades": [
+      123,
+      148,
+      147,
+      148,
+      158,
+      181
+    ],
+    "fold_net_pct": [
+      10.85,
+      -24.17,
+      15.19,
+      24.85,
+      5.47,
+      -7.58
+    ],
+    "fold_avg_R": [
+      0.1763,
+      -0.3267,
+      0.2067,
+      0.3358,
+      0.0693,
+      -0.0837
+    ],
+    "score": 0.571,
+    "sum_net_pct": 24.61,
+    "trades": 905,
+    "tp_rate": 0.2431,
+    "win_rate": 0.3006,
+    "avg_R": 0.0544,
+    "avg_cost_R": 0.0359,
+    "realized_payoff": 2.504,
+    "portfolio_max_drawdown_pct": 30.71,
+    "profit_factor": 1.076,
+    "median_stop_pct": 5.154,
+    "max_consecutive_losses": 26,
+    "coins_positive": 6,
+    "R_by_exit": {
+      "forced_end": {
+        "n": 15,
+        "sum_R": 4.8
+      },
+      "stop": {
+        "n": 607,
+        "sum_R": -638.5
+      },
+      "timeout": {
+        "n": 63,
+        "sum_R": 31.7
+      },
+      "tp": {
+        "n": 220,
+        "sum_R": 651.1
+      }
+    },
+    "eligible": true,
+    "neighbor_median_avg_R": 0.0144
+  },
+  "hold_gates": {
+    "min_trades": 100,
+    "min_avg_R": 0.05,
+    "min_pf": 1.15,
+    "max_dd_pct": 30.0,
+    "min_coin_share_positive": 0.6,
+    "min_R_minus_mirror": 0.1
+  },
+  "hold_time": [
+    "2020-07-01",
+    "2021-12-31 23:59"
+  ],
+  "hold_coin": [
+    "2025-01-01",
+    "2026-10-31 23:59"
+  ],
+  "hold_coin_symbols": [
+    "AAVEUSDT",
+    "APTUSDT",
+    "ARBUSDT",
+    "ATOMUSDT",
+    "BCHUSDT",
+    "ETCUSDT",
+    "FILUSDT",
+    "ICPUSDT",
+    "INJUSDT",
+    "NEARUSDT",
+    "OPUSDT",
+    "SUIUSDT",
+    "UNIUSDT",
+    "XLMUSDT"
+  ],
+  "code_sha256": {
+    "ema_config.py": "7cd82b988d22eeeb2d343100a0c19dbff18f9b7454beac0687e495d55fcdd97c",
+    "ema_data.py": "2b43f1a329fad76221b09a779edd8cbbbcc52bb02fb61c9601f4499010b3679c",
+    "ema2_config.py": "059e552f38f6a5811ac807847a6dbdf668c6fa9db0ba48e44bac81f6d43e994b",
+    "ema2_data.py": "6b35523bb992f642710a17b38b1d57c2f0dae0ec434913a82a1423c4fd6261d7",
+    "ema2_backtest.py": "38142651a232b0f139939b942b211290e38f1a28d2fb4c65a60764f7667516c3",
+    "ema2_dev.py": "e2bb2794266521587f5b9557e4ef9bf9d119ba47adcfbc2444d19c6d742e7665",
+    "ema2_holdout.py": "6241c470077829c749a2690e07f327842643d9a4721483f6b16af88caf1e4a32"
+  }
+}
