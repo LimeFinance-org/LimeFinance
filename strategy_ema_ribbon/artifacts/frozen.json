@@ -1,0 +1,93 @@
+{
+  "selected": {
+    "tf": "4h",
+    "rule": "R1_align",
+    "stop": "atr3"
+  },
+  "dev_row": {
+    "tf": "4h",
+    "rule": "R1_align",
+    "stop": "atr3",
+    "fold_trades": [
+      67,
+      171,
+      162,
+      155,
+      150,
+      171
+    ],
+    "fold_net_pct": [
+      20.1,
+      -20.88,
+      12.01,
+      12.77,
+      13.04,
+      -1.1
+    ],
+    "fold_maxdd_pct": [
+      4.35,
+      26.28,
+      13.2,
+      8.47,
+      9.85,
+      20.79
+    ],
+    "fold_avg_R": [
+      0.6,
+      -0.2442,
+      0.1483,
+      0.1648,
+      0.1739,
+      -0.0129
+    ],
+    "median_score": 1.117,
+    "sum_net_pct": 35.94,
+    "trades": 876,
+    "win_rate": 0.1838,
+    "avg_R": 0.0821,
+    "avg_R_gross": 0.1187,
+    "avg_cost_R": 0.0249,
+    "median_stop_pct": 6.601,
+    "median_hold_hours": 161.8,
+    "portfolio_max_drawdown_pct": 30.39,
+    "max_consecutive_losses": 24,
+    "long_avg_R": 0.1055,
+    "short_avg_R": 0.0593,
+    "coins_positive": 9,
+    "eligible": true,
+    "smoothed_score": 0.552
+  },
+  "gates": [
+    "组合净收益 > 0",
+    "扣成本后平均 R > 0",
+    "Profit Factor ≥ 1.1",
+    "最大回撤 ≤ 35%",
+    "交易数 ≥ 200",
+    "平均 R 比反向对照高 ≥ 0.1",
+    "≥ 7/12 币种净收益为正"
+  ],
+  "rr": 3.0,
+  "risk_per_trade": 0.005,
+  "hashes": {
+    "code": {
+      "ema_config.py": "7cd82b988d22eeeb2d343100a0c19dbff18f9b7454beac0687e495d55fcdd97c",
+      "ema_data.py": "2b43f1a329fad76221b09a779edd8cbbbcc52bb02fb61c9601f4499010b3679c",
+      "ema_backtest.py": "504c922f14fc2b9546b558c69ddee5bf03ca96aef95925c70398085115cce609",
+      "ema_oos.py": "aa363da82417953ea1c747161a1e7342a2f4de08176112498c85ce23263ecbb8"
+    },
+    "klines": {
+      "BTCUSDT": "2c3bb822d64d1845b89b68b11288c8ea69d03a0e29cd0fba6cb2eab3c7e05a04",
+      "ETHUSDT": "edc35a254edb01f63fba9cbc04291727b5e08570c7b6914001ca3f09c7dd95ce",
+      "SOLUSDT": "e4a565f6ca755f8043651338ec6c258cc6f118abc46086adf9a27863384b1172",
+      "BNBUSDT": "0601f223468d998674f67904876e5d0d74d07bd71e43e4c0e9e748b6c3c524fd",
+      "XRPUSDT": "790d97f7c30de87505695db62df47405dd647846401a6fb8dee84f24e210a758",
+      "DOGEUSDT": "36d1567f882bdd49f9a97cdae02cfd338fc1fa9aa099374b46cec2a8a2543c1a",
+      "ADAUSDT": "8df848f53713614ef633442d540de1736e336d57d171eadcca1eb6af65e98ba6",
+      "AVAXUSDT": "a6ca7117e2153fc293ec693e319b16fc4609de2e624e56470b3db8a219c4bc09",
+      "LINKUSDT": "24fa8f57bfb9f2e663aadbbd9e0eabfb7b76b69c1637753b3cab9f359f06bc94",
+      "LTCUSDT": "a4e357795cff3faf91b523a32421bef555e7c71363da22d52480bbfa3ef20c8b",
+      "DOTUSDT": "58823905144d77297982bb676d54945cc5ac080fa14ecbec483cf940c6773800",
+      "TRXUSDT": "2bc1e3ea5a7fd1351720c9572b964b2ef5bdb0b779587facddb148b65202736e"
+    }
+  }
+}
