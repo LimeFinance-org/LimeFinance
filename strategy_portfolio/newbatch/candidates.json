@@ -1,0 +1,1060 @@
+{
+ "rule": "第 3 步：选一批从未用过的新币（只按测试期之前的成交额，不看任何收益）。\n\n规则（预先写死）\n1. 全部 USDT-M 永续（名称以 USDT 结尾、不含“_”）；\n2. 排除：已用过的 26 个币；指数 / 非单一资产合约（BTCDOM、DEFI、FOOTBALL、BLUEBIRD、USDC 等）；\n3. 2024-09 与 2026-10 的月度归档都存在（覆盖预热期与测试期）；\n4. 按 2024-10 → 2024-12 日线的日均成交额（quote volume）降序；\n5. 取前 NB_TARGET 个；下载 1m 后若有任何缺月则剔除并顺延补足（与收益无关）。\n输出 newbatch/candidates.json（完整排名）\n",
+ "n_listed": 1080,
+ "n_candidates": 890,
+ "n_full_coverage": 263,
+ "ranked_by_qvol_2024Q4": [
+  {
+   "symbol": "1000PEPEUSDT",
+   "avg_daily_quote_volume": 1848898036
+  },
+  {
+   "symbol": "NEIROUSDT",
+   "avg_daily_quote_volume": 1025052094
+  },
+  {
+   "symbol": "WIFUSDT",
+   "avg_daily_quote_volume": 810719875
+  },
+  {
+   "symbol": "1000SHIBUSDT",
+   "avg_daily_quote_volume": 557838970
+  },
+  {
+   "symbol": "WLDUSDT",
+   "avg_daily_quote_volume": 513940629
+  },
+  {
+   "symbol": "ENAUSDT",
+   "avg_daily_quote_volume": 425986093
+  },
+  {
+   "symbol": "HBARUSDT",
+   "avg_daily_quote_volume": 411408896
+  },
+  {
+   "symbol": "1000BONKUSDT",
+   "avg_daily_quote_volume": 393604161
+  },
+  {
+   "symbol": "TIAUSDT",
+   "avg_daily_quote_volume": 353347408
+  },
+  {
+   "symbol": "APEUSDT",
+   "avg_daily_quote_volume": 319089589
+  },
+  {
+   "symbol": "1MBABYDOGEUSDT",
+   "avg_daily_quote_volume": 316447141
+  },
+  {
+   "symbol": "ORDIUSDT",
+   "avg_daily_quote_volume": 308195478
+  },
+  {
+   "symbol": "FTMUSDT",
+   "avg_daily_quote_volume": 297155418
+  },
+  {
+   "symbol": "UXLINKUSDT",
+   "avg_daily_quote_volume": 280484531
+  },
+  {
+   "symbol": "POPCATUSDT",
+   "avg_daily_quote_volume": 280030911
+  },
+  {
+   "symbol": "BOMEUSDT",
+   "avg_daily_quote_volume": 268357906
+  },
+  {
+   "symbol": "SANDUSDT",
+   "avg_daily_quote_volume": 265837800
+  },
+  {
+   "symbol": "TURBOUSDT",
+   "avg_daily_quote_volume": 263189439
+  },
+  {
+   "symbol": "1000FLOKIUSDT",
+   "avg_daily_quote_volume": 249265687
+  },
+  {
+   "symbol": "ENSUSDT",
+   "avg_daily_quote_volume": 236408062
+  },
+  {
+   "symbol": "FETUSDT",
+   "avg_daily_quote_volume": 227790035
+  },
+  {
+   "symbol": "CRVUSDT",
+   "avg_daily_quote_volume": 220654053
+  },
+  {
+   "symbol": "SEIUSDT",
+   "avg_daily_quote_volume": 219717375
+  },
+  {
+   "symbol": "NEIROETHUSDT",
+   "avg_daily_quote_volume": 215693433
+  },
+  {
+   "symbol": "ONDOUSDT",
+   "avg_daily_quote_volume": 192187902
+  },
+  {
+   "symbol": "TAOUSDT",
+   "avg_daily_quote_volume": 189403404
+  },
+  {
+   "symbol": "PEOPLEUSDT",
+   "avg_daily_quote_volume": 182266570
+  },
+  {
+   "symbol": "DOGSUSDT",
+   "avg_daily_quote_volume": 174364472
+  },
+  {
+   "symbol": "1000SATSUSDT",
+   "avg_daily_quote_volume": 171912941
+  },
+  {
+   "symbol": "GALAUSDT",
+   "avg_daily_quote_volume": 166773190
+  },
+  {
+   "symbol": "OMUSDT",
+   "avg_daily_quote_volume": 160070445
+  },
+  {
+   "symbol": "MEWUSDT",
+   "avg_daily_quote_volume": 159733410
+  },
+  {
+   "symbol": "NOTUSDT",
+   "avg_daily_quote_volume": 147164857
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "avg_daily_quote_volume": 145727369
+  },
+  {
+   "symbol": "SAGAUSDT",
+   "avg_daily_quote_volume": 141081972
+  },
+  {
+   "symbol": "TONUSDT",
+   "avg_daily_quote_volume": 136220312
+  },
+  {
+   "symbol": "STXUSDT",
+   "avg_daily_quote_volume": 132481678
+  },
+  {
+   "symbol": "BIGTIMEUSDT",
+   "avg_daily_quote_volume": 132323325
+  },
+  {
+   "symbol": "REEFUSDT",
+   "avg_daily_quote_volume": 132272718
+  },
+  {
+   "symbol": "MASKUSDT",
+   "avg_daily_quote_volume": 129657896
+  },
+  {
+   "symbol": "HMSTRUSDT",
+   "avg_daily_quote_volume": 121829920
+  },
+  {
+   "symbol": "DYDXUSDT",
+   "avg_daily_quote_volume": 119616878
+  },
+  {
+   "symbol": "AGLDUSDT",
+   "avg_daily_quote_volume": 118104992
+  },
+  {
+   "symbol": "TRBUSDT",
+   "avg_daily_quote_volume": 111967109
+  },
+  {
+   "symbol": "CATIUSDT",
+   "avg_daily_quote_volume": 111899969
+  },
+  {
+   "symbol": "ETHFIUSDT",
+   "avg_daily_quote_volume": 107622507
+  },
+  {
+   "symbol": "ZENUSDT",
+   "avg_daily_quote_volume": 105296270
+  },
+  {
+   "symbol": "RENDERUSDT",
+   "avg_daily_quote_volume": 103548876
+  },
+  {
+   "symbol": "ARKMUSDT",
+   "avg_daily_quote_volume": 100923893
+  },
+  {
+   "symbol": "JUPUSDT",
+   "avg_daily_quote_volume": 100853088
+  },
+  {
+   "symbol": "GMTUSDT",
+   "avg_daily_quote_volume": 99139102
+  },
+  {
+   "symbol": "LDOUSDT",
+   "avg_daily_quote_volume": 98339414
+  },
+  {
+   "symbol": "ZROUSDT",
+   "avg_daily_quote_volume": 97456335
+  },
+  {
+   "symbol": "JASMYUSDT",
+   "avg_daily_quote_volume": 94136528
+  },
+  {
+   "symbol": "RSRUSDT",
+   "avg_daily_quote_volume": 92736428
+  },
+  {
+   "symbol": "IOUSDT",
+   "avg_daily_quote_volume": 92140873
+  },
+  {
+   "symbol": "RUNEUSDT",
+   "avg_daily_quote_volume": 90585467
+  },
+  {
+   "symbol": "XVGUSDT",
+   "avg_daily_quote_volume": 89340146
+  },
+  {
+   "symbol": "POLUSDT",
+   "avg_daily_quote_volume": 83486703
+  },
+  {
+   "symbol": "JTOUSDT",
+   "avg_daily_quote_volume": 83307959
+  },
+  {
+   "symbol": "SUSHIUSDT",
+   "avg_daily_quote_volume": 82080140
+  },
+  {
+   "symbol": "MEMEUSDT",
+   "avg_daily_quote_volume": 77399746
+  },
+  {
+   "symbol": "MANAUSDT",
+   "avg_daily_quote_volume": 75933458
+  },
+  {
+   "symbol": "PENDLEUSDT",
+   "avg_daily_quote_volume": 75497746
+  },
+  {
+   "symbol": "MKRUSDT",
+   "avg_daily_quote_volume": 74218301
+  },
+  {
+   "symbol": "IOTAUSDT",
+   "avg_daily_quote_volume": 71914902
+  },
+  {
+   "symbol": "CHZUSDT",
+   "avg_daily_quote_volume": 71147547
+  },
+  {
+   "symbol": "XTZUSDT",
+   "avg_daily_quote_volume": 71098000
+  },
+  {
+   "symbol": "THETAUSDT",
+   "avg_daily_quote_volume": 69856167
+  },
+  {
+   "symbol": "VETUSDT",
+   "avg_daily_quote_volume": 68329968
+  },
+  {
+   "symbol": "WUSDT",
+   "avg_daily_quote_volume": 67001542
+  },
+  {
+   "symbol": "1000RATSUSDT",
+   "avg_daily_quote_volume": 66081026
+  },
+  {
+   "symbol": "STRKUSDT",
+   "avg_daily_quote_volume": 63815203
+  },
+  {
+   "symbol": "ARUSDT",
+   "avg_daily_quote_volume": 60849259
+  },
+  {
+   "symbol": "AXSUSDT",
+   "avg_daily_quote_volume": 58943960
+  },
+  {
+   "symbol": "ARKUSDT",
+   "avg_daily_quote_volume": 57448324
+  },
+  {
+   "symbol": "CFXUSDT",
+   "avg_daily_quote_volume": 56172548
+  },
+  {
+   "symbol": "KSMUSDT",
+   "avg_daily_quote_volume": 55186347
+  },
+  {
+   "symbol": "PYTHUSDT",
+   "avg_daily_quote_volume": 54499710
+  },
+  {
+   "symbol": "CELOUSDT",
+   "avg_daily_quote_volume": 53320437
+  },
+  {
+   "symbol": "BLURUSDT",
+   "avg_daily_quote_volume": 52607148
+  },
+  {
+   "symbol": "RAREUSDT",
+   "avg_daily_quote_volume": 51436950
+  },
+  {
+   "symbol": "ZKUSDT",
+   "avg_daily_quote_volume": 49294046
+  },
+  {
+   "symbol": "GRTUSDT",
+   "avg_daily_quote_volume": 48866198
+  },
+  {
+   "symbol": "STORJUSDT",
+   "avg_daily_quote_volume": 48718139
+  },
+  {
+   "symbol": "ZECUSDT",
+   "avg_daily_quote_volume": 48509607
+  },
+  {
+   "symbol": "ZETAUSDT",
+   "avg_daily_quote_volume": 47818869
+  },
+  {
+   "symbol": "1000LUNCUSDT",
+   "avg_daily_quote_volume": 45343109
+  },
+  {
+   "symbol": "ALTUSDT",
+   "avg_daily_quote_volume": 44995354
+  },
+  {
+   "symbol": "BRETTUSDT",
+   "avg_daily_quote_volume": 43821570
+  },
+  {
+   "symbol": "LPTUSDT",
+   "avg_daily_quote_volume": 43756890
+  },
+  {
+   "symbol": "BBUSDT",
+   "avg_daily_quote_volume": 43311538
+  },
+  {
+   "symbol": "NEOUSDT",
+   "avg_daily_quote_volume": 42579840
+  },
+  {
+   "symbol": "ZRXUSDT",
+   "avg_daily_quote_volume": 42171221
+  },
+  {
+   "symbol": "BANANAUSDT",
+   "avg_daily_quote_volume": 41282681
+  },
+  {
+   "symbol": "PIXELUSDT",
+   "avg_daily_quote_volume": 40990808
+  },
+  {
+   "symbol": "XAIUSDT",
+   "avg_daily_quote_volume": 40927021
+  },
+  {
+   "symbol": "KASUSDT",
+   "avg_daily_quote_volume": 40923481
+  },
+  {
+   "symbol": "ALPHAUSDT",
+   "avg_daily_quote_volume": 39961520
+  },
+  {
+   "symbol": "FLOWUSDT",
+   "avg_daily_quote_volume": 39725087
+  },
+  {
+   "symbol": "TNSRUSDT",
+   "avg_daily_quote_volume": 39708474
+  },
+  {
+   "symbol": "COMPUSDT",
+   "avg_daily_quote_volume": 38550140
+  },
+  {
+   "symbol": "MYROUSDT",
+   "avg_daily_quote_volume": 38014999
+  },
+  {
+   "symbol": "FIDAUSDT",
+   "avg_daily_quote_volume": 37259055
+  },
+  {
+   "symbol": "AEVOUSDT",
+   "avg_daily_quote_volume": 37168383
+  },
+  {
+   "symbol": "LUNA2USDT",
+   "avg_daily_quote_volume": 35757868
+  },
+  {
+   "symbol": "SUNUSDT",
+   "avg_daily_quote_volume": 35516695
+  },
+  {
+   "symbol": "GLMUSDT",
+   "avg_daily_quote_volume": 34949794
+  },
+  {
+   "symbol": "IMXUSDT",
+   "avg_daily_quote_volume": 34921559
+  },
+  {
+   "symbol": "STEEMUSDT",
+   "avg_daily_quote_volume": 33927117
+  },
+  {
+   "symbol": "CAKEUSDT",
+   "avg_daily_quote_volume": 33848393
+  },
+  {
+   "symbol": "CKBUSDT",
+   "avg_daily_quote_volume": 33779249
+  },
+  {
+   "symbol": "YFIUSDT",
+   "avg_daily_quote_volume": 33501515
+  },
+  {
+   "symbol": "MINAUSDT",
+   "avg_daily_quote_volume": 33307183
+  },
+  {
+   "symbol": "ATAUSDT",
+   "avg_daily_quote_volume": 33043992
+  },
+  {
+   "symbol": "SUPERUSDT",
+   "avg_daily_quote_volume": 32681137
+  },
+  {
+   "symbol": "SSVUSDT",
+   "avg_daily_quote_volume": 32639128
+  },
+  {
+   "symbol": "BEAMXUSDT",
+   "avg_daily_quote_volume": 32558988
+  },
+  {
+   "symbol": "ONEUSDT",
+   "avg_daily_quote_volume": 32070071
+  },
+  {
+   "symbol": "DYMUSDT",
+   "avg_daily_quote_volume": 31990235
+  },
+  {
+   "symbol": "POLYXUSDT",
+   "avg_daily_quote_volume": 31707804
+  },
+  {
+   "symbol": "API3USDT",
+   "avg_daily_quote_volume": 30583312
+  },
+  {
+   "symbol": "RDNTUSDT",
+   "avg_daily_quote_volume": 30518525
+  },
+  {
+   "symbol": "YGGUSDT",
+   "avg_daily_quote_volume": 30449779
+  },
+  {
+   "symbol": "AUCTIONUSDT",
+   "avg_daily_quote_volume": 30222315
+  },
+  {
+   "symbol": "1INCHUSDT",
+   "avg_daily_quote_volume": 29933061
+  },
+  {
+   "symbol": "LISTAUSDT",
+   "avg_daily_quote_volume": 29815394
+  },
+  {
+   "symbol": "VIDTUSDT",
+   "avg_daily_quote_volume": 29770626
+  },
+  {
+   "symbol": "MANTAUSDT",
+   "avg_daily_quote_volume": 29679891
+  },
+  {
+   "symbol": "BNXUSDT",
+   "avg_daily_quote_volume": 29543605
+  },
+  {
+   "symbol": "STGUSDT",
+   "avg_daily_quote_volume": 29472142
+  },
+  {
+   "symbol": "USTCUSDT",
+   "avg_daily_quote_volume": 29144820
+  },
+  {
+   "symbol": "AXLUSDT",
+   "avg_daily_quote_volume": 29121691
+  },
+  {
+   "symbol": "UNFIUSDT",
+   "avg_daily_quote_volume": 27806942
+  },
+  {
+   "symbol": "GASUSDT",
+   "avg_daily_quote_volume": 26422231
+  },
+  {
+   "symbol": "AIUSDT",
+   "avg_daily_quote_volume": 26119742
+  },
+  {
+   "symbol": "ZILUSDT",
+   "avg_daily_quote_volume": 26056461
+  },
+  {
+   "symbol": "IDUSDT",
+   "avg_daily_quote_volume": 26015833
+  },
+  {
+   "symbol": "ROSEUSDT",
+   "avg_daily_quote_volume": 25720680
+  },
+  {
+   "symbol": "OGNUSDT",
+   "avg_daily_quote_volume": 25617392
+  },
+  {
+   "symbol": "SNXUSDT",
+   "avg_daily_quote_volume": 25606947
+  },
+  {
+   "symbol": "XMRUSDT",
+   "avg_daily_quote_volume": 25199944
+  },
+  {
+   "symbol": "EGLDUSDT",
+   "avg_daily_quote_volume": 25190905
+  },
+  {
+   "symbol": "ARPAUSDT",
+   "avg_daily_quote_volume": 24437987
+  },
+  {
+   "symbol": "UMAUSDT",
+   "avg_daily_quote_volume": 24435476
+  },
+  {
+   "symbol": "POWRUSDT",
+   "avg_daily_quote_volume": 24063599
+  },
+  {
+   "symbol": "LQTYUSDT",
+   "avg_daily_quote_volume": 23637098
+  },
+  {
+   "symbol": "STMXUSDT",
+   "avg_daily_quote_volume": 23538718
+  },
+  {
+   "symbol": "HOTUSDT",
+   "avg_daily_quote_volume": 23455571
+  },
+  {
+   "symbol": "DASHUSDT",
+   "avg_daily_quote_volume": 22969299
+  },
+  {
+   "symbol": "REZUSDT",
+   "avg_daily_quote_volume": 22693558
+  },
+  {
+   "symbol": "COTIUSDT",
+   "avg_daily_quote_volume": 22237669
+  },
+  {
+   "symbol": "PHBUSDT",
+   "avg_daily_quote_volume": 22066555
+  },
+  {
+   "symbol": "WOOUSDT",
+   "avg_daily_quote_volume": 21931583
+  },
+  {
+   "symbol": "VANRYUSDT",
+   "avg_daily_quote_volume": 21892319
+  },
+  {
+   "symbol": "KDAUSDT",
+   "avg_daily_quote_volume": 21665892
+  },
+  {
+   "symbol": "BAKEUSDT",
+   "avg_daily_quote_volume": 21601208
+  },
+  {
+   "symbol": "ALPACAUSDT",
+   "avg_daily_quote_volume": 21414166
+  },
+  {
+   "symbol": "COSUSDT",
+   "avg_daily_quote_volume": 21389777
+  },
+  {
+   "symbol": "SPELLUSDT",
+   "avg_daily_quote_volume": 21161311
+  },
+  {
+   "symbol": "PORTALUSDT",
+   "avg_daily_quote_volume": 21112262
+  },
+  {
+   "symbol": "OMNIUSDT",
+   "avg_daily_quote_volume": 20935497
+  },
+  {
+   "symbol": "BATUSDT",
+   "avg_daily_quote_volume": 20933802
+  },
+  {
+   "symbol": "QNTUSDT",
+   "avg_daily_quote_volume": 20493302
+  },
+  {
+   "symbol": "BICOUSDT",
+   "avg_daily_quote_volume": 20133760
+  },
+  {
+   "symbol": "TRUUSDT",
+   "avg_daily_quote_volume": 20084204
+  },
+  {
+   "symbol": "ENJUSDT",
+   "avg_daily_quote_volume": 20061232
+  },
+  {
+   "symbol": "KAVAUSDT",
+   "avg_daily_quote_volume": 19933666
+  },
+  {
+   "symbol": "ETHWUSDT",
+   "avg_daily_quote_volume": 19576648
+  },
+  {
+   "symbol": "SYNUSDT",
+   "avg_daily_quote_volume": 18998146
+  },
+  {
+   "symbol": "FXSUSDT",
+   "avg_daily_quote_volume": 18744963
+  },
+  {
+   "symbol": "LINAUSDT",
+   "avg_daily_quote_volume": 18694651
+  },
+  {
+   "symbol": "DARUSDT",
+   "avg_daily_quote_volume": 18540932
+  },
+  {
+   "symbol": "BSVUSDT",
+   "avg_daily_quote_volume": 18234318
+  },
+  {
+   "symbol": "ACEUSDT",
+   "avg_daily_quote_volume": 18123417
+  },
+  {
+   "symbol": "METISUSDT",
+   "avg_daily_quote_volume": 18080811
+  },
+  {
+   "symbol": "ALICEUSDT",
+   "avg_daily_quote_volume": 17935495
+  },
+  {
+   "symbol": "1000XECUSDT",
+   "avg_daily_quote_volume": 17786225
+  },
+  {
+   "symbol": "MOVRUSDT",
+   "avg_daily_quote_volume": 17782766
+  },
+  {
+   "symbol": "ORBSUSDT",
+   "avg_daily_quote_volume": 17211368
+  },
+  {
+   "symbol": "BLZUSDT",
+   "avg_daily_quote_volume": 17152798
+  },
+  {
+   "symbol": "SKLUSDT",
+   "avg_daily_quote_volume": 17136531
+  },
+  {
+   "symbol": "LRCUSDT",
+   "avg_daily_quote_volume": 16977343
+  },
+  {
+   "symbol": "IOTXUSDT",
+   "avg_daily_quote_volume": 16878245
+  },
+  {
+   "symbol": "FIOUSDT",
+   "avg_daily_quote_volume": 16644971
+  },
+  {
+   "symbol": "HIFIUSDT",
+   "avg_daily_quote_volume": 16283565
+  },
+  {
+   "symbol": "RENUSDT",
+   "avg_daily_quote_volume": 16232670
+  },
+  {
+   "symbol": "NFPUSDT",
+   "avg_daily_quote_volume": 16143950
+  },
+  {
+   "symbol": "MAGICUSDT",
+   "avg_daily_quote_volume": 15899361
+  },
+  {
+   "symbol": "CHRUSDT",
+   "avg_daily_quote_volume": 15824889
+  },
+  {
+   "symbol": "TUSDT",
+   "avg_daily_quote_volume": 15812432
+  },
+  {
+   "symbol": "RONINUSDT",
+   "avg_daily_quote_volume": 15742190
+  },
+  {
+   "symbol": "CHESSUSDT",
+   "avg_daily_quote_volume": 15625507
+  },
+  {
+   "symbol": "HIGHUSDT",
+   "avg_daily_quote_volume": 15555982
+  },
+  {
+   "symbol": "TOKENUSDT",
+   "avg_daily_quote_volume": 15451495
+  },
+  {
+   "symbol": "QTUMUSDT",
+   "avg_daily_quote_volume": 15405576
+  },
+  {
+   "symbol": "CYBERUSDT",
+   "avg_daily_quote_volume": 15351946
+  },
+  {
+   "symbol": "ASTRUSDT",
+   "avg_daily_quote_volume": 15331446
+  },
+  {
+   "symbol": "MAVIAUSDT",
+   "avg_daily_quote_volume": 15278335
+  },
+  {
+   "symbol": "C98USDT",
+   "avg_daily_quote_volume": 14994828
+  },
+  {
+   "symbol": "MTLUSDT",
+   "avg_daily_quote_volume": 14990331
+  },
+  {
+   "symbol": "GTCUSDT",
+   "avg_daily_quote_volume": 14898810
+  },
+  {
+   "symbol": "ONTUSDT",
+   "avg_daily_quote_volume": 14841182
+  },
+  {
+   "symbol": "HOOKUSDT",
+   "avg_daily_quote_volume": 14652335
+  },
+  {
+   "symbol": "RVNUSDT",
+   "avg_daily_quote_volume": 14641512
+  },
+  {
+   "symbol": "GMXUSDT",
+   "avg_daily_quote_volume": 14632892
+  },
+  {
+   "symbol": "LITUSDT",
+   "avg_daily_quote_volume": 14613626
+  },
+  {
+   "symbol": "CELRUSDT",
+   "avg_daily_quote_volume": 14608068
+  },
+  {
+   "symbol": "TLMUSDT",
+   "avg_daily_quote_volume": 14557525
+  },
+  {
+   "symbol": "ACHUSDT",
+   "avg_daily_quote_volume": 14444821
+  },
+  {
+   "symbol": "CTSIUSDT",
+   "avg_daily_quote_volume": 14290974
+  },
+  {
+   "symbol": "EDUUSDT",
+   "avg_daily_quote_volume": 14227696
+  },
+  {
+   "symbol": "KEYUSDT",
+   "avg_daily_quote_volume": 14169967
+  },
+  {
+   "symbol": "IOSTUSDT",
+   "avg_daily_quote_volume": 13750008
+  },
+  {
+   "symbol": "OXTUSDT",
+   "avg_daily_quote_volume": 13710964
+  },
+  {
+   "symbol": "ANKRUSDT",
+   "avg_daily_quote_volume": 13564968
+  },
+  {
+   "symbol": "MBOXUSDT",
+   "avg_daily_quote_volume": 13018412
+  },
+  {
+   "symbol": "AMBUSDT",
+   "avg_daily_quote_volume": 12814114
+  },
+  {
+   "symbol": "BELUSDT",
+   "avg_daily_quote_volume": 12714913
+  },
+  {
+   "symbol": "ILVUSDT",
+   "avg_daily_quote_volume": 12087568
+  },
+  {
+   "symbol": "LOOMUSDT",
+   "avg_daily_quote_volume": 11951358
+  },
+  {
+   "symbol": "ICXUSDT",
+   "avg_daily_quote_volume": 11620726
+  },
+  {
+   "symbol": "FLMUSDT",
+   "avg_daily_quote_volume": 11344031
+  },
+  {
+   "symbol": "GUSDT",
+   "avg_daily_quote_volume": 11169534
+  },
+  {
+   "symbol": "PERPUSDT",
+   "avg_daily_quote_volume": 10947794
+  },
+  {
+   "symbol": "TWTUSDT",
+   "avg_daily_quote_volume": 10835271
+  },
+  {
+   "symbol": "WAXPUSDT",
+   "avg_daily_quote_volume": 10797367
+  },
+  {
+   "symbol": "OMGUSDT",
+   "avg_daily_quote_volume": 10704629
+  },
+  {
+   "symbol": "GHSTUSDT",
+   "avg_daily_quote_volume": 10644661
+  },
+  {
+   "symbol": "MAVUSDT",
+   "avg_daily_quote_volume": 10634550
+  },
+  {
+   "symbol": "LEVERUSDT",
+   "avg_daily_quote_volume": 10603523
+  },
+  {
+   "symbol": "ONGUSDT",
+   "avg_daily_quote_volume": 10578413
+  },
+  {
+   "symbol": "DUSKUSDT",
+   "avg_daily_quote_volume": 10507334
+  },
+  {
+   "symbol": "XEMUSDT",
+   "avg_daily_quote_volume": 10205636
+  },
+  {
+   "symbol": "RLCUSDT",
+   "avg_daily_quote_volume": 10112107
+  },
+  {
+   "symbol": "DENTUSDT",
+   "avg_daily_quote_volume": 10108561
+  },
+  {
+   "symbol": "REIUSDT",
+   "avg_daily_quote_volume": 9897550
+  },
+  {
+   "symbol": "BANDUSDT",
+   "avg_daily_quote_volume": 9857494
+  },
+  {
+   "symbol": "BADGERUSDT",
+   "avg_daily_quote_volume": 9772921
+  },
+  {
+   "symbol": "BONDUSDT",
+   "avg_daily_quote_volume": 9577157
+  },
+  {
+   "symbol": "XVSUSDT",
+   "avg_daily_quote_volume": 9383629
+  },
+  {
+   "symbol": "RPLUSDT",
+   "avg_daily_quote_volume": 9343165
+  },
+  {
+   "symbol": "VOXELUSDT",
+   "avg_daily_quote_volume": 8999268
+  },
+  {
+   "symbol": "JOEUSDT",
+   "avg_daily_quote_volume": 8722425
+  },
+  {
+   "symbol": "DODOXUSDT",
+   "avg_daily_quote_volume": 8631325
+  },
+  {
+   "symbol": "KNCUSDT",
+   "avg_daily_quote_volume": 8624371
+  },
+  {
+   "symbol": "NMRUSDT",
+   "avg_daily_quote_volume": 8600638
+  },
+  {
+   "symbol": "LSKUSDT",
+   "avg_daily_quote_volume": 8402419
+  },
+  {
+   "symbol": "NTRNUSDT",
+   "avg_daily_quote_volume": 8221117
+  },
+  {
+   "symbol": "BSWUSDT",
+   "avg_daily_quote_volume": 7791802
+  },
+  {
+   "symbol": "BALUSDT",
+   "avg_daily_quote_volume": 7788984
+  },
+  {
+   "symbol": "SYSUSDT",
+   "avg_daily_quote_volume": 7421326
+  },
+  {
+   "symbol": "NULSUSDT",
+   "avg_daily_quote_volume": 7341468
+  },
+  {
+   "symbol": "SFPUSDT",
+   "avg_daily_quote_volume": 7228320
+  },
+  {
+   "symbol": "HFTUSDT",
+   "avg_daily_quote_volume": 7024022
+  },
+  {
+   "symbol": "FLUXUSDT",
+   "avg_daily_quote_volume": 7001206
+  },
+  {
+   "symbol": "NKNUSDT",
+   "avg_daily_quote_volume": 6774687
+  },
+  {
+   "symbol": "QUICKUSDT",
+   "avg_daily_quote_volume": 6537946
+  },
+  {
+   "symbol": "RIFUSDT",
+   "avg_daily_quote_volume": 6449098
+  },
+  {
+   "symbol": "COMBOUSDT",
+   "avg_daily_quote_volume": 6260607
+  },
+  {
+   "symbol": "LOKAUSDT",
+   "avg_daily_quote_volume": 6205443
+  },
+  {
+   "symbol": "BNTUSDT",
+   "avg_daily_quote_volume": 4850142
+  },
+  {
+   "symbol": "KLAYUSDT",
+   "avg_daily_quote_volume": 1771260
+  }
+ ]
+}
