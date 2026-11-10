@@ -64,7 +64,7 @@ def all_block_trades(syms, group, blocks):
                             tr = run(sym, m1, b, side, lim, dist, sabs, a, z, mins, be, fund)
                             if len(tr):
                                 res.setdefault(((tf, en, st, h, be, sd), a), []).append(
-                                    tr[["symbol", "side", "entry_time", "exit_time", "reason", "R", "pnl", "stop_pct", "cost"]])
+                                    tr[["symbol", "side", "entry_time", "exit_time", "reason", "R", "pnl", "stop_pct", "cost", "minutes"]])
         print(group or "main", sym, "done", flush=True)
     return {k: pd.concat(v, ignore_index=True) for k, v in res.items()}
 

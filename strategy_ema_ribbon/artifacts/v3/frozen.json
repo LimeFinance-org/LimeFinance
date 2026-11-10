@@ -6,7 +6,7 @@
     "ema2_data.py": "6b35523bb992f642710a17b38b1d57c2f0dae0ec434913a82a1423c4fd6261d7",
     "ema2_backtest.py": "38142651a232b0f139939b942b211290e38f1a28d2fb4c65a60764f7667516c3",
     "ema3_config.py": "f0d4ee13b2582a9d40f7d59c7cbce0dbe535e63450a5e3f3c9efb6f8ac286faa",
-    "ema3_walkforward.py": "89cb0c768d033d8a36a5e47e7c12c02c1b843cc0635758524453795839367c0a"
+    "ema3_walkforward.py": "53b44cf6a5fe2de03ba2201efc21daa3bc46aac22ed49b738e2650aedc835175"
   },
   "windows": {
     "12m": 12,
