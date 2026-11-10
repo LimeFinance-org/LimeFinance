@@ -1,0 +1,681 @@
+{
+ "monthly_corr_R": 0.153,
+ "single": {
+  "EMA@0.50%": {
+   "trades": 1283,
+   "final_multiple": 1.078,
+   "total_return_pct": 7.8,
+   "cagr_pct": 1.6,
+   "max_dd_pct": 28.1,
+   "calmar": 0.06,
+   "sharpe_monthly": 0.18,
+   "worst_month_pct": -13.7,
+   "positive_months": 0.47,
+   "max_leverage": 1.98,
+   "skipped_by_gross_cap": 0
+  },
+  "EMA@1.00%": {
+   "trades": 1283,
+   "final_multiple": 0.865,
+   "total_return_pct": -13.5,
+   "cagr_pct": -3.1,
+   "max_dd_pct": 51.4,
+   "calmar": -0.06,
+   "sharpe_monthly": 0.14,
+   "worst_month_pct": -26.0,
+   "positive_months": 0.46,
+   "max_leverage": 2.98,
+   "skipped_by_gross_cap": 6
+  },
+  "EMA@2.00%": {
+   "trades": 1283,
+   "final_multiple": 0.236,
+   "total_return_pct": -76.4,
+   "cagr_pct": -26.8,
+   "max_dd_pct": 90.2,
+   "calmar": -0.3,
+   "sharpe_monthly": -0.02,
+   "worst_month_pct": -44.3,
+   "positive_months": 0.47,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 228
+  },
+  "WICK@0.50%": {
+   "trades": 713,
+   "final_multiple": 1.408,
+   "total_return_pct": 40.8,
+   "cagr_pct": 7.7,
+   "max_dd_pct": 7.7,
+   "calmar": 0.99,
+   "sharpe_monthly": 1.04,
+   "worst_month_pct": -4.4,
+   "positive_months": 0.55,
+   "max_leverage": 2.97,
+   "skipped_by_gross_cap": 6
+  },
+  "WICK@1.00%": {
+   "trades": 713,
+   "final_multiple": 2.192,
+   "total_return_pct": 119.2,
+   "cagr_pct": 18.4,
+   "max_dd_pct": 13.8,
+   "calmar": 1.33,
+   "sharpe_monthly": 1.33,
+   "worst_month_pct": -8.6,
+   "positive_months": 0.61,
+   "max_leverage": 2.97,
+   "skipped_by_gross_cap": 53
+  },
+  "WICK@2.00%": {
+   "trades": 713,
+   "final_multiple": 5.195,
+   "total_return_pct": 419.5,
+   "cagr_pct": 42.7,
+   "max_dd_pct": 21.2,
+   "calmar": 2.01,
+   "sharpe_monthly": 1.72,
+   "worst_month_pct": -12.9,
+   "positive_months": 0.66,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 142
+  }
+ },
+ "by_ratio_and_dd": {
+  "只做均线带|15%": {
+   "risk_unit": 0.00249,
+   "risk_per_trade": {
+    "EMA": 0.00249,
+    "WICK": 0.0
+   },
+   "trades": 1283,
+   "final_multiple": 1.074,
+   "total_return_pct": 7.4,
+   "cagr_pct": 1.6,
+   "max_dd_pct": 15.0,
+   "calmar": 0.1,
+   "sharpe_monthly": 0.19,
+   "worst_month_pct": -7.0,
+   "positive_months": 0.47,
+   "max_leverage": 0.98,
+   "skipped_by_gross_cap": 0
+  },
+  "只做均线带|25%": {
+   "risk_unit": 0.00438,
+   "risk_per_trade": {
+    "EMA": 0.00438,
+    "WICK": 0.0
+   },
+   "trades": 1283,
+   "final_multiple": 1.084,
+   "total_return_pct": 8.4,
+   "cagr_pct": 1.8,
+   "max_dd_pct": 25.0,
+   "calmar": 0.07,
+   "sharpe_monthly": 0.18,
+   "worst_month_pct": -12.0,
+   "positive_months": 0.47,
+   "max_leverage": 1.73,
+   "skipped_by_gross_cap": 0
+  },
+  "只做均线带|35%": {
+   "risk_unit": 0.00649,
+   "risk_per_trade": {
+    "EMA": 0.00649,
+    "WICK": 0.0
+   },
+   "trades": 1283,
+   "final_multiple": 1.049,
+   "total_return_pct": 4.9,
+   "cagr_pct": 1.0,
+   "max_dd_pct": 35.0,
+   "calmar": 0.03,
+   "sharpe_monthly": 0.17,
+   "worst_month_pct": -17.5,
+   "positive_months": 0.47,
+   "max_leverage": 2.6,
+   "skipped_by_gross_cap": 0
+  },
+  "只做插针|15%": {
+   "risk_unit": 0.01094,
+   "risk_per_trade": {
+    "EMA": 0.0,
+    "WICK": 0.01094
+   },
+   "trades": 713,
+   "final_multiple": 2.524,
+   "total_return_pct": 152.4,
+   "cagr_pct": 22.1,
+   "max_dd_pct": 15.0,
+   "calmar": 1.47,
+   "sharpe_monthly": 1.42,
+   "worst_month_pct": -9.4,
+   "positive_months": 0.61,
+   "max_leverage": 2.99,
+   "skipped_by_gross_cap": 61
+  },
+  "只做插针|25%": {
+   "risk_unit": 0.0499,
+   "risk_per_trade": {
+    "EMA": 0.0,
+    "WICK": 0.0499
+   },
+   "trades": 713,
+   "final_multiple": 9.278,
+   "total_return_pct": 827.8,
+   "cagr_pct": 61.7,
+   "max_dd_pct": 23.5,
+   "calmar": 2.63,
+   "sharpe_monthly": 1.79,
+   "worst_month_pct": -17.1,
+   "positive_months": 0.64,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 207
+  },
+  "只做插针|35%": {
+   "risk_unit": 0.05,
+   "risk_per_trade": {
+    "EMA": 0.0,
+    "WICK": 0.05
+   },
+   "trades": 713,
+   "final_multiple": 10.593,
+   "total_return_pct": 959.3,
+   "cagr_pct": 66.4,
+   "max_dd_pct": 23.5,
+   "calmar": 2.83,
+   "sharpe_monthly": 1.82,
+   "worst_month_pct": -17.1,
+   "positive_months": 0.66,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 172
+  },
+  "1:1|15%": {
+   "risk_unit": 0.00241,
+   "risk_per_trade": {
+    "EMA": 0.00241,
+    "WICK": 0.00241
+   },
+   "trades": 1996,
+   "final_multiple": 1.244,
+   "total_return_pct": 24.4,
+   "cagr_pct": 4.8,
+   "max_dd_pct": 15.0,
+   "calmar": 0.32,
+   "sharpe_monthly": 0.45,
+   "worst_month_pct": -7.9,
+   "positive_months": 0.53,
+   "max_leverage": 2.68,
+   "skipped_by_gross_cap": 0
+  },
+  "1:1|25%": {
+   "risk_unit": 0.00422,
+   "risk_per_trade": {
+    "EMA": 0.00422,
+    "WICK": 0.00422
+   },
+   "trades": 1996,
+   "final_multiple": 1.447,
+   "total_return_pct": 44.7,
+   "cagr_pct": 8.3,
+   "max_dd_pct": 25.0,
+   "calmar": 0.33,
+   "sharpe_monthly": 0.48,
+   "worst_month_pct": -13.6,
+   "positive_months": 0.53,
+   "max_leverage": 2.99,
+   "skipped_by_gross_cap": 14
+  },
+  "1:1|35%": {
+   "risk_unit": 0.00627,
+   "risk_per_trade": {
+    "EMA": 0.00627,
+    "WICK": 0.00627
+   },
+   "trades": 1996,
+   "final_multiple": 1.675,
+   "total_return_pct": 67.5,
+   "cagr_pct": 11.8,
+   "max_dd_pct": 35.0,
+   "calmar": 0.34,
+   "sharpe_monthly": 0.51,
+   "worst_month_pct": -17.4,
+   "positive_months": 0.53,
+   "max_leverage": 2.99,
+   "skipped_by_gross_cap": 64
+  },
+  "1:2|15%": {
+   "risk_unit": 0.00226,
+   "risk_per_trade": {
+    "EMA": 0.00226,
+    "WICK": 0.00452
+   },
+   "trades": 1996,
+   "final_multiple": 1.455,
+   "total_return_pct": 45.5,
+   "cagr_pct": 8.4,
+   "max_dd_pct": 15.0,
+   "calmar": 0.56,
+   "sharpe_monthly": 0.68,
+   "worst_month_pct": -8.5,
+   "positive_months": 0.58,
+   "max_leverage": 2.92,
+   "skipped_by_gross_cap": 9
+  },
+  "1:2|25%": {
+   "risk_unit": 0.00397,
+   "risk_per_trade": {
+    "EMA": 0.00397,
+    "WICK": 0.00794
+   },
+   "trades": 1996,
+   "final_multiple": 2.003,
+   "total_return_pct": 100.3,
+   "cagr_pct": 16.2,
+   "max_dd_pct": 25.0,
+   "calmar": 0.65,
+   "sharpe_monthly": 0.78,
+   "worst_month_pct": -11.1,
+   "positive_months": 0.6,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 59
+  },
+  "1:2|35%": {
+   "risk_unit": 0.00566,
+   "risk_per_trade": {
+    "EMA": 0.00566,
+    "WICK": 0.01133
+   },
+   "trades": 1996,
+   "final_multiple": 2.643,
+   "total_return_pct": 164.3,
+   "cagr_pct": 23.3,
+   "max_dd_pct": 35.0,
+   "calmar": 0.67,
+   "sharpe_monthly": 0.82,
+   "worst_month_pct": -15.7,
+   "positive_months": 0.56,
+   "max_leverage": 2.99,
+   "skipped_by_gross_cap": 128
+  },
+  "1:3|15%": {
+   "risk_unit": 0.00197,
+   "risk_per_trade": {
+    "EMA": 0.00197,
+    "WICK": 0.00592
+   },
+   "trades": 1996,
+   "final_multiple": 1.638,
+   "total_return_pct": 63.8,
+   "cagr_pct": 11.2,
+   "max_dd_pct": 15.0,
+   "calmar": 0.75,
+   "sharpe_monthly": 0.86,
+   "worst_month_pct": -7.8,
+   "positive_months": 0.61,
+   "max_leverage": 2.96,
+   "skipped_by_gross_cap": 19
+  },
+  "1:3|25%": {
+   "risk_unit": 0.00337,
+   "risk_per_trade": {
+    "EMA": 0.00337,
+    "WICK": 0.01012
+   },
+   "trades": 1996,
+   "final_multiple": 2.623,
+   "total_return_pct": 162.3,
+   "cagr_pct": 23.1,
+   "max_dd_pct": 25.0,
+   "calmar": 0.92,
+   "sharpe_monthly": 1.02,
+   "worst_month_pct": -11.4,
+   "positive_months": 0.6,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 83
+  },
+  "1:3|35%": {
+   "risk_unit": 0.00518,
+   "risk_per_trade": {
+    "EMA": 0.00518,
+    "WICK": 0.01553
+   },
+   "trades": 1996,
+   "final_multiple": 3.562,
+   "total_return_pct": 256.2,
+   "cagr_pct": 31.5,
+   "max_dd_pct": 34.8,
+   "calmar": 0.91,
+   "sharpe_monthly": 1.01,
+   "worst_month_pct": -15.1,
+   "positive_months": 0.6,
+   "max_leverage": 3.0,
+   "skipped_by_gross_cap": 180
+  },
+  "2:1|15%": {
+   "risk_unit": 0.00123,
+   "risk_per_trade": {
+    "EMA": 0.00245,
+    "WICK": 0.00123
+   },
+   "trades": 1996,
+   "final_multiple": 1.159,
+   "total_return_pct": 15.9,
+   "cagr_pct": 3.2,
+   "max_dd_pct": 15.0,
+   "calmar": 0.22,
+   "sharpe_monthly": 0.33,
+   "worst_month_pct": -7.4,
+   "positive_months": 0.53,
+   "max_leverage": 1.74,
+   "skipped_by_gross_cap": 0
+  },
+  "2:1|25%": {
+   "risk_unit": 0.00215,
+   "risk_per_trade": {
+    "EMA": 0.00431,
+    "WICK": 0.00215
+   },
+   "trades": 1996,
+   "final_multiple": 1.238,
+   "total_return_pct": 23.8,
+   "cagr_pct": 4.7,
+   "max_dd_pct": 25.0,
+   "calmar": 0.19,
+   "sharpe_monthly": 0.33,
+   "worst_month_pct": -12.8,
+   "positive_months": 0.53,
+   "max_leverage": 2.85,
+   "skipped_by_gross_cap": 1
+  },
+  "2:1|35%": {
+   "risk_unit": 0.0032,
+   "risk_per_trade": {
+    "EMA": 0.0064,
+    "WICK": 0.0032
+   },
+   "trades": 1996,
+   "final_multiple": 1.314,
+   "total_return_pct": 31.4,
+   "cagr_pct": 6.1,
+   "max_dd_pct": 35.0,
+   "calmar": 0.17,
+   "sharpe_monthly": 0.34,
+   "worst_month_pct": -18.7,
+   "positive_months": 0.53,
+   "max_leverage": 2.97,
+   "skipped_by_gross_cap": 19
+  }
+ },
+ "causal_check": {
+  "只做均线带": {
+   "risk_per_trade": {
+    "EMA": 0.00438,
+    "WICK": 0.0
+   },
+   "dev_2022_2024": {
+    "trades": 750,
+    "final_multiple": 1.157,
+    "total_return_pct": 15.7,
+    "cagr_pct": 5.3,
+    "max_dd_pct": 25.0,
+    "calmar": 0.21,
+    "sharpe_monthly": 0.36,
+    "worst_month_pct": -12.0,
+    "positive_months": 0.54,
+    "max_leverage": 1.47,
+    "skipped_by_gross_cap": 0
+   },
+   "test_2025_2026_orig12": {
+    "trades": 533,
+    "final_multiple": 0.937,
+    "total_return_pct": -6.3,
+    "cagr_pct": -3.5,
+    "max_dd_pct": 18.8,
+    "calmar": -0.19,
+    "sharpe_monthly": -0.08,
+    "worst_month_pct": -8.4,
+    "positive_months": 0.35,
+    "max_leverage": 1.73,
+    "skipped_by_gross_cap": 0
+   },
+   "test_2025_2026_26coins": {
+    "trades": 1133,
+    "final_multiple": 0.848,
+    "total_return_pct": -15.2,
+    "cagr_pct": -8.6,
+    "max_dd_pct": 42.7,
+    "calmar": -0.2,
+    "sharpe_monthly": -0.05,
+    "worst_month_pct": -18.9,
+    "positive_months": 0.52,
+    "max_leverage": 2.59,
+    "skipped_by_gross_cap": 0
+   }
+  },
+  "只做插针": {
+   "risk_per_trade": {
+    "EMA": 0.0,
+    "WICK": 0.0499
+   },
+   "dev_2022_2024": {
+    "trades": 557,
+    "final_multiple": 4.425,
+    "total_return_pct": 342.5,
+    "cagr_pct": 70.0,
+    "max_dd_pct": 23.5,
+    "calmar": 2.98,
+    "sharpe_monthly": 1.79,
+    "worst_month_pct": -17.1,
+    "positive_months": 0.62,
+    "max_leverage": 3.0,
+    "skipped_by_gross_cap": 177
+   },
+   "test_2025_2026_orig12": {
+    "trades": 156,
+    "final_multiple": 2.214,
+    "total_return_pct": 121.4,
+    "cagr_pct": 54.4,
+    "max_dd_pct": 10.8,
+    "calmar": 5.06,
+    "sharpe_monthly": 1.91,
+    "worst_month_pct": -4.2,
+    "positive_months": 0.73,
+    "max_leverage": 3.0,
+    "skipped_by_gross_cap": 26
+   },
+   "test_2025_2026_26coins": {
+    "trades": 278,
+    "final_multiple": 3.272,
+    "total_return_pct": 227.2,
+    "cagr_pct": 91.2,
+    "max_dd_pct": 21.3,
+    "calmar": 4.28,
+    "sharpe_monthly": 2.06,
+    "worst_month_pct": -15.9,
+    "positive_months": 0.77,
+    "max_leverage": 3.0,
+    "skipped_by_gross_cap": 81
+   }
+  },
+  "1:1": {
+   "risk_per_trade": {
+    "EMA": 0.00422,
+    "WICK": 0.00422
+   },
+   "dev_2022_2024": {
+    "trades": 1307,
+    "final_multiple": 1.456,
+    "total_return_pct": 45.6,
+    "cagr_pct": 14.3,
+    "max_dd_pct": 25.0,
+    "calmar": 0.57,
+    "sharpe_monthly": 0.73,
+    "worst_month_pct": -13.6,
+    "positive_months": 0.6,
+    "max_leverage": 2.99,
+    "skipped_by_gross_cap": 14
+   },
+   "test_2025_2026_orig12": {
+    "trades": 689,
+    "final_multiple": 0.994,
+    "total_return_pct": -0.6,
+    "cagr_pct": -0.3,
+    "max_dd_pct": 16.8,
+    "calmar": -0.02,
+    "sharpe_monthly": 0.08,
+    "worst_month_pct": -8.2,
+    "positive_months": 0.39,
+    "max_leverage": 2.81,
+    "skipped_by_gross_cap": 0
+   },
+   "test_2025_2026_26coins": {
+    "trades": 1411,
+    "final_multiple": 1.015,
+    "total_return_pct": 1.5,
+    "cagr_pct": 0.8,
+    "max_dd_pct": 41.3,
+    "calmar": 0.02,
+    "sharpe_monthly": 0.2,
+    "worst_month_pct": -18.1,
+    "positive_months": 0.52,
+    "max_leverage": 2.99,
+    "skipped_by_gross_cap": 27
+   }
+  },
+  "1:2": {
+   "risk_per_trade": {
+    "EMA": 0.00397,
+    "WICK": 0.00794
+   },
+   "dev_2022_2024": {
+    "trades": 1307,
+    "final_multiple": 1.786,
+    "total_return_pct": 78.6,
+    "cagr_pct": 23.0,
+    "max_dd_pct": 25.0,
+    "calmar": 0.92,
+    "sharpe_monthly": 1.01,
+    "worst_month_pct": -11.1,
+    "positive_months": 0.66,
+    "max_leverage": 3.0,
+    "skipped_by_gross_cap": 50
+   },
+   "test_2025_2026_orig12": {
+    "trades": 689,
+    "final_multiple": 1.121,
+    "total_return_pct": 12.1,
+    "cagr_pct": 6.5,
+    "max_dd_pct": 15.5,
+    "calmar": 0.42,
+    "sharpe_monthly": 0.39,
+    "worst_month_pct": -7.8,
+    "positive_months": 0.48,
+    "max_leverage": 2.92,
+    "skipped_by_gross_cap": 9
+   },
+   "test_2025_2026_26coins": {
+    "trades": 1411,
+    "final_multiple": 1.177,
+    "total_return_pct": 17.7,
+    "cagr_pct": 9.3,
+    "max_dd_pct": 38.5,
+    "calmar": 0.24,
+    "sharpe_monthly": 0.4,
+    "worst_month_pct": -16.9,
+    "positive_months": 0.52,
+    "max_leverage": 2.99,
+    "skipped_by_gross_cap": 54
+   }
+  },
+  "1:3": {
+   "risk_per_trade": {
+    "EMA": 0.00337,
+    "WICK": 0.01012
+   },
+   "dev_2022_2024": {
+    "trades": 1307,
+    "final_multiple": 2.181,
+    "total_return_pct": 118.1,
+    "cagr_pct": 32.1,
+    "max_dd_pct": 25.0,
+    "calmar": 1.28,
+    "sharpe_monthly": 1.26,
+    "worst_month_pct": -11.4,
+    "positive_months": 0.66,
+    "max_leverage": 3.0,
+    "skipped_by_gross_cap": 70
+   },
+   "test_2025_2026_orig12": {
+    "trades": 689,
+    "final_multiple": 1.202,
+    "total_return_pct": 20.2,
+    "cagr_pct": 10.6,
+    "max_dd_pct": 14.5,
+    "calmar": 0.73,
+    "sharpe_monthly": 0.59,
+    "worst_month_pct": -6.8,
+    "positive_months": 0.48,
+    "max_leverage": 2.89,
+    "skipped_by_gross_cap": 13
+   },
+   "test_2025_2026_26coins": {
+    "trades": 1411,
+    "final_multiple": 1.341,
+    "total_return_pct": 34.1,
+    "cagr_pct": 17.4,
+    "max_dd_pct": 33.4,
+    "calmar": 0.52,
+    "sharpe_monthly": 0.59,
+    "worst_month_pct": -14.3,
+    "positive_months": 0.52,
+    "max_leverage": 2.98,
+    "skipped_by_gross_cap": 61
+   }
+  },
+  "2:1": {
+   "risk_per_trade": {
+    "EMA": 0.00431,
+    "WICK": 0.00215
+   },
+   "dev_2022_2024": {
+    "trades": 1307,
+    "final_multiple": 1.284,
+    "total_return_pct": 28.4,
+    "cagr_pct": 9.3,
+    "max_dd_pct": 25.0,
+    "calmar": 0.37,
+    "sharpe_monthly": 0.54,
+    "worst_month_pct": -12.8,
+    "positive_months": 0.6,
+    "max_leverage": 2.85,
+    "skipped_by_gross_cap": 1
+   },
+   "test_2025_2026_orig12": {
+    "trades": 689,
+    "final_multiple": 0.964,
+    "total_return_pct": -3.6,
+    "cagr_pct": -2.0,
+    "max_dd_pct": 17.9,
+    "calmar": -0.11,
+    "sharpe_monthly": -0.01,
+    "worst_month_pct": -8.3,
+    "positive_months": 0.39,
+    "max_leverage": 2.14,
+    "skipped_by_gross_cap": 0
+   },
+   "test_2025_2026_26coins": {
+    "trades": 1411,
+    "final_multiple": 0.903,
+    "total_return_pct": -9.7,
+    "cagr_pct": -5.4,
+    "max_dd_pct": 42.2,
+    "calmar": -0.13,
+    "sharpe_monthly": 0.04,
+    "worst_month_pct": -18.5,
+    "positive_months": 0.48,
+    "max_leverage": 2.98,
+    "skipped_by_gross_cap": 3
+   }
+  }
+ }
+}
