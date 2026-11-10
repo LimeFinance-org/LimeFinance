@@ -1,0 +1,348 @@
+{
+  "run_at": "2026-11-10T19:41:21.101184+00:00",
+  "selected": {
+    "tf": "4h",
+    "entry": "M_align",
+    "stop": "ema80",
+    "htf": "none",
+    "be": 0.0
+  },
+  "time_holdout": {
+    "period": [
+      "2020-07-01",
+      "2021-12-31 23:59"
+    ],
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "DOGEUSDT",
+      "ADAUSDT",
+      "AVAXUSDT",
+      "LINKUSDT",
+      "LTCUSDT",
+      "DOTUSDT",
+      "TRXUSDT"
+    ],
+    "strategy": {
+      "trades": 415,
+      "tp_rate": 0.294,
+      "win_rate": 0.3639,
+      "avg_R": 0.2371,
+      "avg_cost_R": 0.0215,
+      "realized_payoff": 2.367,
+      "portfolio_net_return_pct": 49.2,
+      "portfolio_max_drawdown_pct": 14.39,
+      "profit_factor": 1.354,
+      "trades_per_month": 23.0,
+      "avg_win_R": 2.493,
+      "avg_loss_R": -1.053,
+      "median_stop_pct": 7.974,
+      "median_hold_hours": 110.0,
+      "max_consecutive_losses": 14,
+      "portfolio_net_excl_top10_pct": 33.68,
+      "long": {
+        "trades": 285,
+        "avg_R": 0.3741,
+        "pnl_pct": 53.31
+      },
+      "short": {
+        "trades": 130,
+        "avg_R": -0.0632,
+        "pnl_pct": -4.11
+      },
+      "by_symbol": {
+        "ADAUSDT": {
+          "trades": 39,
+          "avg_R": 0.6896,
+          "pnl_pct": 13.45
+        },
+        "AVAXUSDT": {
+          "trades": 26,
+          "avg_R": 0.0127,
+          "pnl_pct": 0.17
+        },
+        "BNBUSDT": {
+          "trades": 35,
+          "avg_R": 0.3949,
+          "pnl_pct": 6.91
+        },
+        "BTCUSDT": {
+          "trades": 39,
+          "avg_R": 0.3051,
+          "pnl_pct": 5.95
+        },
+        "DOGEUSDT": {
+          "trades": 28,
+          "avg_R": 0.101,
+          "pnl_pct": 1.41
+        },
+        "DOTUSDT": {
+          "trades": 31,
+          "avg_R": 0.0715,
+          "pnl_pct": 1.11
+        },
+        "ETHUSDT": {
+          "trades": 28,
+          "avg_R": 0.3339,
+          "pnl_pct": 4.67
+        },
+        "LINKUSDT": {
+          "trades": 42,
+          "avg_R": 0.0441,
+          "pnl_pct": 0.93
+        },
+        "LTCUSDT": {
+          "trades": 37,
+          "avg_R": 0.4488,
+          "pnl_pct": 8.3
+        },
+        "SOLUSDT": {
+          "trades": 23,
+          "avg_R": 0.6245,
+          "pnl_pct": 7.18
+        },
+        "TRXUSDT": {
+          "trades": 48,
+          "avg_R": 0.0071,
+          "pnl_pct": 0.17
+        },
+        "XRPUSDT": {
+          "trades": 39,
+          "avg_R": -0.054,
+          "pnl_pct": -1.05
+        }
+      },
+      "R_by_exit": {
+        "forced_end": {
+          "n": 10,
+          "sum_R": 9.4
+        },
+        "stop": {
+          "n": 256,
+          "sum_R": -274.2
+        },
+        "stop_gap": {
+          "n": 1,
+          "sum_R": -1.1
+        },
+        "timeout": {
+          "n": 26,
+          "sum_R": 12.7
+        },
+        "tp": {
+          "n": 122,
+          "sum_R": 351.5
+        }
+      },
+      "by_quarter_pnl_pct": {
+        "2020Q3": 3.95,
+        "2020Q4": 1.26,
+        "2021Q1": 8.54,
+        "2021Q2": 1.38,
+        "2021Q3": 17.25,
+        "2021Q4": 12.1,
+        "2022Q1": 4.71
+      }
+    },
+    "mirror": {
+      "trades": 411,
+      "tp_rate": 0.1703,
+      "win_rate": 0.2311,
+      "avg_R": -0.1585,
+      "avg_cost_R": 0.0209,
+      "realized_payoff": 2.609,
+      "portfolio_net_return_pct": -32.57,
+      "portfolio_max_drawdown_pct": 37.93,
+      "profit_factor": 0.784
+    },
+    "coin_share_positive": 0.917,
+    "gates": {
+      "交易数 ≥ 100": true,
+      "平均 R ≥ 0.05": true,
+      "Profit Factor ≥ 1.15": true,
+      "最大回撤 ≤ 30.0%": true,
+      "盈利币种占比 ≥ 60%": true,
+      "平均 R 比反向对照高 ≥ 0.1": true
+    },
+    "passed": true
+  },
+  "coin_holdout": {
+    "period": [
+      "2025-01-01",
+      "2026-10-31 23:59"
+    ],
+    "symbols": [
+      "AAVEUSDT",
+      "APTUSDT",
+      "ARBUSDT",
+      "ATOMUSDT",
+      "BCHUSDT",
+      "ETCUSDT",
+      "FILUSDT",
+      "ICPUSDT",
+      "INJUSDT",
+      "NEARUSDT",
+      "OPUSDT",
+      "SUIUSDT",
+      "UNIUSDT",
+      "XLMUSDT"
+    ],
+    "strategy": {
+      "trades": 698,
+      "tp_rate": 0.2163,
+      "win_rate": 0.298,
+      "avg_R": 0.0115,
+      "avg_cost_R": 0.028,
+      "realized_payoff": 2.394,
+      "portfolio_net_return_pct": 4.02,
+      "portfolio_max_drawdown_pct": 51.12,
+      "profit_factor": 1.016,
+      "trades_per_month": 31.8,
+      "avg_win_R": 2.437,
+      "avg_loss_R": -1.018,
+      "median_stop_pct": 6.475,
+      "median_hold_hours": 90.7,
+      "max_consecutive_losses": 26,
+      "portfolio_net_excl_top10_pct": -11.16,
+      "long": {
+        "trades": 268,
+        "avg_R": -0.217,
+        "pnl_pct": -29.07
+      },
+      "short": {
+        "trades": 430,
+        "avg_R": 0.1539,
+        "pnl_pct": 33.1
+      },
+      "by_symbol": {
+        "AAVEUSDT": {
+          "trades": 49,
+          "avg_R": 0.1854,
+          "pnl_pct": 4.54
+        },
+        "APTUSDT": {
+          "trades": 45,
+          "avg_R": -0.1921,
+          "pnl_pct": -4.32
+        },
+        "ARBUSDT": {
+          "trades": 50,
+          "avg_R": 0.2761,
+          "pnl_pct": 6.9
+        },
+        "ATOMUSDT": {
+          "trades": 45,
+          "avg_R": 0.0081,
+          "pnl_pct": 0.18
+        },
+        "BCHUSDT": {
+          "trades": 59,
+          "avg_R": -0.0174,
+          "pnl_pct": -0.51
+        },
+        "ETCUSDT": {
+          "trades": 53,
+          "avg_R": -0.158,
+          "pnl_pct": -4.19
+        },
+        "FILUSDT": {
+          "trades": 56,
+          "avg_R": -0.0873,
+          "pnl_pct": -2.45
+        },
+        "ICPUSDT": {
+          "trades": 55,
+          "avg_R": 0.025,
+          "pnl_pct": 0.69
+        },
+        "INJUSDT": {
+          "trades": 43,
+          "avg_R": 0.395,
+          "pnl_pct": 8.49
+        },
+        "NEARUSDT": {
+          "trades": 39,
+          "avg_R": 0.1253,
+          "pnl_pct": 2.44
+        },
+        "OPUSDT": {
+          "trades": 59,
+          "avg_R": -0.0471,
+          "pnl_pct": -1.39
+        },
+        "SUIUSDT": {
+          "trades": 39,
+          "avg_R": -0.2161,
+          "pnl_pct": -4.21
+        },
+        "UNIUSDT": {
+          "trades": 56,
+          "avg_R": 0.1875,
+          "pnl_pct": 5.25
+        },
+        "XLMUSDT": {
+          "trades": 50,
+          "avg_R": -0.2962,
+          "pnl_pct": -7.4
+        }
+      },
+      "R_by_exit": {
+        "forced_end": {
+          "n": 18,
+          "sum_R": 3.5
+        },
+        "stop": {
+          "n": 476,
+          "sum_R": -493.9
+        },
+        "stop_gap": {
+          "n": 2,
+          "sum_R": -2.1
+        },
+        "timeout": {
+          "n": 51,
+          "sum_R": 51.2
+        },
+        "tp": {
+          "n": 151,
+          "sum_R": 449.4
+        }
+      },
+      "by_quarter_pnl_pct": {
+        "2025Q1": 11.64,
+        "2025Q2": -6.92,
+        "2025Q3": -20.46,
+        "2025Q4": 23.39,
+        "2026Q1": 3.15,
+        "2026Q2": -9.77,
+        "2026Q3": 8.32,
+        "2026Q4": -5.32
+      }
+    },
+    "mirror": {
+      "trades": 659,
+      "tp_rate": 0.2003,
+      "win_rate": 0.2564,
+      "avg_R": -0.0875,
+      "avg_cost_R": 0.0267,
+      "realized_payoff": 2.563,
+      "portfolio_net_return_pct": -28.82,
+      "portfolio_max_drawdown_pct": 42.06,
+      "profit_factor": 0.884
+    },
+    "coin_share_positive": 0.5,
+    "gates": {
+      "交易数 ≥ 100": true,
+      "平均 R ≥ 0.05": false,
+      "Profit Factor ≥ 1.15": false,
+      "最大回撤 ≤ 30.0%": false,
+      "盈利币种占比 ≥ 60%": false,
+      "平均 R 比反向对照高 ≥ 0.1": false
+    },
+    "passed": false
+  },
+  "passed": false
+}
