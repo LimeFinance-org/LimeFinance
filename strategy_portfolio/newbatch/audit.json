@@ -1,0 +1,10 @@
+{
+ "fill_minute_quote_volume_usdt": {
+  "p10": 11964.7456,
+  "median": 75567.1834,
+  "p90": 394590.6076
+ },
+ "top3_days_share_of_sum": 0.525,
+ "sum_excl_top10_trades_pct": 205.7,
+ "fills_priced_below_limit": 0
+}
