@@ -1,0 +1,328 @@
+{
+ "base_k32_r0.8_s1.0_H120": {
+  "trades": 470,
+  "win": 0.606,
+  "avg_net_pct": 0.236,
+  "sum_pct": 9.23,
+  "fold_net_pct": [
+   1.1,
+   2.94,
+   1.12,
+   0.51,
+   1.39,
+   2.18
+  ],
+  "pos_folds": 6
+ },
+ "trade_through_0.001": {
+  "trades": 425,
+  "win": 0.579,
+  "avg_net_pct": 0.126,
+  "sum_pct": 4.45,
+  "fold_net_pct": [
+   1.1,
+   2.69,
+   -0.95,
+   -1.25,
+   0.68,
+   2.18
+  ],
+  "pos_folds": 4
+ },
+ "trade_through_0.002": {
+  "trades": 379,
+  "win": 0.538,
+  "avg_net_pct": -0.047,
+  "sum_pct": -1.5,
+  "fold_net_pct": [
+   0.98,
+   2.21,
+   -3.0,
+   -3.24,
+   -0.54,
+   2.09
+  ],
+  "pos_folds": 3
+ },
+ "trade_through_0.005": {
+  "trades": 289,
+  "win": 0.45,
+  "avg_net_pct": -0.398,
+  "sum_pct": -9.58,
+  "fold_net_pct": [
+   0.37,
+   0.86,
+   -4.0,
+   -6.57,
+   -1.95,
+   1.71
+  ],
+  "pos_folds": 3
+ },
+ "tp_as_taker": {
+  "trades": 470,
+  "win": 0.606,
+  "avg_net_pct": 0.222,
+  "sum_pct": 8.71,
+  "fold_net_pct": [
+   1.09,
+   2.86,
+   1.01,
+   0.32,
+   1.27,
+   2.15
+  ],
+  "pos_folds": 6
+ },
+ "stop_slip_0.15pct": {
+  "trades": 470,
+  "win": 0.606,
+  "avg_net_pct": 0.2,
+  "sum_pct": 7.82,
+  "fold_net_pct": [
+   1.08,
+   2.79,
+   0.84,
+   -0.12,
+   1.09,
+   2.16
+  ],
+  "pos_folds": 5
+ },
+ "both_pessimistic": {
+  "trades": 470,
+  "win": 0.606,
+  "avg_net_pct": 0.186,
+  "sum_pct": 7.3,
+  "fold_net_pct": [
+   1.07,
+   2.71,
+   0.73,
+   -0.31,
+   0.97,
+   2.13
+  ],
+  "pos_folds": 5
+ },
+ "k20": {
+  "trades": 1463,
+  "win": 0.575,
+  "avg_net_pct": 0.119,
+  "sum_pct": 14.48,
+  "fold_net_pct": [
+   2.44,
+   0.98,
+   1.6,
+   2.78,
+   3.51,
+   3.17
+  ],
+  "pos_folds": 6
+ },
+ "k24": {
+  "trades": 953,
+  "win": 0.596,
+  "avg_net_pct": 0.163,
+  "sum_pct": 12.96,
+  "fold_net_pct": [
+   -0.67,
+   1.35,
+   1.99,
+   0.25,
+   7.25,
+   2.81
+  ],
+  "pos_folds": 5
+ },
+ "k28": {
+  "trades": 662,
+  "win": 0.604,
+  "avg_net_pct": 0.196,
+  "sum_pct": 10.83,
+  "fold_net_pct": [
+   0.33,
+   -0.32,
+   1.75,
+   2.17,
+   3.54,
+   3.37
+  ],
+  "pos_folds": 5
+ },
+ "k32": {
+  "trades": 470,
+  "win": 0.606,
+  "avg_net_pct": 0.236,
+  "sum_pct": 9.23,
+  "fold_net_pct": [
+   1.1,
+   2.94,
+   1.12,
+   0.51,
+   1.39,
+   2.18
+  ],
+  "pos_folds": 6
+ },
+ "k40": {
+  "trades": 267,
+  "win": 0.592,
+  "avg_net_pct": 0.402,
+  "sum_pct": 8.95,
+  "fold_net_pct": [
+   -0.1,
+   2.52,
+   -1.41,
+   0.52,
+   5.08,
+   2.34
+  ],
+  "pos_folds": 4
+ },
+ "k48": {
+  "trades": 165,
+  "win": 0.691,
+  "avg_net_pct": 1.058,
+  "sum_pct": 14.55,
+  "fold_net_pct": [
+   1.12,
+   4.22,
+   -0.14,
+   3.98,
+   3.65,
+   1.73
+  ],
+  "pos_folds": 5
+ },
+ "k64": {
+  "trades": 73,
+  "win": 0.74,
+  "avg_net_pct": 1.816,
+  "sum_pct": 11.05,
+  "fold_net_pct": [
+   0.88,
+   2.81,
+   -0.68,
+   3.46,
+   4.58,
+   0.0
+  ],
+  "pos_folds": 4
+ },
+ "by_side": {
+  "short": {
+   "trades": 160,
+   "win": 0.581,
+   "avg_net_pct": -0.012,
+   "sum_pct": -0.16,
+   "fold_net_pct": [
+    0.66,
+    0.72,
+    -1.57,
+    -0.43,
+    0.47,
+    -0.01
+   ],
+   "pos_folds": 3
+  },
+  "long": {
+   "trades": 310,
+   "win": 0.619,
+   "avg_net_pct": 0.364,
+   "sum_pct": 9.39,
+   "fold_net_pct": [
+    0.44,
+    2.22,
+    2.69,
+    0.94,
+    0.92,
+    2.19
+   ],
+   "pos_folds": 6
+  }
+ },
+ "by_symbol": {
+  "ADAUSDT": {
+   "trades": 17,
+   "win": 0.647,
+   "sum_net_pct": 21.7
+  },
+  "AVAXUSDT": {
+   "trades": 25,
+   "win": 0.48,
+   "sum_net_pct": -21.46
+  },
+  "BNBUSDT": {
+   "trades": 38,
+   "win": 0.553,
+   "sum_net_pct": 6.3
+  },
+  "BTCUSDT": {
+   "trades": 56,
+   "win": 0.536,
+   "sum_net_pct": -5.7
+  },
+  "DOGEUSDT": {
+   "trades": 54,
+   "win": 0.648,
+   "sum_net_pct": 26.56
+  },
+  "DOTUSDT": {
+   "trades": 23,
+   "win": 0.565,
+   "sum_net_pct": -1.89
+  },
+  "ETHUSDT": {
+   "trades": 61,
+   "win": 0.623,
+   "sum_net_pct": 20.66
+  },
+  "LINKUSDT": {
+   "trades": 16,
+   "win": 0.625,
+   "sum_net_pct": 7.96
+  },
+  "LTCUSDT": {
+   "trades": 46,
+   "win": 0.674,
+   "sum_net_pct": 20.47
+  },
+  "SOLUSDT": {
+   "trades": 37,
+   "win": 0.676,
+   "sum_net_pct": 21.33
+  },
+  "TRXUSDT": {
+   "trades": 46,
+   "win": 0.565,
+   "sum_net_pct": -16.01
+  },
+  "XRPUSDT": {
+   "trades": 51,
+   "win": 0.647,
+   "sum_net_pct": 30.85
+  }
+ },
+ "concentration": {
+  "top10_share": 0.64,
+  "sum_excl_top10_pct": 3.32,
+  "worst_trade_pct": -7.91,
+  "worst_day_portfolio_pct": -3.53,
+  "max_consecutive_losses": 13,
+  "median_hold_min": 7.0,
+  "exit_reasons": {
+   "tp": 209,
+   "stop": 115,
+   "timeout": 92,
+   "stop_fillbar": 54
+  },
+  "avg_win_pct": 2.178,
+  "avg_loss_pct": -2.757
+ },
+ "clustering": {
+  "share_trades_in_clusters_ge3": 0.426,
+  "max_simultaneous": 11,
+  "avg_net_pct_clustered": -0.031,
+  "avg_net_pct_isolated": 0.433
+ }
+}

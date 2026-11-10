@@ -1,0 +1,1142 @@
+[
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.0005,
+  "fold_trades": [
+   321,
+   0,
+   86,
+   167
+  ],
+  "fold_net_pct": [
+   5.63,
+   0,
+   5.32,
+   2.09
+  ],
+  "fold_maxdd_pct": [
+   2.67,
+   null,
+   1.03,
+   4.08
+  ],
+  "fold_win_rate": [
+   0.5639,
+   null,
+   0.5814,
+   0.497
+  ],
+  "fold_avg_net_pct": [
+   0.2105,
+   null,
+   0.7419,
+   0.1501
+  ],
+  "median_score": 1.31,
+  "sum_net_pct": 13.04,
+  "eligible": false,
+  "smoothed_score": 0.891
+ },
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.001,
+  "fold_trades": [
+   202,
+   0,
+   15,
+   75
+  ],
+  "fold_net_pct": [
+   2.63,
+   0,
+   2.06,
+   3.1
+  ],
+  "fold_maxdd_pct": [
+   1.7,
+   null,
+   0.37,
+   2.73
+  ],
+  "fold_win_rate": [
+   0.5594,
+   null,
+   0.7333,
+   0.5467
+  ],
+  "fold_avg_net_pct": [
+   0.1563,
+   null,
+   1.6459,
+   0.4953
+  ],
+  "median_score": 1.083,
+  "sum_net_pct": 7.79,
+  "eligible": false,
+  "smoothed_score": 0.869
+ },
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.0,
+  "fold_trades": [
+   441,
+   28,
+   201,
+   350
+  ],
+  "fold_net_pct": [
+   2.76,
+   -0.28,
+   4.14,
+   -0.6
+  ],
+  "fold_maxdd_pct": [
+   4.28,
+   1.22,
+   4.83,
+   7.01
+  ],
+  "fold_win_rate": [
+   0.5238,
+   0.5,
+   0.5124,
+   0.4486
+  ],
+  "fold_avg_net_pct": [
+   0.0751,
+   -0.12,
+   0.2471,
+   -0.0204
+  ],
+  "median_score": 0.28,
+  "sum_net_pct": 6.02,
+  "eligible": false,
+  "smoothed_score": 0.795
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.001,
+  "fold_trades": [
+   21,
+   0,
+   40,
+   111
+  ],
+  "fold_net_pct": [
+   0.74,
+   0,
+   0.87,
+   -1.47
+  ],
+  "fold_maxdd_pct": [
+   0.3,
+   null,
+   0.53,
+   2.47
+  ],
+  "fold_win_rate": [
+   0.7619,
+   null,
+   0.7,
+   0.4865
+  ],
+  "fold_avg_net_pct": [
+   0.4207,
+   null,
+   0.2597,
+   -0.1587
+  ],
+  "median_score": -0.113,
+  "sum_net_pct": 0.14,
+  "eligible": false,
+  "smoothed_score": -0.067
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.0005,
+  "fold_trades": [
+   101,
+   0,
+   150,
+   419
+  ],
+  "fold_net_pct": [
+   -0.38,
+   0,
+   1.16,
+   -0.42
+  ],
+  "fold_maxdd_pct": [
+   0.96,
+   null,
+   1.36,
+   3.35
+  ],
+  "fold_win_rate": [
+   0.5446,
+   null,
+   0.5867,
+   0.5585
+  ],
+  "fold_avg_net_pct": [
+   -0.0446,
+   null,
+   0.0925,
+   -0.012
+  ],
+  "median_score": -0.158,
+  "sum_net_pct": 0.36,
+  "eligible": false,
+  "smoothed_score": -0.184
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.0,
+  "fold_trades": [
+   269,
+   3,
+   371,
+   1135
+  ],
+  "fold_net_pct": [
+   -1.74,
+   -0.05,
+   -0.1,
+   -9.09
+  ],
+  "fold_maxdd_pct": [
+   3.33,
+   0.13,
+   2.71,
+   10.52
+  ],
+  "fold_win_rate": [
+   0.5279,
+   0.3333,
+   0.5553,
+   0.5145
+  ],
+  "fold_avg_net_pct": [
+   -0.0776,
+   -0.2013,
+   -0.0031,
+   -0.0961
+  ],
+  "median_score": -0.28,
+  "sum_net_pct": -10.98,
+  "eligible": false,
+  "smoothed_score": -0.219
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.0,
+  "fold_trades": [
+   187,
+   57,
+   0,
+   862
+  ],
+  "fold_net_pct": [
+   -1.69,
+   -2.43,
+   0,
+   -2.37
+  ],
+  "fold_maxdd_pct": [
+   4.07,
+   2.89,
+   null,
+   8.0
+  ],
+  "fold_win_rate": [
+   0.4813,
+   0.386,
+   null,
+   0.5104
+  ],
+  "fold_avg_net_pct": [
+   -0.1087,
+   -0.5115,
+   null,
+   -0.0331
+  ],
+  "median_score": -0.628,
+  "sum_net_pct": -6.49,
+  "eligible": false,
+  "smoothed_score": -0.425
+ },
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.0015,
+  "fold_trades": [
+   116,
+   0,
+   2,
+   26
+  ],
+  "fold_net_pct": [
+   0.37,
+   0,
+   0.49,
+   0.65
+  ],
+  "fold_maxdd_pct": [
+   1.79,
+   null,
+   0.0,
+   1.53
+  ],
+  "fold_win_rate": [
+   0.5517,
+   null,
+   1.0,
+   0.4615
+  ],
+  "fold_avg_net_pct": [
+   0.0388,
+   null,
+   2.91,
+   0.3018
+  ],
+  "median_score": 0.215,
+  "sum_net_pct": 1.51,
+  "eligible": false,
+  "smoothed_score": -1.168
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.0005,
+  "fold_trades": [
+   33,
+   9,
+   0,
+   418
+  ],
+  "fold_net_pct": [
+   -0.95,
+   0.06,
+   0,
+   3.38
+  ],
+  "fold_maxdd_pct": [
+   1.54,
+   0.56,
+   null,
+   3.84
+  ],
+  "fold_win_rate": [
+   0.3333,
+   0.4444,
+   null,
+   0.5622
+  ],
+  "fold_avg_net_pct": [
+   -0.3459,
+   0.0838,
+   null,
+   0.0969
+  ],
+  "median_score": -0.222,
+  "sum_net_pct": 2.49,
+  "eligible": false,
+  "smoothed_score": -1.937
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.0,
+  "fold_trades": [
+   20,
+   22,
+   0,
+   1700
+  ],
+  "fold_net_pct": [
+   0.49,
+   -0.19,
+   0,
+   -7.47
+  ],
+  "fold_maxdd_pct": [
+   0.21,
+   0.47,
+   null,
+   14.68
+  ],
+  "fold_win_rate": [
+   0.8,
+   0.6818,
+   null,
+   0.6782
+  ],
+  "fold_avg_net_pct": [
+   0.2925,
+   -0.1033,
+   null,
+   -0.0527
+  ],
+  "median_score": -0.302,
+  "sum_net_pct": -7.17,
+  "eligible": false,
+  "smoothed_score": -2.816
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.0015,
+  "fold_trades": [
+   2,
+   0,
+   4,
+   26
+  ],
+  "fold_net_pct": [
+   -0.02,
+   0,
+   0.3,
+   0.59
+  ],
+  "fold_maxdd_pct": [
+   0.1,
+   null,
+   0.0,
+   0.61
+  ],
+  "fold_win_rate": [
+   0.5,
+   null,
+   1.0,
+   0.6923
+  ],
+  "fold_avg_net_pct": [
+   -0.1318,
+   null,
+   0.9125,
+   0.27
+  ],
+  "median_score": 0.07,
+  "sum_net_pct": 0.87,
+  "eligible": false,
+  "smoothed_score": -3.348
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.0005,
+  "fold_trades": [
+   7,
+   0,
+   0,
+   857
+  ],
+  "fold_net_pct": [
+   0.53,
+   0,
+   0,
+   -6.02
+  ],
+  "fold_maxdd_pct": [
+   0.0,
+   null,
+   null,
+   9.13
+  ],
+  "fold_win_rate": [
+   1.0,
+   null,
+   null,
+   0.6698
+  ],
+  "fold_avg_net_pct": [
+   0.91,
+   null,
+   null,
+   -0.0843
+  ],
+  "median_score": -5.33,
+  "sum_net_pct": -5.49,
+  "eligible": false,
+  "smoothed_score": -3.63
+ },
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.002,
+  "fold_trades": [
+   61,
+   0,
+   0,
+   8
+  ],
+  "fold_net_pct": [
+   1.5,
+   0,
+   0,
+   0.79
+  ],
+  "fold_maxdd_pct": [
+   0.72,
+   null,
+   null,
+   0.39
+  ],
+  "fold_win_rate": [
+   0.623,
+   null,
+   null,
+   0.625
+  ],
+  "fold_avg_net_pct": [
+   0.2956,
+   null,
+   null,
+   1.1838
+  ],
+  "median_score": -4.803,
+  "sum_net_pct": 2.29,
+  "eligible": false,
+  "smoothed_score": -4.863
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.001,
+  "fold_trades": [
+   1,
+   0,
+   0,
+   166
+  ],
+  "fold_net_pct": [
+   0.16,
+   0,
+   0,
+   3.69
+  ],
+  "fold_maxdd_pct": [
+   0.0,
+   null,
+   null,
+   2.73
+  ],
+  "fold_win_rate": [
+   1.0,
+   null,
+   null,
+   0.6024
+  ],
+  "fold_avg_net_pct": [
+   1.91,
+   null,
+   null,
+   0.267
+  ],
+  "median_score": -4.96,
+  "sum_net_pct": 3.85,
+  "eligible": false,
+  "smoothed_score": -5.061
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.002,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   0.08
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   0.0
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   0.91
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0.08,
+  "eligible": false,
+  "smoothed_score": -6.643
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.001,
+  "fold_trades": [
+   1,
+   0,
+   0,
+   411
+  ],
+  "fold_net_pct": [
+   0.08,
+   0,
+   0,
+   -2.01
+  ],
+  "fold_maxdd_pct": [
+   0.0,
+   null,
+   null,
+   3.91
+  ],
+  "fold_win_rate": [
+   1.0,
+   null,
+   null,
+   0.6837
+  ],
+  "fold_avg_net_pct": [
+   0.91,
+   null,
+   null,
+   -0.0587
+  ],
+  "median_score": -5.257,
+  "sum_net_pct": -1.93,
+  "eligible": false,
+  "smoothed_score": -6.862
+ },
+ {
+  "combo": "tp30_sl20",
+  "margin": 0.003,
+  "fold_trades": [
+   12,
+   0,
+   0,
+   0
+  ],
+  "fold_net_pct": [
+   0.44,
+   0,
+   0,
+   0
+  ],
+  "fold_maxdd_pct": [
+   0.24,
+   null,
+   null,
+   null
+  ],
+  "fold_win_rate": [
+   0.5833,
+   null,
+   null,
+   null
+  ],
+  "fold_avg_net_pct": [
+   0.439,
+   null,
+   null,
+   null
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0.44,
+  "eligible": false,
+  "smoothed_score": -7.402
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.0,
+  "fold_trades": [
+   5,
+   0,
+   0,
+   1893
+  ],
+  "fold_net_pct": [
+   0.02,
+   0,
+   0,
+   -11.31
+  ],
+  "fold_maxdd_pct": [
+   0.29,
+   null,
+   null,
+   18.08
+  ],
+  "fold_win_rate": [
+   0.4,
+   null,
+   null,
+   0.3719
+  ],
+  "fold_avg_net_pct": [
+   0.058,
+   null,
+   null,
+   -0.0717
+  ],
+  "median_score": -5.313,
+  "sum_net_pct": -11.29,
+  "eligible": false,
+  "smoothed_score": -7.656
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.0015,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   47
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   2.39
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   0.6
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.6809
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   0.609
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 2.39,
+  "eligible": false,
+  "smoothed_score": -8.32
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.0015,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   154
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -1.58
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   4.81
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.6623
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.123
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -1.58,
+  "eligible": false,
+  "smoothed_score": -8.419
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.0005,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   1371
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -10.25
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   12.74
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.364
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.0897
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -10.25,
+  "eligible": false,
+  "smoothed_score": -8.438
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.002,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   15
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   0.7
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   0.56
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.6667
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   0.5571
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0.7,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp20_sl20",
+  "margin": 0.003,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   2
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -0.02
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   0.18
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.5
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.115
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -0.02,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.002,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   64
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -0.91
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   2.41
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.6406
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.1698
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -0.91,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp10_sl20",
+  "margin": 0.003,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   4
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   0.3
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   0.0
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   1.0
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   0.91
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0.3,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp10_sl10",
+  "margin": 0.003,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.001,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   914
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -7.07
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   7.55
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.3621
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.0929
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -7.07,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.0015,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   599
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -3.61
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   4.91
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.3656
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.0723
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -3.61,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.002,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   347
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   -6.18
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   6.32
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.3141
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   -0.2139
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": -6.18,
+  "eligible": false,
+  "smoothed_score": -10.0
+ },
+ {
+  "combo": "tp20_sl10",
+  "margin": 0.003,
+  "fold_trades": [
+   0,
+   0,
+   0,
+   96
+  ],
+  "fold_net_pct": [
+   0,
+   0,
+   0,
+   0.75
+  ],
+  "fold_maxdd_pct": [
+   null,
+   null,
+   null,
+   2.13
+  ],
+  "fold_win_rate": [
+   null,
+   null,
+   null,
+   0.4167
+  ],
+  "fold_avg_net_pct": [
+   null,
+   null,
+   null,
+   0.0935
+  ],
+  "median_score": -10.0,
+  "sum_net_pct": 0.75,
+  "eligible": false,
+  "smoothed_score": -10.0
+ }
+]

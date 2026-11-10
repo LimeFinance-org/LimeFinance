@@ -1,0 +1,206 @@
+{
+  "primary": {
+    "side": "long",
+    "k": 24.0,
+    "tp_frac": 0.8,
+    "stop_frac": 1.0,
+    "max_hold": 120
+  },
+  "secondary_k": [
+    16.0,
+    20.0,
+    28.0,
+    32.0,
+    40.0,
+    48.0
+  ],
+  "gates": [
+    "组合净收益 > 0",
+    "Profit Factor ≥ 1.2",
+    "最大回撤 ≤ 10%",
+    "交易数 ≥ 150",
+    "加重成本后净收益 > 0",
+    "≥ 7/12 币种净收益为正",
+    "针深关系重现：每笔净收益 40σ ≥ 24σ ≥ 16σ"
+  ],
+  "selection": "只做多、止盈 0.8×针深、止损 1.0×针深、最长 120 分钟；在 dev 交易数 ≥500 的针深中取相邻针深（含自身）按天 t 值平均最高者 → k=24",
+  "deviation_note": "原规则网格（多空都做、每折≥50 笔、6 折中≥5 折为正）没有合格配置；只做多和主配置是在看过 dev 诊断后确定的。2025-01→2026-10 在本研究线从未被查看。",
+  "dev_reference": {
+    "k16_r0.8_s1.0": {
+      "trades": 1562,
+      "active_days": 360,
+      "win": 0.587,
+      "avg_net_pct": 0.076,
+      "avg_net_pessimistic_pct": 0.022,
+      "t_by_day": 0.96,
+      "sum_pct": 9.86,
+      "maxdd_pct": 5.44,
+      "fold_net_pct": [
+        2.86,
+        1.05,
+        0.85,
+        3.98,
+        0.34,
+        0.78
+      ],
+      "pos_folds": 6,
+      "worst_trade_pct": -5.85,
+      "by_symbol_positive": 7
+    },
+    "k20_r0.8_s1.0": {
+      "trades": 955,
+      "active_days": 252,
+      "win": 0.615,
+      "avg_net_pct": 0.233,
+      "avg_net_pessimistic_pct": 0.182,
+      "t_by_day": 2.02,
+      "sum_pct": 18.56,
+      "maxdd_pct": 4.38,
+      "fold_net_pct": [
+        1.21,
+        -0.19,
+        4.13,
+        4.84,
+        5.35,
+        3.23
+      ],
+      "pos_folds": 5,
+      "worst_trade_pct": -7.38,
+      "by_symbol_positive": 9
+    },
+    "k24_r0.8_s1.0": {
+      "trades": 630,
+      "active_days": 185,
+      "win": 0.638,
+      "avg_net_pct": 0.33,
+      "avg_net_pessimistic_pct": 0.282,
+      "t_by_day": 1.93,
+      "sum_pct": 17.32,
+      "maxdd_pct": 4.1,
+      "fold_net_pct": [
+        -0.6,
+        0.54,
+        4.63,
+        2.47,
+        6.92,
+        3.37
+      ],
+      "pos_folds": 5,
+      "worst_trade_pct": -6.51,
+      "by_symbol_positive": 12
+    },
+    "k28_r0.8_s1.0": {
+      "trades": 435,
+      "active_days": 148,
+      "win": 0.637,
+      "avg_net_pct": 0.334,
+      "avg_net_pessimistic_pct": 0.285,
+      "t_by_day": 1.67,
+      "sum_pct": 12.12,
+      "maxdd_pct": 4.21,
+      "fold_net_pct": [
+        -0.52,
+        -0.48,
+        3.28,
+        3.3,
+        2.89,
+        3.64
+      ],
+      "pos_folds": 4,
+      "worst_trade_pct": -7.08,
+      "by_symbol_positive": 8
+    },
+    "k32_r0.8_s1.0": {
+      "trades": 310,
+      "active_days": 121,
+      "win": 0.619,
+      "avg_net_pct": 0.364,
+      "avg_net_pessimistic_pct": 0.314,
+      "t_by_day": 1.48,
+      "sum_pct": 9.39,
+      "maxdd_pct": 4.44,
+      "fold_net_pct": [
+        0.44,
+        2.22,
+        2.69,
+        0.94,
+        0.92,
+        2.19
+      ],
+      "pos_folds": 6,
+      "worst_trade_pct": -7.54,
+      "by_symbol_positive": 7
+    },
+    "k40_r0.8_s1.0": {
+      "trades": 174,
+      "active_days": 71,
+      "win": 0.638,
+      "avg_net_pct": 0.851,
+      "avg_net_pessimistic_pct": 0.805,
+      "t_by_day": 2.07,
+      "sum_pct": 12.33,
+      "maxdd_pct": 2.85,
+      "fold_net_pct": [
+        0.56,
+        3.11,
+        1.02,
+        2.28,
+        4.0,
+        1.36
+      ],
+      "pos_folds": 6,
+      "worst_trade_pct": -9.58,
+      "by_symbol_positive": 10
+    },
+    "k48_r0.8_s1.0": {
+      "trades": 107,
+      "active_days": 44,
+      "win": 0.729,
+      "avg_net_pct": 1.305,
+      "avg_net_pessimistic_pct": 1.263,
+      "t_by_day": 2.59,
+      "sum_pct": 11.64,
+      "maxdd_pct": 2.17,
+      "fold_net_pct": [
+        0.68,
+        3.12,
+        0.15,
+        3.32,
+        3.26,
+        1.11
+      ],
+      "pos_folds": 6,
+      "worst_trade_pct": -8.37,
+      "by_symbol_positive": 12
+    }
+  },
+  "costs": {
+    "maker": 0.0002,
+    "taker": 0.0005,
+    "stop_slippage": 0.0005,
+    "mkt_slippage": 0.0002,
+    "trade_through": 0.0002
+  },
+  "hashes": {
+    "code": {
+      "wick_config.py": "3f460af86cf79dcbd6d3ac1284007a64ce3139241c26539e68974f0ac912c9a8",
+      "wick_data.py": "cd0e2d83c32b907ac85058aa54bbd5ebb76db12fc1e2c0297c721b8d6134ada6",
+      "wick_backtest.py": "0af1a6282923eb250633c1d4d80efec69b296982eddfae5ee6553464c38d3405",
+      "wick_oos_limit.py": "636b764cafe2b8b70f7f668e5b3c879dd7c77d3a535bd2e46eefeac28b0b427a"
+    },
+    "bars": {
+      "BTCUSDT": "452380b3ef8686d82690f0d0dcdc3bf9d59250699162b3b6726bd08af1d81015",
+      "ETHUSDT": "bbc0a55b02e2ae2ec0c33501c0ad4322de7def31601b336c275915fc7543a53a",
+      "SOLUSDT": "01b4977387e8394b50d46afedd52c9ec9d71a28d2dbf1c7bc97876d65153b6fa",
+      "BNBUSDT": "5eb55ebac952564dbb0a87da825491eaab394e64d2e0de37cb2216be64828fcc",
+      "XRPUSDT": "97427c94958902d64ebf3768a02cf0ab53685607138c79f4c4cb22acdbb6bcec",
+      "DOGEUSDT": "1885edb651c4e5951081b2e3502011bfdf9a2f6a1486000ee72466a81d753b1a",
+      "ADAUSDT": "d71eee1a811450e81e5856681e235282c745c9e8defec5236bcd5838392e223b",
+      "AVAXUSDT": "16b8ab1ac2e13b53eaba6fc7c1c6e6d5ac9bffafad92f02db0c9755bbcc6061f",
+      "LINKUSDT": "24b769c1ba209af1afb57e713335fd1c5178c28828c87a534e260d3ea7fcb5c0",
+      "LTCUSDT": "c51fa685418dd39dddd4861d6fb622331ee891294cb284591d7831ace541fad4",
+      "DOTUSDT": "d10ed5226ae4312dc1b34af8bd259fd606368da9670942259541f06090a43884",
+      "TRXUSDT": "9639df95368758d47e05a66299f5044fd45df5d81e65737f592ff427531b699f"
+    }
+  }
+}
