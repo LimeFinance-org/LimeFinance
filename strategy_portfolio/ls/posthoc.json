@@ -1,0 +1,8 @@
+{
+ "holdout_short_strict_fill": {
+  "n": 592,
+  "avg_net_pct": 0.132,
+  "avg_R": 0.024
+ },
+ "monthly_R_corr_long_short": -0.279
+}
