@@ -57,3 +57,15 @@ def test_market_features_use_prior_minute_only():
     for unit in ("datetime64[ms]", "datetime64[ns]"):
         out = M.attach(tr.astype({"entry_time": unit}).copy(), panel)
         assert out.btc_z5.iloc[0] == 2.0        # 成交在第 3 分钟 → 用第 2 分钟（前一分钟）收盘时的值
+
+
+def test_depth_floor_makes_tp_at_least_floor_times_r():
+    import tp3_dev as T
+    b = _bars(seed=2)
+    b.loc[b.index % 500 == 250, "low"] *= 0.93          # 加几根更深的针，保证有成交
+    a, z = str(b.time.iloc[0]), str(b.time.iloc[-1])
+    tr = T.run_variant(b, None, (0.05, 0.8, 1.0, 120), a, z)
+    assert len(tr) > 0 and (tr.tp_pct >= 0.05 * 0.8 - 1e-9).all()
+    tp = tr[tr.reason == "tp"]
+    assert len(tp) == 0 or (tp.net > 0.03).all()         # 止盈成交的单净收益 > 3%
+    assert (b.sigma_pct == 0.001).all()                 # 调用后原始 σ 不被改动
