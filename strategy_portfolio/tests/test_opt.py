@@ -48,3 +48,12 @@ def test_bear4h_uses_only_closed_4h_bars():
     q = pd.merge_asof(pd.DataFrame({"t": sub.open_time + 60_000}),
                       pd.DataFrame({"t": b.open_time + 240 * 60_000, "bear": bear}).sort_values("t"), on="t", direction="backward")
     np.testing.assert_array_equal(q["bear"].fillna(False).astype(bool).to_numpy()[:-240], df.bear4h.to_numpy()[:len(sub) - 240])
+
+
+def test_market_features_use_prior_minute_only():
+    import mk_data as M
+    panel = pd.DataFrame({"open_time": [1_700_000_000_000 + i * 60_000 for i in range(5)], "btc_z5": [0.0, 1.0, 2.0, 3.0, 4.0]})
+    tr = pd.DataFrame({"entry_time": pd.to_datetime([1_700_000_000_000 + 3 * 60_000], unit="ms")})
+    for unit in ("datetime64[ms]", "datetime64[ns]"):
+        out = M.attach(tr.astype({"entry_time": unit}).copy(), panel)
+        assert out.btc_z5.iloc[0] == 2.0        # 成交在第 3 分钟 → 用第 2 分钟（前一分钟）收盘时的值

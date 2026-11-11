@@ -1,0 +1,135 @@
+{
+ "all_fills": {
+  "trades": 1950,
+  "avg_R": 0.0365,
+  "sum_R": 71.1,
+  "maxdd_R": 95.9,
+  "win_rate": 0.603,
+  "positive_half_years": "6/10",
+  "worst_trade_pct": -22.7
+ },
+ "baseline_breaker": {
+  "trades": 1402,
+  "avg_R": 0.097,
+  "sum_R": 136.1,
+  "maxdd_R": 34.9,
+  "win_rate": 0.64,
+  "positive_half_years": "7/10",
+  "worst_trade_pct": -22.7
+ },
+ "band_only": {
+  "trades": 933,
+  "avg_R": 0.14,
+  "sum_R": 130.6,
+  "maxdd_R": 54.4,
+  "win_rate": 0.667,
+  "positive_half_years": "9/10",
+  "worst_trade_pct": -10.1
+ },
+ "breaker_plus_band": {
+  "trades": 790,
+  "avg_R": 0.1891,
+  "sum_R": 149.4,
+  "maxdd_R": 18.7,
+  "win_rate": 0.695,
+  "positive_half_years": "8/10",
+  "worst_trade_pct": -10.1
+ },
+ "avg_R_by_group_and_market_state": {
+  "holdout2": {
+   "<=-6": 0.019,
+   "-6~-3": 0.064,
+   "-3~-0.5": 0.127,
+   ">-0.5": -0.14
+  },
+  "nb24": {
+   "<=-6": -0.049,
+   "-6~-3": 0.235,
+   "-3~-0.5": 0.413,
+   ">-0.5": -0.133
+  },
+  "new14": {
+   "<=-6": -0.138,
+   "-6~-3": 0.062,
+   "-3~-0.5": 0.165,
+   ">-0.5": -0.13
+  },
+  "orig12_2022-24": {
+   "<=-6": -0.044,
+   "-6~-3": 0.086,
+   "-3~-0.5": 0.173,
+   ">-0.5": -0.039
+  },
+  "orig12_2025-26": {
+   "<=-6": 0.077,
+   "-6~-3": 0.01,
+   "-3~-0.5": 0.057,
+   ">-0.5": 0.001
+  }
+ },
+ "band_threshold_neighbourhood_sum_R": {
+  "-10": {
+   "-1.5": 79.4,
+   "-1": 115.4,
+   "-0.5": 141.7,
+   "0": 125.2,
+   "0.5": 94.1
+  },
+  "-8": {
+   "-1.5": 66.5,
+   "-1": 102.6,
+   "-0.5": 128.8,
+   "0": 112.4,
+   "0.5": 81.2
+  },
+  "-6": {
+   "-1.5": 68.3,
+   "-1": 104.4,
+   "-0.5": 130.6,
+   "0": 114.1,
+   "0.5": 83.0
+  },
+  "-5": {
+   "-1.5": 49.9,
+   "-1": 86.0,
+   "-0.5": 112.2,
+   "0": 95.8,
+   "0.5": 64.6
+  },
+  "-4": {
+   "-1.5": 40.9,
+   "-1": 76.9,
+   "-0.5": 103.1,
+   "0": 86.7,
+   "0.5": 55.5
+  }
+ },
+ "portfolio_risk_0.5pct_2025_2026": {
+  "baseline": {
+   "trades": 817,
+   "final_multiple": 1.305,
+   "total_return_pct": 30.5,
+   "cagr_pct": 15.7,
+   "max_dd_pct": 14.7,
+   "calmar": 1.07,
+   "sharpe_monthly": 0.9,
+   "worst_month_pct": -9.4,
+   "positive_months": 0.64,
+   "max_leverage": 2.98,
+   "skipped_by_gross_cap": 79
+  },
+  "rule": {
+   "trades": 378,
+   "final_multiple": 1.457,
+   "total_return_pct": 45.7,
+   "cagr_pct": 22.9,
+   "max_dd_pct": 6.5,
+   "calmar": 3.5,
+   "sharpe_monthly": 2.21,
+   "worst_month_pct": -2.7,
+   "positive_months": 0.77,
+   "max_leverage": 2.96,
+   "skipped_by_gross_cap": 15
+  }
+ }
+}
