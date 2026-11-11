@@ -1,0 +1,408 @@
+{
+  "rule": {
+    "band_lo": -6.0,
+    "band_hi": -0.5,
+    "breaker": [
+      3,
+      240
+    ],
+    "base": [
+      24.0,
+      0.8,
+      1.0,
+      120,
+      "none"
+    ]
+  },
+  "tests": {
+    "time_2020_2021": {
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT",
+        "BNBUSDT",
+        "XRPUSDT",
+        "DOGEUSDT",
+        "ADAUSDT",
+        "AVAXUSDT",
+        "LINKUSDT",
+        "LTCUSDT",
+        "DOTUSDT",
+        "TRXUSDT"
+      ],
+      "period": [
+        "2020-01-01",
+        "2021-12-31 23:59"
+      ],
+      "all_fills": {
+        "trades": 191,
+        "avg_R": 0.017,
+        "sum_R": 3.2,
+        "maxdd_R": 16.8,
+        "avg_net_pct": 0.498,
+        "win_rate": 0.586,
+        "profit_factor": 1.28,
+        "coins_positive": "7/12",
+        "worst_trade_pct": -13.2,
+        "by_quarter_sum_R": {
+          "2020Q1": 2.7,
+          "2020Q2": -6.2,
+          "2020Q3": -3.4,
+          "2020Q4": 6.9,
+          "2021Q1": 0.9,
+          "2021Q2": 5.1,
+          "2021Q3": -2.6,
+          "2021Q4": -0.2
+        }
+      },
+      "baseline": {
+        "trades": 156,
+        "avg_R": 0.0993,
+        "sum_R": 15.5,
+        "maxdd_R": 11.2,
+        "avg_net_pct": 0.804,
+        "win_rate": 0.635,
+        "profit_factor": 1.583,
+        "coins_positive": "9/12",
+        "worst_trade_pct": -13.2,
+        "by_quarter_sum_R": {
+          "2020Q1": 2.9,
+          "2020Q2": -3.8,
+          "2020Q3": -1.9,
+          "2020Q4": 6.9,
+          "2021Q1": 0.9,
+          "2021Q2": 4.5,
+          "2021Q3": 5.2,
+          "2021Q4": 0.7
+        }
+      },
+      "rule": {
+        "trades": 107,
+        "avg_R": 0.1714,
+        "sum_R": 18.3,
+        "maxdd_R": 9.8,
+        "avg_net_pct": 1.162,
+        "win_rate": 0.673,
+        "profit_factor": 2.122,
+        "coins_positive": "8/11",
+        "worst_trade_pct": -7.7,
+        "by_quarter_sum_R": {
+          "2020Q1": 4.1,
+          "2020Q2": -0.5,
+          "2020Q3": -1.2,
+          "2020Q4": 4.7,
+          "2021Q1": 0.6,
+          "2021Q2": 3.7,
+          "2021Q3": 6.2,
+          "2021Q4": 0.7
+        }
+      },
+      "rule_strict_fill": {
+        "trades": 94,
+        "avg_R": 0.1604,
+        "sum_R": 15.1,
+        "maxdd_R": 8.3,
+        "avg_net_pct": 1.14,
+        "win_rate": 0.67,
+        "profit_factor": 2.042,
+        "coins_positive": "8/11",
+        "worst_trade_pct": -7.7,
+        "by_quarter_sum_R": {
+          "2020Q1": 4.4,
+          "2020Q2": 0.5,
+          "2020Q3": -1.8,
+          "2020Q4": 3.9,
+          "2021Q1": 0.6,
+          "2021Q2": 2.9,
+          "2021Q3": 5.5,
+          "2021Q4": -0.9
+        }
+      },
+      "portfolio_rule_0.5pct": {
+        "trades": 107,
+        "final_multiple": 1.094,
+        "total_return_pct": 9.4,
+        "cagr_pct": 4.6,
+        "max_dd_pct": 4.9,
+        "calmar": 0.95,
+        "sharpe_monthly": 1.32,
+        "worst_month_pct": -1.8,
+        "positive_months": 0.62,
+        "max_leverage": 1.04,
+        "skipped_by_gross_cap": 0
+      },
+      "portfolio_baseline_0.5pct": {
+        "trades": 156,
+        "final_multiple": 1.078,
+        "total_return_pct": 7.8,
+        "cagr_pct": 3.8,
+        "max_dd_pct": 5.6,
+        "calmar": 0.68,
+        "sharpe_monthly": 0.78,
+        "worst_month_pct": -3.6,
+        "positive_months": 0.62,
+        "max_leverage": 1.09,
+        "skipped_by_gross_cap": 0
+      },
+      "portfolio_rule_1pct": {
+        "trades": 107,
+        "final_multiple": 1.194,
+        "total_return_pct": 19.4,
+        "cagr_pct": 9.3,
+        "max_dd_pct": 9.7,
+        "calmar": 0.96,
+        "sharpe_monthly": 1.31,
+        "worst_month_pct": -3.7,
+        "positive_months": 0.62,
+        "max_leverage": 2.09,
+        "skipped_by_gross_cap": 0
+      },
+      "avg_R_by_market_state": {
+        "<=-6": {
+          "size": 50,
+          "mean": -0.41
+        },
+        "-6~-3": {
+          "size": 36,
+          "mean": 0.388
+        },
+        "-3~-0.5": {
+          "size": 75,
+          "mean": 0.052
+        },
+        ">-0.5": {
+          "size": 30,
+          "mean": 0.195
+        }
+      },
+      "gates": {
+        "交易数 ≥ 100": true,
+        "每笔平均 R ≥ 0.05": true,
+        "总盈利 ÷ 总亏损 ≥ 1.2": true,
+        "总 R（利润）不低于原方案": true,
+        "成交需穿过 0.1% 时每笔平均净收益 > 0": true,
+        "每笔风险 0.5% 复利：年化 > 0 且最大回撤 ≤ 20%": true
+      },
+      "passed": true
+    },
+    "coins_rank61_120": {
+      "symbols": [
+        "SUSHIUSDT",
+        "MEMEUSDT",
+        "MANAUSDT",
+        "PENDLEUSDT",
+        "MKRUSDT",
+        "IOTAUSDT",
+        "CHZUSDT",
+        "XTZUSDT",
+        "THETAUSDT",
+        "VETUSDT",
+        "WUSDT",
+        "1000RATSUSDT",
+        "STRKUSDT",
+        "ARUSDT",
+        "AXSUSDT",
+        "ARKUSDT",
+        "CFXUSDT",
+        "KSMUSDT",
+        "PYTHUSDT",
+        "CELOUSDT",
+        "BLURUSDT",
+        "RAREUSDT",
+        "ZKUSDT",
+        "GRTUSDT",
+        "STORJUSDT",
+        "ZECUSDT",
+        "ZETAUSDT",
+        "1000LUNCUSDT",
+        "ALTUSDT",
+        "BRETTUSDT",
+        "LPTUSDT",
+        "BBUSDT",
+        "NEOUSDT",
+        "ZRXUSDT",
+        "BANANAUSDT",
+        "PIXELUSDT",
+        "XAIUSDT",
+        "KASUSDT",
+        "ALPHAUSDT",
+        "FLOWUSDT",
+        "TNSRUSDT",
+        "COMPUSDT",
+        "MYROUSDT",
+        "FIDAUSDT",
+        "AEVOUSDT",
+        "LUNA2USDT",
+        "SUNUSDT",
+        "GLMUSDT",
+        "IMXUSDT",
+        "STEEMUSDT",
+        "CAKEUSDT",
+        "CKBUSDT",
+        "YFIUSDT",
+        "MINAUSDT",
+        "ATAUSDT",
+        "SUPERUSDT",
+        "SSVUSDT",
+        "BEAMXUSDT",
+        "ONEUSDT",
+        "DYMUSDT"
+      ],
+      "period": [
+        "2025-01-01",
+        "2026-10-31 23:59"
+      ],
+      "all_fills": {
+        "trades": 1196,
+        "avg_R": 0.0144,
+        "sum_R": 17.2,
+        "maxdd_R": 74.4,
+        "avg_net_pct": 0.12,
+        "win_rate": 0.576,
+        "profit_factor": 1.072,
+        "coins_positive": "34/60",
+        "worst_trade_pct": -22.7,
+        "by_quarter_sum_R": {
+          "2025Q1": -3.7,
+          "2025Q2": -0.0,
+          "2025Q3": 1.8,
+          "2025Q4": 5.6,
+          "2026Q1": -3.7,
+          "2026Q2": 17.3,
+          "2026Q3": -11.4,
+          "2026Q4": 11.5
+        }
+      },
+      "baseline": {
+        "trades": 928,
+        "avg_R": 0.0673,
+        "sum_R": 62.5,
+        "maxdd_R": 39.2,
+        "avg_net_pct": 0.337,
+        "win_rate": 0.605,
+        "profit_factor": 1.264,
+        "coins_positive": "42/60",
+        "worst_trade_pct": -17.0,
+        "by_quarter_sum_R": {
+          "2025Q1": -2.5,
+          "2025Q2": 1.0,
+          "2025Q3": 12.3,
+          "2025Q4": 47.3,
+          "2026Q1": 0.1,
+          "2026Q2": 7.3,
+          "2026Q3": -16.2,
+          "2026Q4": 13.2
+        }
+      },
+      "rule": {
+        "trades": 380,
+        "avg_R": 0.1296,
+        "sum_R": 49.3,
+        "maxdd_R": 34.3,
+        "avg_net_pct": 0.676,
+        "win_rate": 0.645,
+        "profit_factor": 1.629,
+        "coins_positive": "40/60",
+        "worst_trade_pct": -9.0,
+        "by_quarter_sum_R": {
+          "2025Q1": -4.0,
+          "2025Q2": 9.8,
+          "2025Q3": 12.8,
+          "2025Q4": 17.1,
+          "2026Q1": -13.8,
+          "2026Q2": 5.2,
+          "2026Q3": 14.7,
+          "2026Q4": 7.3
+        }
+      },
+      "rule_strict_fill": {
+        "trades": 355,
+        "avg_R": 0.1025,
+        "sum_R": 36.4,
+        "maxdd_R": 31.9,
+        "avg_net_pct": 0.602,
+        "win_rate": 0.631,
+        "profit_factor": 1.537,
+        "coins_positive": "39/59",
+        "worst_trade_pct": -9.0,
+        "by_quarter_sum_R": {
+          "2025Q1": -4.7,
+          "2025Q2": 6.9,
+          "2025Q3": 13.1,
+          "2025Q4": 16.4,
+          "2026Q1": -13.6,
+          "2026Q2": 3.1,
+          "2026Q3": 9.0,
+          "2026Q4": 6.2
+        }
+      },
+      "portfolio_rule_0.5pct": {
+        "trades": 380,
+        "final_multiple": 1.312,
+        "total_return_pct": 31.2,
+        "cagr_pct": 16.0,
+        "max_dd_pct": 12.2,
+        "calmar": 1.31,
+        "sharpe_monthly": 1.15,
+        "worst_month_pct": -10.1,
+        "positive_months": 0.73,
+        "max_leverage": 2.99,
+        "skipped_by_gross_cap": 14
+      },
+      "portfolio_baseline_0.5pct": {
+        "trades": 928,
+        "final_multiple": 1.36,
+        "total_return_pct": 36.0,
+        "cagr_pct": 18.3,
+        "max_dd_pct": 14.3,
+        "calmar": 1.28,
+        "sharpe_monthly": 0.91,
+        "worst_month_pct": -10.1,
+        "positive_months": 0.59,
+        "max_leverage": 3.0,
+        "skipped_by_gross_cap": 60
+      },
+      "portfolio_rule_1pct": {
+        "trades": 380,
+        "final_multiple": 1.486,
+        "total_return_pct": 48.6,
+        "cagr_pct": 24.2,
+        "max_dd_pct": 13.3,
+        "calmar": 1.81,
+        "sharpe_monthly": 1.33,
+        "worst_month_pct": -9.8,
+        "positive_months": 0.73,
+        "max_leverage": 2.97,
+        "skipped_by_gross_cap": 72
+      },
+      "avg_R_by_market_state": {
+        "<=-6": {
+          "size": 287,
+          "mean": -0.195
+        },
+        "-6~-3": {
+          "size": 199,
+          "mean": 0.183
+        },
+        "-3~-0.5": {
+          "size": 243,
+          "mean": 0.121
+        },
+        ">-0.5": {
+          "size": 467,
+          "mean": 0.016
+        }
+      },
+      "gates": {
+        "交易数 ≥ 100": true,
+        "每笔平均 R ≥ 0.05": true,
+        "总盈利 ÷ 总亏损 ≥ 1.2": true,
+        "总 R（利润）不低于原方案": false,
+        "成交需穿过 0.1% 时每笔平均净收益 > 0": true,
+        "每笔风险 0.5% 复利：年化 > 0 且最大回撤 ≤ 20%": true
+      },
+      "passed": false
+    }
+  },
+  "passed": false
+}

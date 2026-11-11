@@ -1,0 +1,167 @@
+{
+ "one_sided": {
+  "dev_86coins_2022_2026": {
+   "baseline_breaker": {
+    "n": 1402,
+    "avg_R": 0.097,
+    "sum_R": 136.1,
+    "dd_R": 34.9,
+    "worst_pct": -22.7
+   },
+   "breaker_and_skip_crash": {
+    "n": 1301,
+    "avg_R": 0.073,
+    "sum_R": 95.2,
+    "dd_R": 33.9,
+    "worst_pct": -22.7
+   },
+   "skip_crash_then_breaker": {
+    "n": 1304,
+    "avg_R": 0.072,
+    "sum_R": 94.2,
+    "dd_R": 33.9,
+    "worst_pct": -22.7
+   },
+   "frozen_band_rule": {
+    "n": 790,
+    "avg_R": 0.189,
+    "sum_R": 149.4,
+    "dd_R": 18.7,
+    "worst_pct": -10.1
+   }
+  },
+  "holdout_time_2020_2021": {
+   "baseline_breaker": {
+    "n": 156,
+    "avg_R": 0.099,
+    "sum_R": 15.5,
+    "dd_R": 11.2,
+    "worst_pct": -13.2
+   },
+   "breaker_and_skip_crash": {
+    "n": 135,
+    "avg_R": 0.167,
+    "sum_R": 22.6,
+    "dd_R": 8.3,
+    "worst_pct": -13.2
+   },
+   "skip_crash_then_breaker": {
+    "n": 137,
+    "avg_R": 0.163,
+    "sum_R": 22.4,
+    "dd_R": 8.3,
+    "worst_pct": -13.2
+   },
+   "frozen_band_rule": {
+    "n": 107,
+    "avg_R": 0.171,
+    "sum_R": 18.3,
+    "dd_R": 9.8,
+    "worst_pct": -7.7
+   }
+  },
+  "holdout_60coins_2025_2026": {
+   "baseline_breaker": {
+    "n": 928,
+    "avg_R": 0.067,
+    "sum_R": 62.5,
+    "dd_R": 39.2,
+    "worst_pct": -17.0
+   },
+   "breaker_and_skip_crash": {
+    "n": 818,
+    "avg_R": 0.069,
+    "sum_R": 56.5,
+    "dd_R": 39.0,
+    "worst_pct": -17.0
+   },
+   "skip_crash_then_breaker": {
+    "n": 820,
+    "avg_R": 0.066,
+    "sum_R": 54.3,
+    "dd_R": 39.0,
+    "worst_pct": -17.0
+   },
+   "frozen_band_rule": {
+    "n": 380,
+    "avg_R": 0.13,
+    "sum_R": 49.3,
+    "dd_R": 34.3,
+    "worst_pct": -9.0
+   }
+  }
+ },
+ "pooled_146_coins_2025_2026": {
+  "trades": 1494,
+  "avg_R": 0.0897,
+  "coins_positive": "99/144",
+  "risk_0.25%": {
+   "cagr_pct": 13.2,
+   "max_dd_pct": 9.1,
+   "sharpe_monthly": 1.25,
+   "worst_month_pct": -5.1,
+   "positive_months": 0.64
+  },
+  "risk_0.50%": {
+   "cagr_pct": 13.0,
+   "max_dd_pct": 16.9,
+   "sharpe_monthly": 0.84,
+   "worst_month_pct": -9.9,
+   "positive_months": 0.55
+  },
+  "risk_1.00%": {
+   "cagr_pct": 14.6,
+   "max_dd_pct": 26.6,
+   "sharpe_monthly": 0.62,
+   "worst_month_pct": -17.6,
+   "positive_months": 0.59
+  }
+ },
+ "by_universe_size_risk_0.5pct": {
+  "12": {
+   "median_cagr_pct": 3.0,
+   "cagr_p10_p90": [
+    -1.0,
+    7.6
+   ],
+   "median_dd_pct": 5.8,
+   "median_trades": 176
+  },
+  "25": {
+   "median_cagr_pct": 8.4,
+   "cagr_p10_p90": [
+    2.4,
+    14.8
+   ],
+   "median_dd_pct": 9.4,
+   "median_trades": 333
+  },
+  "50": {
+   "median_cagr_pct": 17.5,
+   "cagr_p10_p90": [
+    6.5,
+    22.8
+   ],
+   "median_dd_pct": 10.2,
+   "median_trades": 627
+  },
+  "100": {
+   "median_cagr_pct": 22.5,
+   "cagr_p10_p90": [
+    10.9,
+    27.7
+   ],
+   "median_dd_pct": 11.6,
+   "median_trades": 1119
+  },
+  "146": {
+   "median_cagr_pct": 13.0,
+   "cagr_p10_p90": [
+    13.0,
+    13.0
+   ],
+   "median_dd_pct": 16.9,
+   "median_trades": 1494
+  }
+ }
+}
