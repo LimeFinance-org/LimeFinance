@@ -1,0 +1,86 @@
+{
+ "C 原方案": {
+  "trades": 1623,
+  "win_rate": 0.604,
+  "avg_R": 0.067,
+  "sum_R": 108.8,
+  "maxdd_R": 85.8,
+  "sumR_over_dd": 1.27,
+  "share_added": 0.0,
+  "avg_R_when_added": null,
+  "by_period_avg_R": {
+   "2022-24": 0.147,
+   "2025-26": 0.06
+  }
+ },
+ "补仓 1.5×深度 等量": {
+  "trades": 1623,
+  "win_rate": 0.622,
+  "avg_R": 0.0432,
+  "sum_R": 70.1,
+  "maxdd_R": 92.8,
+  "sumR_over_dd": 0.75,
+  "share_added": 0.515,
+  "avg_R_when_added": -0.333,
+  "by_period_avg_R": {
+   "2022-24": 0.116,
+   "2025-26": 0.037
+  }
+ },
+ "补仓 1.5×深度 2 倍": {
+  "trades": 1623,
+  "win_rate": 0.625,
+  "avg_R": 0.0313,
+  "sum_R": 50.8,
+  "maxdd_R": 96.3,
+  "sumR_over_dd": 0.53,
+  "share_added": 0.515,
+  "avg_R_when_added": -0.252,
+  "by_period_avg_R": {
+   "2022-24": 0.101,
+   "2025-26": 0.025
+  }
+ },
+ "补仓 2×深度 2 倍": {
+  "trades": 1616,
+  "win_rate": 0.692,
+  "avg_R": 0.0362,
+  "sum_R": 58.5,
+  "maxdd_R": 43.0,
+  "sumR_over_dd": 1.36,
+  "share_added": 0.32,
+  "avg_R_when_added": -0.381,
+  "by_period_avg_R": {
+   "2022-24": 0.168,
+   "2025-26": 0.025
+  }
+ },
+ "减仓 0.5 处平一半→1.2": {
+  "trades": 1618,
+  "win_rate": 0.663,
+  "avg_R": 0.0428,
+  "sum_R": 69.2,
+  "maxdd_R": 93.4,
+  "sumR_over_dd": 0.74,
+  "share_added": 0.0,
+  "avg_R_when_added": null,
+  "by_period_avg_R": {
+   "2022-24": 0.168,
+   "2025-26": 0.032
+  }
+ },
+ "减仓 0.4 处平一半→0.8": {
+  "trades": 1627,
+  "win_rate": 0.69,
+  "avg_R": 0.0306,
+  "sum_R": 49.8,
+  "maxdd_R": 92.1,
+  "sumR_over_dd": 0.54,
+  "share_added": 0.0,
+  "avg_R_when_added": null,
+  "by_period_avg_R": {
+   "2022-24": 0.183,
+   "2025-26": 0.018
+  }
+ }
+}
