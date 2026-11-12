@@ -26,3 +26,15 @@ def test_ladder_add_fills_and_shared_tp():
     rows = [(100, 100, 100, 100), (100, 100, 94.9, 95), (95, 95, 92.4, 93), (93, 99.1, 93, 99), (99, 99, 99, 99)]
     t0, t1, ad, R, net = _run(rows, (1.5, 2, 0, 0, 0, 0.8, 1.0))
     assert ad[0] == 1 and R[0] > 1
+
+
+def test_wick_martingale_cap_stops_at_450():
+    import nostop as N
+    # 收盘 100，深度 5%：开 50 USDT @95，之后每跌一个深度补 2 倍。名义按“数量 × 均价”（同 Java），
+    # 补仓价更低，成本依次约 50 → 145 → 414；上限 300 → 只补 2 次
+    p = [100.0, 95.0, 90.0, 85.0, 80.0, 75.0, 70.0]
+    o = np.array(p); h = o.copy(); l = o * 0.999; c = o.copy()
+    n = len(o); dep = np.full(n, 0.05); ok = np.zeros(n, bool); ok[0] = True; nxt = np.ones(n, bool)
+    day = np.zeros(n, np.int64)
+    r = N.sim_wick_martingale.py_func(o, h, l, c, dep, ok, nxt, 1, n - 1, day, 1, 0, np.ones(n, bool), np.ones(n, bool), 300.0)
+    assert r[6][0] == 2
