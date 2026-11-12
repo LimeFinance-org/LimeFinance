@@ -1,0 +1,174 @@
+{
+ "avg_R_by_side_period_trend": {
+  "多": {
+   "2020-21 原12币": {
+    "-1": 0.296,
+    "1": -0.142
+   },
+   "2022-24 原12币": {
+    "-1": 0.108,
+    "1": 0.245
+   },
+   "2025-26 206币": {
+    "-1": 0.175,
+    "1": 0.141
+   },
+   "2025-26 83新币": {
+    "-1": 0.219,
+    "1": 0.019
+   }
+  },
+  "空": {
+   "2020-21 原12币": {
+    "-1": -0.57,
+    "0": NaN,
+    "1": 0.409
+   },
+   "2022-24 原12币": {
+    "-1": 0.135,
+    "0": NaN,
+    "1": -0.022
+   },
+   "2025-26 206币": {
+    "-1": 0.069,
+    "0": NaN,
+    "1": 0.029
+   },
+   "2025-26 83新币": {
+    "-1": -0.023,
+    "0": 0.792,
+    "1": 0.085
+   }
+  }
+ },
+ "portfolio_2025_2026": {
+  "多单": {
+   "trades": 1327,
+   "per_day": 1.98,
+   "avg_R": 0.111,
+   "sum_R": 146.7,
+   "risk_0.5%": {
+    "cagr_pct": 24.7,
+    "max_dd_pct": 21.3,
+    "worst_month_pct": -8.7
+   },
+   "risk_1.0%": {
+    "cagr_pct": 33.9,
+    "max_dd_pct": 30.2,
+    "worst_month_pct": -16.3
+   }
+  },
+  "多单 + 15m 空头趋势": {
+   "trades": 664,
+   "per_day": 0.99,
+   "avg_R": 0.126,
+   "sum_R": 83.8,
+   "risk_0.5%": {
+    "cagr_pct": 16.2,
+    "max_dd_pct": 15.9,
+    "worst_month_pct": -11.2
+   },
+   "risk_1.0%": {
+    "cagr_pct": 25.1,
+    "max_dd_pct": 23.5,
+    "worst_month_pct": -10.5
+   }
+  },
+  "多空": {
+   "trades": 2835,
+   "per_day": 4.24,
+   "avg_R": 0.071,
+   "sum_R": 201.5,
+   "risk_0.5%": {
+    "cagr_pct": 43.8,
+    "max_dd_pct": 20.9,
+    "worst_month_pct": -8.5
+   },
+   "risk_1.0%": {
+    "cagr_pct": 75.3,
+    "max_dd_pct": 27.4,
+    "worst_month_pct": -16.6
+   }
+  },
+  "多单（空头趋势）+ 空单": {
+   "trades": 2172,
+   "per_day": 3.25,
+   "avg_R": 0.064,
+   "sum_R": 138.5,
+   "risk_0.5%": {
+    "cagr_pct": 33.9,
+    "max_dd_pct": 20.0,
+    "worst_month_pct": -9.5
+   },
+   "risk_1.0%": {
+    "cagr_pct": 63.7,
+    "max_dd_pct": 24.1,
+    "worst_month_pct": -11.0
+   }
+  },
+  "多单 + 单日亏 ≥3R 停": {
+   "trades": 1309,
+   "per_day": 1.96,
+   "avg_R": 0.117,
+   "sum_R": 153.5,
+   "risk_0.5%": {
+    "cagr_pct": 22.4,
+    "max_dd_pct": 21.1,
+    "worst_month_pct": -8.7
+   },
+   "risk_1.0%": {
+    "cagr_pct": 35.0,
+    "max_dd_pct": 29.8,
+    "worst_month_pct": -14.5
+   }
+  },
+  "多单 + 15m 空头趋势 + 单日亏 ≥3R 停": {
+   "trades": 662,
+   "per_day": 0.99,
+   "avg_R": 0.127,
+   "sum_R": 84.0,
+   "risk_0.5%": {
+    "cagr_pct": 14.4,
+    "max_dd_pct": 15.9,
+    "worst_month_pct": -11.2
+   },
+   "risk_1.0%": {
+    "cagr_pct": 19.3,
+    "max_dd_pct": 24.1,
+    "worst_month_pct": -11.2
+   }
+  },
+  "多空 + 单日亏 ≥3R 停": {
+   "trades": 2684,
+   "per_day": 4.01,
+   "avg_R": 0.083,
+   "sum_R": 222.0,
+   "risk_0.5%": {
+    "cagr_pct": 46.6,
+    "max_dd_pct": 19.7,
+    "worst_month_pct": -7.7
+   },
+   "risk_1.0%": {
+    "cagr_pct": 92.2,
+    "max_dd_pct": 25.0,
+    "worst_month_pct": -15.2
+   }
+  },
+  "多单（空头趋势）+ 空单 + 单日亏 ≥3R 停": {
+   "trades": 2086,
+   "per_day": 3.12,
+   "avg_R": 0.068,
+   "sum_R": 142.8,
+   "risk_0.5%": {
+    "cagr_pct": 33.4,
+    "max_dd_pct": 19.3,
+    "worst_month_pct": -8.5
+   },
+   "risk_1.0%": {
+    "cagr_pct": 59.7,
+    "max_dd_pct": 24.4,
+    "worst_month_pct": -11.0
+   }
+  }
+ }
+}
