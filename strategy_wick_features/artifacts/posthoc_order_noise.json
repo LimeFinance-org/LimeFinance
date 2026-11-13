@@ -1,0 +1,130 @@
+{
+ "原方案": {
+  "新上线币 2022-24": {
+   "cagr_med": 17.2,
+   "dd_med": 18.8,
+   "ratio_med": 0.91,
+   "ratio_range": [
+    0.72,
+    1.03
+   ],
+   "R_per_entry": 0.055
+  },
+  "dev 2022-24": {
+   "cagr_med": 46.8,
+   "dd_med": 20.7,
+   "ratio_med": 2.26,
+   "ratio_range": [
+    2.13,
+    2.49
+   ],
+   "R_per_entry": 0.151
+  },
+  "dev 2025-26": {
+   "cagr_med": 22.3,
+   "dd_med": 21.3,
+   "ratio_med": 1.05,
+   "ratio_range": [
+    0.96,
+    1.1
+   ],
+   "R_per_entry": 0.111
+  }
+ },
+ "过滤 btc": {
+  "新上线币 2022-24": {
+   "cagr_med": 20.1,
+   "dd_med": 18.9,
+   "ratio_med": 1.06,
+   "ratio_range": [
+    0.89,
+    1.17
+   ],
+   "R_per_entry": 0.097
+  },
+  "dev 2022-24": {
+   "cagr_med": 51.3,
+   "dd_med": 20.7,
+   "ratio_med": 2.48,
+   "ratio_range": [
+    2.41,
+    2.6
+   ],
+   "R_per_entry": 0.197
+  },
+  "dev 2025-26": {
+   "cagr_med": 32.9,
+   "dd_med": 18.7,
+   "ratio_med": 1.76,
+   "ratio_range": [
+    1.67,
+    1.9
+   ],
+   "R_per_entry": 0.149
+  }
+ },
+ "补仓": {
+  "新上线币 2022-24": {
+   "cagr_med": 21.8,
+   "dd_med": 22.0,
+   "ratio_med": 0.97,
+   "ratio_range": [
+    0.89,
+    1.15
+   ],
+   "R_per_entry": 0.089
+  },
+  "dev 2022-24": {
+   "cagr_med": 64.8,
+   "dd_med": 20.9,
+   "ratio_med": 3.1,
+   "ratio_range": [
+    2.85,
+    3.21
+   ],
+   "R_per_entry": 0.177
+  },
+  "dev 2025-26": {
+   "cagr_med": 15.3,
+   "dd_med": 30.5,
+   "ratio_med": 0.5,
+   "ratio_range": [
+    0.45,
+    0.55
+   ],
+   "R_per_entry": 0.134
+  }
+ },
+ "过滤 btc + 补仓（事后组合）": {
+  "新上线币 2022-24": {
+   "cagr_med": 24.2,
+   "dd_med": 21.3,
+   "ratio_med": 1.13,
+   "ratio_range": [
+    0.84,
+    1.27
+   ],
+   "R_per_entry": 0.141
+  },
+  "dev 2022-24": {
+   "cagr_med": 68.7,
+   "dd_med": 20.9,
+   "ratio_med": 3.31,
+   "ratio_range": [
+    3.11,
+    3.38
+   ],
+   "R_per_entry": 0.236
+  },
+  "dev 2025-26": {
+   "cagr_med": 25.7,
+   "dd_med": 26.3,
+   "ratio_med": 0.98,
+   "ratio_range": [
+    0.92,
+    1.02
+   ],
+   "R_per_entry": 0.189
+  }
+ }
+}

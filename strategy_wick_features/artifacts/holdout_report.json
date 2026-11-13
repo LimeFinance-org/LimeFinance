@@ -1,0 +1,83 @@
+{
+  "symbols": 100,
+  "fills": 1687,
+  "results": {
+    "原方案（熔断）": {
+      "base_trades": 1115,
+      "adds": 0,
+      "R_per_entry": 0.0554,
+      "sum_R": 61.8,
+      "cagr_pct": 18.1,
+      "max_dd_pct": 18.8,
+      "ret_over_dd": 0.96
+    },
+    "过滤 qv": {
+      "base_trades": 1068,
+      "adds": 0,
+      "R_per_entry": 0.0572,
+      "sum_R": 61.0,
+      "cagr_pct": 18.2,
+      "max_dd_pct": 19.7,
+      "ret_over_dd": 0.92
+    },
+    "过滤 btc": {
+      "base_trades": 1030,
+      "adds": 0,
+      "R_per_entry": 0.097,
+      "sum_R": 99.9,
+      "cagr_pct": 22.9,
+      "max_dd_pct": 18.7,
+      "ret_over_dd": 1.22
+    },
+    "过滤 ls": {
+      "base_trades": 835,
+      "adds": 0,
+      "R_per_entry": 0.1158,
+      "sum_R": 96.7,
+      "cagr_pct": 17.4,
+      "max_dd_pct": 19.5,
+      "ret_over_dd": 0.89
+    },
+    "过滤 qv+btc+ls": {
+      "base_trades": 718,
+      "adds": 0,
+      "R_per_entry": 0.1643,
+      "sum_R": 118.0,
+      "cagr_pct": 17.5,
+      "max_dd_pct": 20.0,
+      "ret_over_dd": 0.88
+    },
+    "补仓": {
+      "base_trades": 1115,
+      "adds": 461,
+      "R_per_entry": 0.0886,
+      "sum_R": 98.8,
+      "cagr_pct": 22.6,
+      "max_dd_pct": 21.9,
+      "ret_over_dd": 1.03
+    },
+    "过滤 qv+btc+ls + 补仓（完整版）": {
+      "base_trades": 718,
+      "adds": 273,
+      "R_per_entry": 0.2383,
+      "sum_R": 171.1,
+      "cagr_pct": 20.3,
+      "max_dd_pct": 23.5,
+      "ret_over_dd": 0.86
+    }
+  },
+  "add_unit_avg_R": 0.0803,
+  "keep": {
+    "qv": false,
+    "btc": true,
+    "ls": false,
+    "补仓": true
+  },
+  "full_gates": {
+    "年化÷回撤 ≥ 原方案": false,
+    "每次开仓平均 R ≥ 原方案": true,
+    "年化 > 0": true,
+    "最大回撤 ≤ 25%": true
+  },
+  "full_passed": false
+}
