@@ -55,10 +55,11 @@ def _qvol(sym):
     return sym, (tot / days if days else None)
 
 
-def one(sym):
-    cache = OUT / "raw" / sym; cache.mkdir(parents=True, exist_ok=True)
+def one(sym, start="2021-12"):
+    out = OUT
+    cache = out / "raw" / sym; cache.mkdir(parents=True, exist_ok=True)
     kl, fr, have = [], [], []
-    for m in months("2021-12", "2024-12"):
+    for m in months(start, "2024-12"):
         b = fetch_zip(f"{BASE}/klines/{sym}/1m/{sym}-1m-{m}.zip", cache)
         if b is not None:
             kl.append(read_zip_csv(b, KLINE_COLS)); have.append(m)

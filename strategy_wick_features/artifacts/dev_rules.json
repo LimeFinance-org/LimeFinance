@@ -1,0 +1,150 @@
+{
+ "thresholds": {
+  "qv_rel": 5.705152059210915,
+  "btc_z60": -5.3364152908325195,
+  "glob_ls": 3.2162881652469353,
+  "bounce": 0.050564894796791576
+ },
+ "results": {
+  "原方案（熔断）": {
+   "2022-24": {
+    "base_trades": 1221,
+    "adds": 0,
+    "R_per_entry": 0.1507,
+    "sum_R": 184.0,
+    "cagr_pct": 49.5,
+    "max_dd_pct": 20.7,
+    "ret_over_dd": 2.39
+   },
+   "2025-26": {
+    "base_trades": 1327,
+    "adds": 0,
+    "R_per_entry": 0.1105,
+    "sum_R": 146.7,
+    "cagr_pct": 23.6,
+    "max_dd_pct": 21.4,
+    "ret_over_dd": 1.1
+   }
+  },
+  "过滤 qv": {
+   "2022-24": {
+    "base_trades": 1188,
+    "adds": 0,
+    "R_per_entry": 0.1663,
+    "sum_R": 197.6,
+    "cagr_pct": 46.9,
+    "max_dd_pct": 20.2,
+    "ret_over_dd": 2.32
+   },
+   "2025-26": {
+    "base_trades": 963,
+    "adds": 0,
+    "R_per_entry": 0.1955,
+    "sum_R": 188.3,
+    "cagr_pct": 34.1,
+    "max_dd_pct": 16.3,
+    "ret_over_dd": 2.09
+   }
+  },
+  "过滤 btc": {
+   "2022-24": {
+    "base_trades": 1137,
+    "adds": 0,
+    "R_per_entry": 0.197,
+    "sum_R": 224.0,
+    "cagr_pct": 49.4,
+    "max_dd_pct": 20.7,
+    "ret_over_dd": 2.39
+   },
+   "2025-26": {
+    "base_trades": 1277,
+    "adds": 0,
+    "R_per_entry": 0.1489,
+    "sum_R": 190.2,
+    "cagr_pct": 31.9,
+    "max_dd_pct": 18.7,
+    "ret_over_dd": 1.71
+   }
+  },
+  "过滤 ls": {
+   "2022-24": {
+    "base_trades": 844,
+    "adds": 0,
+    "R_per_entry": 0.1743,
+    "sum_R": 147.1,
+    "cagr_pct": 30.4,
+    "max_dd_pct": 17.0,
+    "ret_over_dd": 1.79
+   },
+   "2025-26": {
+    "base_trades": 1212,
+    "adds": 0,
+    "R_per_entry": 0.1233,
+    "sum_R": 149.5,
+    "cagr_pct": 26.5,
+    "max_dd_pct": 17.8,
+    "ret_over_dd": 1.49
+   }
+  },
+  "过滤 qv+btc+ls": {
+   "2022-24": {
+    "base_trades": 759,
+    "adds": 0,
+    "R_per_entry": 0.2615,
+    "sum_R": 198.5,
+    "cagr_pct": 35.4,
+    "max_dd_pct": 16.5,
+    "ret_over_dd": 2.15
+   },
+   "2025-26": {
+    "base_trades": 823,
+    "adds": 0,
+    "R_per_entry": 0.265,
+    "sum_R": 218.1,
+    "cagr_pct": 49.2,
+    "max_dd_pct": 8.6,
+    "ret_over_dd": 5.72
+   }
+  },
+  "补仓": {
+   "2022-24": {
+    "base_trades": 1221,
+    "adds": 519,
+    "R_per_entry": 0.1774,
+    "sum_R": 216.6,
+    "cagr_pct": 67.6,
+    "max_dd_pct": 20.9,
+    "ret_over_dd": 3.23
+   },
+   "2025-26": {
+    "base_trades": 1327,
+    "adds": 399,
+    "R_per_entry": 0.1344,
+    "sum_R": 178.3,
+    "cagr_pct": 16.8,
+    "max_dd_pct": 30.5,
+    "ret_over_dd": 0.55
+   }
+  },
+  "过滤 qv+btc+ls + 补仓": {
+   "2022-24": {
+    "base_trades": 759,
+    "adds": 286,
+    "R_per_entry": 0.3257,
+    "sum_R": 247.2,
+    "cagr_pct": 46.2,
+    "max_dd_pct": 18.0,
+    "ret_over_dd": 2.57
+   },
+   "2025-26": {
+    "base_trades": 823,
+    "adds": 204,
+    "R_per_entry": 0.3699,
+    "sum_R": 304.4,
+    "cagr_pct": 57.4,
+    "max_dd_pct": 10.5,
+    "ret_over_dd": 5.47
+   }
+  }
+ }
+}
