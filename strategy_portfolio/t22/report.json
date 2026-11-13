@@ -1,0 +1,344 @@
+{
+  "symbols": 100,
+  "ended_early": [
+    "ANTUSDT",
+    "AUDIOUSDT",
+    "BTTUSDT",
+    "BZRXUSDT",
+    "DODOUSDT",
+    "HNTUSDT",
+    "KEEPUSDT",
+    "LUNAUSDT",
+    "MATICUSDT",
+    "NUUSDT",
+    "SRMUSDT"
+  ],
+  "main": {
+    "trades": 1715,
+    "per_day": 1.57,
+    "win_rate": 0.637,
+    "avg_net_pct": 0.699,
+    "avg_R": 0.0996,
+    "sum_R": 170.8,
+    "maxdd_R": 94.9,
+    "profit_factor": 1.367,
+    "min_tp_net_pct": 3.74,
+    "worst_trade_pct": -13.0,
+    "half_year_sum_R": {
+      "2022H1": 3.1,
+      "2022H2": 18.9,
+      "2023H1": 1.0,
+      "2023H2": 48.3,
+      "2024H1": 59.7,
+      "2024H2": 39.9
+    },
+    "positive_half_years": 6
+  },
+  "main_strict_fill": {
+    "trades": 1650,
+    "per_day": 1.52,
+    "win_rate": 0.635,
+    "avg_net_pct": 0.672,
+    "avg_R": 0.0939,
+    "sum_R": 154.9,
+    "maxdd_R": 92.3,
+    "profit_factor": 1.349,
+    "min_tp_net_pct": 3.74,
+    "worst_trade_pct": -13.0,
+    "half_year_sum_R": {
+      "2022H1": 0.0,
+      "2022H2": 14.8,
+      "2023H1": 1.1,
+      "2023H2": 41.5,
+      "2024H1": 57.3,
+      "2024H2": 40.2
+    },
+    "positive_half_years": 6
+  },
+  "main_portfolio_0.5pct": {
+    "trades": 1715,
+    "final_multiple": 2.757,
+    "total_return_pct": 175.7,
+    "cagr_pct": 40.6,
+    "max_dd_pct": 18.1,
+    "calmar": 2.24,
+    "sharpe_monthly": 1.23,
+    "worst_month_pct": -14.3,
+    "positive_months": 0.72,
+    "max_leverage": 2.99,
+    "skipped_by_gross_cap": 166,
+    "ret_over_dd": 2.243
+  },
+  "long_side": {
+    "trades": 1133,
+    "per_day": 1.04,
+    "win_rate": 0.667,
+    "avg_net_pct": 0.995,
+    "avg_R": 0.147,
+    "sum_R": 166.5,
+    "maxdd_R": 92.4,
+    "profit_factor": 1.551,
+    "min_tp_net_pct": 4.11,
+    "worst_trade_pct": -8.6,
+    "half_year_sum_R": {
+      "2022H1": 9.0,
+      "2022H2": 27.1,
+      "2023H1": 6.2,
+      "2023H2": 35.4,
+      "2024H1": 56.2,
+      "2024H2": 32.6
+    },
+    "positive_half_years": 6
+  },
+  "short_side": {
+    "trades": 582,
+    "per_day": 0.53,
+    "win_rate": 0.577,
+    "avg_net_pct": 0.123,
+    "avg_R": 0.0074,
+    "sum_R": 4.3,
+    "maxdd_R": 24.5,
+    "profit_factor": 1.059,
+    "min_tp_net_pct": 3.74,
+    "worst_trade_pct": -13.0,
+    "half_year_sum_R": {
+      "2022H1": -6.0,
+      "2022H2": -8.2,
+      "2023H1": -5.2,
+      "2023H2": 12.9,
+      "2024H1": 3.5,
+      "2024H2": 7.3
+    },
+    "positive_half_years": 3
+  },
+  "combos": {
+    "只做多 + 熔断": {
+      "stats": {
+        "trades": 1134,
+        "per_day": 1.04,
+        "win_rate": 0.667,
+        "avg_net_pct": 0.989,
+        "avg_R": 0.1459,
+        "sum_R": 165.5,
+        "maxdd_R": 92.4,
+        "profit_factor": 1.546,
+        "min_tp_net_pct": 4.11,
+        "worst_trade_pct": -8.6,
+        "half_year_sum_R": {
+          "2022H1": 9.0,
+          "2022H2": 26.0,
+          "2023H1": 6.2,
+          "2023H2": 35.4,
+          "2024H1": 56.2,
+          "2024H2": 32.6
+        },
+        "positive_half_years": 6
+      },
+      "portfolio_0.5pct": {
+        "trades": 1134,
+        "final_multiple": 2.944,
+        "total_return_pct": 194.4,
+        "cagr_pct": 43.7,
+        "max_dd_pct": 19.2,
+        "calmar": 2.27,
+        "sharpe_monthly": 1.28,
+        "worst_month_pct": -16.1,
+        "positive_months": 0.78,
+        "max_leverage": 2.99,
+        "skipped_by_gross_cap": 166,
+        "ret_over_dd": 2.276
+      }
+    },
+    "只做多 + 熔断 + 单日止损": {
+      "stats": {
+        "trades": 1134,
+        "per_day": 1.04,
+        "win_rate": 0.667,
+        "avg_net_pct": 0.989,
+        "avg_R": 0.1459,
+        "sum_R": 165.5,
+        "maxdd_R": 92.4,
+        "profit_factor": 1.546,
+        "min_tp_net_pct": 4.11,
+        "worst_trade_pct": -8.6,
+        "half_year_sum_R": {
+          "2022H1": 9.0,
+          "2022H2": 26.0,
+          "2023H1": 6.2,
+          "2023H2": 35.4,
+          "2024H1": 56.2,
+          "2024H2": 32.6
+        },
+        "positive_half_years": 6
+      },
+      "portfolio_0.5pct": {
+        "trades": 1134,
+        "final_multiple": 2.7,
+        "total_return_pct": 170.0,
+        "cagr_pct": 39.6,
+        "max_dd_pct": 19.7,
+        "calmar": 2.01,
+        "sharpe_monthly": 1.2,
+        "worst_month_pct": -16.1,
+        "positive_months": 0.78,
+        "max_leverage": 3.0,
+        "skipped_by_gross_cap": 166,
+        "ret_over_dd": 2.01
+      }
+    },
+    "多空 + 熔断": {
+      "stats": {
+        "trades": 1737,
+        "per_day": 1.6,
+        "win_rate": 0.632,
+        "avg_net_pct": 0.658,
+        "avg_R": 0.0921,
+        "sum_R": 159.9,
+        "maxdd_R": 97.9,
+        "profit_factor": 1.341,
+        "min_tp_net_pct": 3.74,
+        "worst_trade_pct": -13.0,
+        "half_year_sum_R": {
+          "2022H1": 3.1,
+          "2022H2": 18.2,
+          "2023H1": -5.4,
+          "2023H2": 47.8,
+          "2024H1": 56.4,
+          "2024H2": 39.9
+        },
+        "positive_half_years": 5
+      },
+      "portfolio_0.5pct": {
+        "trades": 1737,
+        "final_multiple": 2.845,
+        "total_return_pct": 184.5,
+        "cagr_pct": 42.1,
+        "max_dd_pct": 19.4,
+        "calmar": 2.17,
+        "sharpe_monthly": 1.24,
+        "worst_month_pct": -13.9,
+        "positive_months": 0.72,
+        "max_leverage": 2.99,
+        "skipped_by_gross_cap": 166,
+        "ret_over_dd": 2.17
+      }
+    },
+    "多空 + 熔断 + 单日止损（主方案）": {
+      "stats": {
+        "trades": 1715,
+        "per_day": 1.57,
+        "win_rate": 0.637,
+        "avg_net_pct": 0.699,
+        "avg_R": 0.0996,
+        "sum_R": 170.8,
+        "maxdd_R": 94.9,
+        "profit_factor": 1.367,
+        "min_tp_net_pct": 3.74,
+        "worst_trade_pct": -13.0,
+        "half_year_sum_R": {
+          "2022H1": 3.1,
+          "2022H2": 18.9,
+          "2023H1": 1.0,
+          "2023H2": 48.3,
+          "2024H1": 59.7,
+          "2024H2": 39.9
+        },
+        "positive_half_years": 6
+      },
+      "portfolio_0.5pct": {
+        "trades": 1715,
+        "final_multiple": 2.757,
+        "total_return_pct": 175.7,
+        "cagr_pct": 40.6,
+        "max_dd_pct": 18.1,
+        "calmar": 2.24,
+        "sharpe_monthly": 1.23,
+        "worst_month_pct": -14.3,
+        "positive_months": 0.72,
+        "max_leverage": 2.99,
+        "skipped_by_gross_cap": 166,
+        "ret_over_dd": 2.243
+      }
+    }
+  },
+  "coins_positive": "72/95",
+  "delisted_coins_sum_R": 10.1,
+  "delisted_coins_detail_R": {
+    "ANTUSDT": 0.7,
+    "AUDIOUSDT": 4.2,
+    "BTTUSDT": 1.6,
+    "HNTUSDT": 2.6,
+    "MATICUSDT": 0.1,
+    "SRMUSDT": 0.8
+  },
+  "by_year": {
+    "2022": {
+      "trades": 377,
+      "per_day": 0.35,
+      "win_rate": 0.615,
+      "avg_net_pct": 0.415,
+      "avg_R": 0.0581,
+      "sum_R": 21.9,
+      "maxdd_R": 20.0,
+      "profit_factor": 1.217,
+      "min_tp_net_pct": 3.76,
+      "worst_trade_pct": -11.9,
+      "half_year_sum_R": {
+        "2022H1": 3.1,
+        "2022H2": 18.9
+      },
+      "positive_half_years": 2
+    },
+    "2023": {
+      "trades": 668,
+      "per_day": 0.61,
+      "win_rate": 0.627,
+      "avg_net_pct": 0.442,
+      "avg_R": 0.0738,
+      "sum_R": 49.3,
+      "maxdd_R": 55.2,
+      "profit_factor": 1.229,
+      "min_tp_net_pct": 3.74,
+      "worst_trade_pct": -10.0,
+      "half_year_sum_R": {
+        "2023H1": 1.0,
+        "2023H2": 48.3
+      },
+      "positive_half_years": 2
+    },
+    "2024": {
+      "trades": 670,
+      "per_day": 0.62,
+      "win_rate": 0.658,
+      "avg_net_pct": 1.115,
+      "avg_R": 0.1487,
+      "sum_R": 99.6,
+      "maxdd_R": 88.0,
+      "profit_factor": 1.594,
+      "min_tp_net_pct": 3.77,
+      "worst_trade_pct": -13.0,
+      "half_year_sum_R": {
+        "2024H1": 59.7,
+        "2024H2": 39.9
+      },
+      "positive_half_years": 2
+    }
+  },
+  "gates": {
+    "交易数 ≥ 300": true,
+    "每笔平均 R ≥ 0.05": true,
+    "总盈利 ÷ 总亏损 ≥ 1.15": true,
+    "每笔风险 0.5% 复利：年化 > 0 且最大回撤 ≤ 25%": true,
+    "6 个半年中 ≥ 4 个总 R 为正": true,
+    "成交需穿过 0.1% 时每笔平均净收益 > 0": true
+  },
+  "passed": true,
+  "keep": {
+    "空单": false,
+    "单日止损": true
+  },
+  "keep_rules": {
+    "空单": "空单每笔 R ≥ 0.03，且（熔断 + 单日止损下）多空组合的 年化÷回撤 ≥ 只做多",
+    "单日止损": "多空组合加单日止损后 年化÷回撤 ≥ 不加"
+  }
+}
