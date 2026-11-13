@@ -1,0 +1,13 @@
+{
+ "coins": 221,
+ "BTC_month_pct": 0.405,
+ "ETH_month_pct": 0.28,
+ "median_coin_month_pct": 0.463,
+ "share_positive": 0.76,
+ "top5_days": 28,
+ "top5_gross_pct": 1.39,
+ "top5_switches": 26,
+ "top5_cost_pct": 1.56,
+ "top5_net_pct_of_notional": -0.17,
+ "top5_net_pct_of_capital": -0.09
+}
