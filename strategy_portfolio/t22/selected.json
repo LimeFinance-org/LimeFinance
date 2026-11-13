@@ -1,0 +1,728 @@
+{
+ "rule": "\u7b2c 1 \u9879\u68c0\u9a8c\u7684\u6570\u636e\uff1a2022\u20132024 \u5e74\u3001\u539f 12 \u4e2a\u5e01\u4ee5\u5916\u7684\u5e01\uff08\u8fd9\u6bb5\u65f6\u95f4\u4ece\u672a\u88ab\u4efb\u4f55\u7814\u7a76\u7ebf\u4f7f\u7528\uff09\u3002\n\n\u9009\u5e01\u89c4\u5219\uff08\u9884\u5148\u5199\u6b7b\uff0c\u53ea\u7528\u6d4b\u8bd5\u671f\u4e4b\u524d\u7684\u4fe1\u606f\uff09\n1. \u5168\u90e8 USDT \u6c38\u7eed\uff08\u540d\u79f0\u4ee5 USDT \u7ed3\u5c3e\u3001\u4e0d\u542b\u201c_\u201d\uff09\uff0c\u6392\u9664\u539f 12 \u4e2a\u5e01\u4e0e\u6307\u6570\u7c7b\u5408\u7ea6\uff1b\n2. 2021-12 \u7684\u6708\u5ea6\u65e5\u7ebf\u5f52\u6863\u5b58\u5728\uff08\u5373 2021 \u5e74\u5e95\u524d\u5df2\u4e0a\u7ebf\uff09\uff1b\u4e4b\u540e\u662f\u5426\u4e0b\u67b6\u4e0d\u5f71\u54cd\u5165\u9009\uff08\u4e0b\u67b6\u7684\u5e01\u4fdd\u7559\uff0c\u68c0\u67e5\u5e78\u5b58\u8005\u504f\u5dee\uff09\uff1b\n3. \u6309 2021-10 \u2192 2021-12 \u65e5\u7ebf\u7684\u65e5\u5747\u6210\u4ea4\u989d\uff08quote volume\uff09\u964d\u5e8f\uff0c\u53d6\u524d 100 \u4e2a\u3002\n\u4e0b\u8f7d 2021-12 \u2192 2024-12 \u7684 1m K \u7ebf\u4e0e\u8d44\u91d1\u8d39\u7387\uff08SHA256 \u6821\u9a8c\uff1b\u53ea\u5b58\u9700\u8981\u7684\u5217\uff1b\u5408\u5e76\u540e\u5220\u9664\u539f\u59cb zip\uff09\u3002\n\u4e2d\u9014\u4e0b\u67b6\u7684\u5e01\uff1a\u6570\u636e\u5230\u4e0b\u67b6\u4e3a\u6b62\uff1b\u4e2d\u95f4\u7f3a\u6708\u7684\u5e01\u7167\u5e38\u4fdd\u7559\uff0c\u7f3a\u53e3\u5728\u56de\u6d4b\u4e2d\u6309\u201c\u4e0d\u8fde\u7eed\u201d\u5904\u7406\u3002\n\u8f93\u51fa t22/selected.json\u3001t22/data/{SYM}_1m.parquet\n",
+ "n_listed_by_2021_12": 123,
+ "ranked_2021q4": [
+  {
+   "symbol": "1000SHIBUSDT",
+   "avg_daily_quote_volume": 2798383093
+  },
+  {
+   "symbol": "SANDUSDT",
+   "avg_daily_quote_volume": 1587650683
+  },
+  {
+   "symbol": "MANAUSDT",
+   "avg_daily_quote_volume": 1224704107
+  },
+  {
+   "symbol": "LUNAUSDT",
+   "avg_daily_quote_volume": 910199437
+  },
+  {
+   "symbol": "GALAUSDT",
+   "avg_daily_quote_volume": 904263059
+  },
+  {
+   "symbol": "FTMUSDT",
+   "avg_daily_quote_volume": 804726833
+  },
+  {
+   "symbol": "MATICUSDT",
+   "avg_daily_quote_volume": 782935486
+  },
+  {
+   "symbol": "AXSUSDT",
+   "avg_daily_quote_volume": 726972691
+  },
+  {
+   "symbol": "LRCUSDT",
+   "avg_daily_quote_volume": 607280757
+  },
+  {
+   "symbol": "NEARUSDT",
+   "avg_daily_quote_volume": 384708596
+  },
+  {
+   "symbol": "DYDXUSDT",
+   "avg_daily_quote_volume": 369505698
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "avg_daily_quote_volume": 360948754
+  },
+  {
+   "symbol": "EOSUSDT",
+   "avg_daily_quote_volume": 355044332
+  },
+  {
+   "symbol": "FILUSDT",
+   "avg_daily_quote_volume": 342360989
+  },
+  {
+   "symbol": "ALICEUSDT",
+   "avg_daily_quote_volume": 292751579
+  },
+  {
+   "symbol": "OMGUSDT",
+   "avg_daily_quote_volume": 274435872
+  },
+  {
+   "symbol": "CRVUSDT",
+   "avg_daily_quote_volume": 268733758
+  },
+  {
+   "symbol": "XTZUSDT",
+   "avg_daily_quote_volume": 263121080
+  },
+  {
+   "symbol": "CHRUSDT",
+   "avg_daily_quote_volume": 261369523
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "avg_daily_quote_volume": 252022834
+  },
+  {
+   "symbol": "SUSHIUSDT",
+   "avg_daily_quote_volume": 250730393
+  },
+  {
+   "symbol": "IOTXUSDT",
+   "avg_daily_quote_volume": 235541123
+  },
+  {
+   "symbol": "ANTUSDT",
+   "avg_daily_quote_volume": 234371622
+  },
+  {
+   "symbol": "ETCUSDT",
+   "avg_daily_quote_volume": 233574371
+  },
+  {
+   "symbol": "ICPUSDT",
+   "avg_daily_quote_volume": 226987837
+  },
+  {
+   "symbol": "ONEUSDT",
+   "avg_daily_quote_volume": 224932084
+  },
+  {
+   "symbol": "CHZUSDT",
+   "avg_daily_quote_volume": 214159783
+  },
+  {
+   "symbol": "TLMUSDT",
+   "avg_daily_quote_volume": 214127141
+  },
+  {
+   "symbol": "ENJUSDT",
+   "avg_daily_quote_volume": 211713122
+  },
+  {
+   "symbol": "BCHUSDT",
+   "avg_daily_quote_volume": 197038404
+  },
+  {
+   "symbol": "VETUSDT",
+   "avg_daily_quote_volume": 186937308
+  },
+  {
+   "symbol": "SFPUSDT",
+   "avg_daily_quote_volume": 186456829
+  },
+  {
+   "symbol": "EGLDUSDT",
+   "avg_daily_quote_volume": 185118070
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "avg_daily_quote_volume": 177553668
+  },
+  {
+   "symbol": "CELRUSDT",
+   "avg_daily_quote_volume": 173940763
+  },
+  {
+   "symbol": "1INCHUSDT",
+   "avg_daily_quote_volume": 165585714
+  },
+  {
+   "symbol": "XLMUSDT",
+   "avg_daily_quote_volume": 162055556
+  },
+  {
+   "symbol": "UNIUSDT",
+   "avg_daily_quote_volume": 158312386
+  },
+  {
+   "symbol": "KEEPUSDT",
+   "avg_daily_quote_volume": 155675210
+  },
+  {
+   "symbol": "STORJUSDT",
+   "avg_daily_quote_volume": 154663267
+  },
+  {
+   "symbol": "THETAUSDT",
+   "avg_daily_quote_volume": 153734299
+  },
+  {
+   "symbol": "GTCUSDT",
+   "avg_daily_quote_volume": 142624259
+  },
+  {
+   "symbol": "BATUSDT",
+   "avg_daily_quote_volume": 140516326
+  },
+  {
+   "symbol": "ZECUSDT",
+   "avg_daily_quote_volume": 139902405
+  },
+  {
+   "symbol": "RUNEUSDT",
+   "avg_daily_quote_volume": 137163829
+  },
+  {
+   "symbol": "BTTUSDT",
+   "avg_daily_quote_volume": 118762320
+  },
+  {
+   "symbol": "GRTUSDT",
+   "avg_daily_quote_volume": 118086765
+  },
+  {
+   "symbol": "HOTUSDT",
+   "avg_daily_quote_volume": 115007457
+  },
+  {
+   "symbol": "ANKRUSDT",
+   "avg_daily_quote_volume": 111867815
+  },
+  {
+   "symbol": "QTUMUSDT",
+   "avg_daily_quote_volume": 107449267
+  },
+  {
+   "symbol": "LINAUSDT",
+   "avg_daily_quote_volume": 107193518
+  },
+  {
+   "symbol": "SXPUSDT",
+   "avg_daily_quote_volume": 105976147
+  },
+  {
+   "symbol": "COTIUSDT",
+   "avg_daily_quote_volume": 104515662
+  },
+  {
+   "symbol": "MASKUSDT",
+   "avg_daily_quote_volume": 102998190
+  },
+  {
+   "symbol": "PEOPLEUSDT",
+   "avg_daily_quote_volume": 101400513
+  },
+  {
+   "symbol": "YFIUSDT",
+   "avg_daily_quote_volume": 98571388
+  },
+  {
+   "symbol": "C98USDT",
+   "avg_daily_quote_volume": 97768688
+  },
+  {
+   "symbol": "DENTUSDT",
+   "avg_daily_quote_volume": 96630527
+  },
+  {
+   "symbol": "IOTAUSDT",
+   "avg_daily_quote_volume": 90685689
+  },
+  {
+   "symbol": "SRMUSDT",
+   "avg_daily_quote_volume": 87411127
+  },
+  {
+   "symbol": "NKNUSDT",
+   "avg_daily_quote_volume": 87016908
+  },
+  {
+   "symbol": "ARPAUSDT",
+   "avg_daily_quote_volume": 85497520
+  },
+  {
+   "symbol": "REEFUSDT",
+   "avg_daily_quote_volume": 84998845
+  },
+  {
+   "symbol": "ARUSDT",
+   "avg_daily_quote_volume": 81306392
+  },
+  {
+   "symbol": "CTSIUSDT",
+   "avg_daily_quote_volume": 76964996
+  },
+  {
+   "symbol": "ICXUSDT",
+   "avg_daily_quote_volume": 76790072
+  },
+  {
+   "symbol": "HNTUSDT",
+   "avg_daily_quote_volume": 75954307
+  },
+  {
+   "symbol": "RSRUSDT",
+   "avg_daily_quote_volume": 75417336
+  },
+  {
+   "symbol": "BLZUSDT",
+   "avg_daily_quote_volume": 75078110
+  },
+  {
+   "symbol": "HBARUSDT",
+   "avg_daily_quote_volume": 73808980
+  },
+  {
+   "symbol": "ZENUSDT",
+   "avg_daily_quote_volume": 72456808
+  },
+  {
+   "symbol": "AUDIOUSDT",
+   "avg_daily_quote_volume": 71435826
+  },
+  {
+   "symbol": "OCEANUSDT",
+   "avg_daily_quote_volume": 71161069
+  },
+  {
+   "symbol": "KSMUSDT",
+   "avg_daily_quote_volume": 69178762
+  },
+  {
+   "symbol": "COMPUSDT",
+   "avg_daily_quote_volume": 69090229
+  },
+  {
+   "symbol": "DODOUSDT",
+   "avg_daily_quote_volume": 68078680
+  },
+  {
+   "symbol": "BZRXUSDT",
+   "avg_daily_quote_volume": 66538177
+  },
+  {
+   "symbol": "BELUSDT",
+   "avg_daily_quote_volume": 66455995
+  },
+  {
+   "symbol": "BAKEUSDT",
+   "avg_daily_quote_volume": 65370755
+  },
+  {
+   "symbol": "RENUSDT",
+   "avg_daily_quote_volume": 64593893
+  },
+  {
+   "symbol": "IOSTUSDT",
+   "avg_daily_quote_volume": 63202615
+  },
+  {
+   "symbol": "CTKUSDT",
+   "avg_daily_quote_volume": 63115980
+  },
+  {
+   "symbol": "DASHUSDT",
+   "avg_daily_quote_volume": 61082527
+  },
+  {
+   "symbol": "WAVESUSDT",
+   "avg_daily_quote_volume": 59552873
+  },
+  {
+   "symbol": "RLCUSDT",
+   "avg_daily_quote_volume": 58870237
+  },
+  {
+   "symbol": "ATAUSDT",
+   "avg_daily_quote_volume": 58543134
+  },
+  {
+   "symbol": "XMRUSDT",
+   "avg_daily_quote_volume": 58502270
+  },
+  {
+   "symbol": "LITUSDT",
+   "avg_daily_quote_volume": 56735662
+  },
+  {
+   "symbol": "SKLUSDT",
+   "avg_daily_quote_volume": 56586019
+  },
+  {
+   "symbol": "NUUSDT",
+   "avg_daily_quote_volume": 56529288
+  },
+  {
+   "symbol": "CVCUSDT",
+   "avg_daily_quote_volume": 55422921
+  },
+  {
+   "symbol": "NEOUSDT",
+   "avg_daily_quote_volume": 54874641
+  },
+  {
+   "symbol": "ROSEUSDT",
+   "avg_daily_quote_volume": 54772673
+  },
+  {
+   "symbol": "ONTUSDT",
+   "avg_daily_quote_volume": 54628836
+  },
+  {
+   "symbol": "OGNUSDT",
+   "avg_daily_quote_volume": 54608276
+  },
+  {
+   "symbol": "ALPHAUSDT",
+   "avg_daily_quote_volume": 51008277
+  },
+  {
+   "symbol": "ENSUSDT",
+   "avg_daily_quote_volume": 50559035
+  },
+  {
+   "symbol": "ZILUSDT",
+   "avg_daily_quote_volume": 47907009
+  },
+  {
+   "symbol": "LPTUSDT",
+   "avg_daily_quote_volume": 47051555
+  },
+  {
+   "symbol": "SNXUSDT",
+   "avg_daily_quote_volume": 46789755
+  },
+  {
+   "symbol": "SCUSDT",
+   "avg_daily_quote_volume": 44530851
+  },
+  {
+   "symbol": "KAVAUSDT",
+   "avg_daily_quote_volume": 41791283
+  },
+  {
+   "symbol": "ZRXUSDT",
+   "avg_daily_quote_volume": 40990511
+  },
+  {
+   "symbol": "STMXUSDT",
+   "avg_daily_quote_volume": 40540016
+  },
+  {
+   "symbol": "UNFIUSDT",
+   "avg_daily_quote_volume": 40208968
+  },
+  {
+   "symbol": "1000XECUSDT",
+   "avg_daily_quote_volume": 40038100
+  },
+  {
+   "symbol": "RVNUSDT",
+   "avg_daily_quote_volume": 39459609
+  },
+  {
+   "symbol": "TOMOUSDT",
+   "avg_daily_quote_volume": 37332059
+  },
+  {
+   "symbol": "RAYUSDT",
+   "avg_daily_quote_volume": 37232451
+  },
+  {
+   "symbol": "MKRUSDT",
+   "avg_daily_quote_volume": 37121186
+  },
+  {
+   "symbol": "TRBUSDT",
+   "avg_daily_quote_volume": 36761463
+  },
+  {
+   "symbol": "BANDUSDT",
+   "avg_daily_quote_volume": 36181741
+  },
+  {
+   "symbol": "CELOUSDT",
+   "avg_daily_quote_volume": 34755586
+  },
+  {
+   "symbol": "AKROUSDT",
+   "avg_daily_quote_volume": 33505732
+  },
+  {
+   "symbol": "MTLUSDT",
+   "avg_daily_quote_volume": 33498945
+  },
+  {
+   "symbol": "FLMUSDT",
+   "avg_daily_quote_volume": 33010965
+  },
+  {
+   "symbol": "KNCUSDT",
+   "avg_daily_quote_volume": 31053066
+  },
+  {
+   "symbol": "XEMUSDT",
+   "avg_daily_quote_volume": 30047027
+  },
+  {
+   "symbol": "BALUSDT",
+   "avg_daily_quote_volume": 29951474
+  },
+  {
+   "symbol": "YFIIUSDT",
+   "avg_daily_quote_volume": 28100417
+  },
+  {
+   "symbol": "BTSUSDT",
+   "avg_daily_quote_volume": 27719846
+  },
+  {
+   "symbol": "DGBUSDT",
+   "avg_daily_quote_volume": 24863213
+  },
+  {
+   "symbol": "KLAYUSDT",
+   "avg_daily_quote_volume": 20078488
+  }
+ ],
+ "selected": [
+  "1000SHIBUSDT",
+  "SANDUSDT",
+  "MANAUSDT",
+  "LUNAUSDT",
+  "GALAUSDT",
+  "FTMUSDT",
+  "MATICUSDT",
+  "AXSUSDT",
+  "LRCUSDT",
+  "NEARUSDT",
+  "DYDXUSDT",
+  "ATOMUSDT",
+  "EOSUSDT",
+  "FILUSDT",
+  "ALICEUSDT",
+  "OMGUSDT",
+  "CRVUSDT",
+  "XTZUSDT",
+  "CHRUSDT",
+  "ALGOUSDT",
+  "SUSHIUSDT",
+  "IOTXUSDT",
+  "ANTUSDT",
+  "ETCUSDT",
+  "ICPUSDT",
+  "ONEUSDT",
+  "CHZUSDT",
+  "TLMUSDT",
+  "ENJUSDT",
+  "BCHUSDT",
+  "VETUSDT",
+  "SFPUSDT",
+  "EGLDUSDT",
+  "AAVEUSDT",
+  "CELRUSDT",
+  "1INCHUSDT",
+  "XLMUSDT",
+  "UNIUSDT",
+  "KEEPUSDT",
+  "STORJUSDT",
+  "THETAUSDT",
+  "GTCUSDT",
+  "BATUSDT",
+  "ZECUSDT",
+  "RUNEUSDT",
+  "BTTUSDT",
+  "GRTUSDT",
+  "HOTUSDT",
+  "ANKRUSDT",
+  "QTUMUSDT",
+  "LINAUSDT",
+  "SXPUSDT",
+  "COTIUSDT",
+  "MASKUSDT",
+  "PEOPLEUSDT",
+  "YFIUSDT",
+  "C98USDT",
+  "DENTUSDT",
+  "IOTAUSDT",
+  "SRMUSDT",
+  "NKNUSDT",
+  "ARPAUSDT",
+  "REEFUSDT",
+  "ARUSDT",
+  "CTSIUSDT",
+  "ICXUSDT",
+  "HNTUSDT",
+  "RSRUSDT",
+  "BLZUSDT",
+  "HBARUSDT",
+  "ZENUSDT",
+  "AUDIOUSDT",
+  "OCEANUSDT",
+  "KSMUSDT",
+  "COMPUSDT",
+  "DODOUSDT",
+  "BZRXUSDT",
+  "BELUSDT",
+  "BAKEUSDT",
+  "RENUSDT",
+  "IOSTUSDT",
+  "CTKUSDT",
+  "DASHUSDT",
+  "WAVESUSDT",
+  "RLCUSDT",
+  "ATAUSDT",
+  "XMRUSDT",
+  "LITUSDT",
+  "SKLUSDT",
+  "NUUSDT",
+  "CVCUSDT",
+  "NEOUSDT",
+  "ROSEUSDT",
+  "ONTUSDT",
+  "OGNUSDT",
+  "ALPHAUSDT",
+  "ENSUSDT",
+  "ZILUSDT",
+  "LPTUSDT",
+  "SNXUSDT"
+ ],
+ "ended_early": {
+  "LUNAUSDT": "2022-05",
+  "MATICUSDT": "2024-09",
+  "ANTUSDT": "2024-05",
+  "KEEPUSDT": "2022-02",
+  "BTTUSDT": "2022-01",
+  "SRMUSDT": "2024-05",
+  "HNTUSDT": "2024-05",
+  "AUDIOUSDT": "2024-05",
+  "DODOUSDT": "2022-05",
+  "BZRXUSDT": "2021-12",
+  "NUUSDT": "2022-02"
+ },
+ "missing_months": {
+  "LUNAUSDT": 31,
+  "MATICUSDT": 3,
+  "ANTUSDT": 7,
+  "KEEPUSDT": 34,
+  "BTTUSDT": 35,
+  "SRMUSDT": 7,
+  "HNTUSDT": 7,
+  "AUDIOUSDT": 7,
+  "DODOUSDT": 31,
+  "BZRXUSDT": 36,
+  "NUUSDT": 34
+ },
+ "sha256": {
+  "1000SHIBUSDT": "a07f1c1aabf030145847ddb2fd4868f6a9f3f831fa8538d5b1d00f907841d045",
+  "SANDUSDT": "5d1d8995c998324e87c15ebc2cd758d5983cc4127a20526e241859b3ea10a0a8",
+  "MANAUSDT": "b1eddabbdf5db8946ac831e33930fb7d8bc82273884a2039c41b8e0a40346b6d",
+  "LUNAUSDT": "ae99fa50453b74a8546836d800fe1a3a782e1b20ff4558ad9ce180e0cec7358b",
+  "GALAUSDT": "0d6ffa4db73fc9f0d563b2d320888f4427d67d86f48987dbd7986baa4bacecf3",
+  "FTMUSDT": "f5c9f9501f280ba438d3577502a7fe268b4e28cdf60c3923494b46a18648dcb3",
+  "MATICUSDT": "101093ccd2ef13727eeb12ea9793b73808e4116ec3ed10a1fb3f38ce8574d717",
+  "AXSUSDT": "39e3b23e588aa8756a48331d5f6a83c8ea4589c40b0e2de6474f5093378cff80",
+  "LRCUSDT": "cbfa942a6784a557a98e06300b7ef4e116a78a749582b10e17e6ebb6598d94b6",
+  "NEARUSDT": "960a9a4508dceded8bd11d3f7eb9723096a6260b54fa426143b4b1ebd02aa166",
+  "DYDXUSDT": "f25a0614d27d12c30f8f3d245ae1a7294950834071c5b499704092389726651a",
+  "ATOMUSDT": "aaa33ad397f126c74c2eb5aee6cb7d361461ab747e0c65693d23169ec8793914",
+  "EOSUSDT": "4a727730e86aff59777d3186b2dfdf0159cb0ca7cf0bf5ee3dc4d59e4a0908e7",
+  "FILUSDT": "50826e52beb28aae50c290e5c98be878f8139b7f6d8939fff4f83542ca809815",
+  "ALICEUSDT": "32e7e65829627cbcaa9986bc5b166ecd174978b794f6b4a3cc9f3a38c0b9e996",
+  "OMGUSDT": "c628f5424b124178fd614a456b04829a1a22406ed683eb2de62cd179d9b3e9a4",
+  "CRVUSDT": "dc9419e72651785bc96fe462d68160460f91a5894f51060eb1d5b3af4dd0b05b",
+  "XTZUSDT": "5bb71472d82c2615db936dce93b998c9b3937e7c26a43d096c3307e2d934581f",
+  "CHRUSDT": "628d3d1228920f919ef89d10c76658fb07abdc773302a0c292931c5b4253a022",
+  "ALGOUSDT": "280aa90f4865454250efe07260aa6dc7b94f6135bab81660b78644e4a501d523",
+  "SUSHIUSDT": "a1ff10b799264a552e870d82b1ad42d14d7139b83e2a600965887a147ac5a1da",
+  "IOTXUSDT": "c5debc0b60da2a09f410564b40710f7f5355703bd3c99786f575e0d6eeb2608b",
+  "ANTUSDT": "0257a629b5eef1b0f1105b5e24e0df6ae7de561ae47c744b5376a62b04a51b03",
+  "ETCUSDT": "a5322766233230e3eb7f11e2be44202a0745270f98ed02ef3afd6673e137879d",
+  "ICPUSDT": "7fb8fa97878974e64835649538bab53e2cb0903fc3e5ea55c0b533b0907920e5",
+  "ONEUSDT": "602a211d80315b54ac94034765351fa3402023ad7a9d0d7351a664f9d7d57766",
+  "CHZUSDT": "a5fc97a37224384c81cedb1a96bca3361b0a15259c875b1c127cfd17e78f490f",
+  "TLMUSDT": "8025f2e7598024f4f3ab19a551302774b2ce2b1836341ea02f5b4fa3a896519c",
+  "ENJUSDT": "7f0341b849f39c90dc17d6685e6d9fc7c813126e15b3a925f4547d6419a8f068",
+  "BCHUSDT": "aba543cda246871b6c9eaf4c9c99464158d9fbbb59c78b8f083d5f8759d0e27e",
+  "VETUSDT": "2255c4f179664674a98a49464352e6446dc496fc741ab5dcf4410778f6c6954e",
+  "SFPUSDT": "281aa0183ee165e45b648c818ea6c9b75bcb16b2fe177b33529e25384acbbf04",
+  "EGLDUSDT": "afbe1f14d1c5a9dd7116038c6550ab2cf240ba85da32c28d21e38c07dac5ffa3",
+  "AAVEUSDT": "bbe503a983b60759c0483daa3c79f8f8b4d0a6c9a24164324cf494d3e6e0327d",
+  "CELRUSDT": "aa06cf3a552c460fda012dc8d900aae66dfffc9f5a94e272dbc04415eb094d67",
+  "1INCHUSDT": "b5764c4c13da6f950a5a9d2bfdb0ba06cf21df1102db2f262238f64492e754a8",
+  "XLMUSDT": "6b4b57f6e21c33e434b4d07b5d72d3affdbf6d9b09e82dfae2f4e17c22c3e4d6",
+  "UNIUSDT": "d0fd710a084a2f1f682ec282662adf0fddb3e261b1bd5946d6bfafe21d41d0b0",
+  "KEEPUSDT": "d17641e26924d603f7d38b8840190e85ef4032ecf1b92c95f9c39f70ed3e992d",
+  "STORJUSDT": "bf1877bcdc0bd77bdd604de8381a321589b8804cdd790c812f7159510ee2f2e3",
+  "THETAUSDT": "c20810b981de69521140791f84ddae4bc361b19b59d9688323f6ff5695178949",
+  "GTCUSDT": "a147d1f0c7a9a87803f8482d00e6be569bfcaed34a2cfd6c8cc7a4c6beaddad7",
+  "BATUSDT": "4298ae797fdbdd9f788b35015740c4d2ea8165667ef3b6736320a40f28995d71",
+  "ZECUSDT": "fb2b75c76be802b65189e9188386baae3c846b57a6a98ad9ffcc7cb57f696353",
+  "RUNEUSDT": "11ac5024497f89b114b1e693801ac85e520801e8c4e7d99d334a9eca7a57b062",
+  "BTTUSDT": "862687cbc494d390ed7fc07885ab438215b8bbaf6f4179d62dc1d25db31d4e8c",
+  "GRTUSDT": "a770ea879f5678d68ae960eafe9a9fc6ec071f5fea800950b11ed5a857af15f7",
+  "HOTUSDT": "bf984d1a7dc928a54e357dbf690902f319bf2be9072dd6cc2623a75ae38bec73",
+  "ANKRUSDT": "6f7a13a7ccccd7e6f05938235b6f0755aa73c3e12eec68a987cfce2539ab6a57",
+  "QTUMUSDT": "0e0c5c10d3ac95b4cdf58e5a189b1c8bb9d6d4315120d07cbcddbba19a996509",
+  "LINAUSDT": "0238f02aae816e03a49776a5d360296c671909247cd6a760fe1fd89ef26aed63",
+  "SXPUSDT": "0d4b3c1f4fd9cef1006ab55b62ea355fd41b78fb2d947fbb9660439a9215c6c6",
+  "COTIUSDT": "1ca5b614279b8fc8e2bf288a34bd74a0d8cd58dab7e0d046f03132f5f36f0987",
+  "MASKUSDT": "13918eac26ccada0abe129eea4b3355ef1275f4642275a29581b147108587e00",
+  "PEOPLEUSDT": "3b9dce108c10823cad7f781671c05e1659f90b211d9705c62b22aa0e96a1af6e",
+  "YFIUSDT": "5a7912ee446d13d5aa020966e232441d310077d0974fad24f82c6f6ae4e2b8ec",
+  "C98USDT": "f4021fd69c630a5b6c3b1331f996381d76a5ccaf03db482bb36e711484a6489f",
+  "DENTUSDT": "50f3bb9b3bf66b85c4f47d6ad8f38569f4df1f42c61925474d7c5320b207e460",
+  "IOTAUSDT": "ca90ad6a15fb18e93f1ded25229edb52a56101f7cf68efe11879ec85ea4aba40",
+  "SRMUSDT": "ff6368dc45b5579a2848fc322a954b51c8b1533e98cbfab5246e29afc7f248e0",
+  "NKNUSDT": "a20e10b2e8913c3d13146d037afce23a683d9e5f8fab66708c2de628400d56a9",
+  "ARPAUSDT": "4eb2d73cc6b3dc7691db0753e31375c033b5d21878a2e28077279215c7922361",
+  "REEFUSDT": "9cd16415c205ed221a5538f16d042c267ce0442f17911aa82ee1db086a5f4207",
+  "ARUSDT": "2e0d358845de3b709270b4f13f44e17c91dc22282e952af7676bc1ff148b6cf0",
+  "CTSIUSDT": "8f82d25c5b431d036e5e63d8355c78e405c6b3caa4bc1ec830804a8f310d7401",
+  "ICXUSDT": "d315491b78802b037d5a290baf0cae29f5ed25a8848f586564eee66cd7f1f405",
+  "HNTUSDT": "c5542c1577562d717e0c2cf4c73d49a0564d9e57d52fbfdcac363081135885e3",
+  "RSRUSDT": "b9b2fc07ed6426940057aecbf40824bb80f8c1aef727f83e1837650a0d88d79d",
+  "BLZUSDT": "371c9616e94bd0ad6fff528a0b21f03f3353b3d0892a54a85f6ff47531c21309",
+  "HBARUSDT": "3750e864fddbcc8bdadc63ae6e07fa8952c6005e203393e78c1b4d750837a363",
+  "ZENUSDT": "619e3ae04b19456a22c06ecbb8c4dba5ff2949f250ee5e53d4003e1aa25c2292",
+  "AUDIOUSDT": "5f4b84a3e4fb39b4b182220af3d83e55121105a98a51d219dae088bfbf633bae",
+  "OCEANUSDT": "e959b284c3575c22d940c1fda20c3dbbb68e0473c66f8ebfe3f03aba5698ff37",
+  "KSMUSDT": "eff2356d380021423dcb30c3994f0cda2accdd0c12cfd03ee5c9bdac2cc3c532",
+  "COMPUSDT": "8fc4e9e31a5732296976f13d1fc567c2d801dd20c286744fa59d465a6036a19f",
+  "DODOUSDT": "62b8abde2d14c12624760a0ca47d7da805f4e475e80ad71bda2aa1bd43542125",
+  "BZRXUSDT": "7cd3b4aada1cf9d761096aaddaa0c4a39dae670ee3872cdadaa9765dfa6b78dc",
+  "BELUSDT": "838188ea778b540842e2ee753ac667df559359f59db8f5be1584de62b21b80b8",
+  "BAKEUSDT": "ee1d2e9f5108e544b4a7ddb01d6940343cd0d68861a818f777bef5fbb54e2cdb",
+  "RENUSDT": "112758f27a6141d42d668261a9c220c8adc2b3a88f17ba48c4dc7d4e94064dd5",
+  "IOSTUSDT": "995a4d7f296726b04ae82d5701292373aa2c3fede9d38127eeb1ea48e02d86be",
+  "CTKUSDT": "6c297779d7c7c03379cc336ce14865e44becef5fea7f39c4b4ccd70d1e05de13",
+  "DASHUSDT": "a9e3c5c0cec9cf39ab741516e89e495fa3ee8042aa26233ad21dfa3be2a064a9",
+  "WAVESUSDT": "7cfa308466bbb1f80f4288d6bdb0b3b6c12048ae5982c223d62d00b39331d2bf",
+  "RLCUSDT": "24e53bb3681e8a04e613a608018b4bad821b1a0da0ff18ee15662f8772c97b6d",
+  "ATAUSDT": "d97100b02aa860791f4c4eaa0598d652a29181bb546dd4e56b8adaa0e4e19cdf",
+  "XMRUSDT": "5980a117bfb36f63a805636f75f166d6b202a996fd405620b839b1e55e955b2c",
+  "LITUSDT": "a25645be1077218d2df9dd55099be41daed9ae1fda5f987481e14c12659674db",
+  "SKLUSDT": "76aead427c120666437af502a79aba5496fb7ed98e92e4dfad73d41b8d168092",
+  "NUUSDT": "f041cb3c593e9ee5ca7628a8121ed6b462b0be248467afd4667fa51216e99228",
+  "CVCUSDT": "1fb76056c6bbdd9acf88a23e34c400fbe299b5bc35dab8bebf6251f7bb6f5897",
+  "NEOUSDT": "41568e9e0a78022ae66b8240b4b674efc3f786fad8a1ea6e5ac62cf08f01b5b4",
+  "ROSEUSDT": "28da947ac3a3576e05709218b8727958f69918263ca52a7a61c1a03026329049",
+  "ONTUSDT": "419bfe106dbd96995dbc2c335c32810b5e975f05c9f97cfc40f4fcd2e37f97e2",
+  "OGNUSDT": "1ce9ade60b53346d5b2d61d8097b91916aefc50c3cfcaa518311b8985af06bbf",
+  "ALPHAUSDT": "3cd1c429fc7359d2ff7b506e4692e6038ee47c0f05613b0cbf870d9896f57f60",
+  "ENSUSDT": "30ed3063ef6d978d383527e3085ea4978fd6dc45d0911ba089fd8b14930a0de5",
+  "ZILUSDT": "b9f48719fe665ae6c0236886e3259c39b89c5886b4366b44005c86fde86aeee4",
+  "LPTUSDT": "e7453cfd2fc33edde2ec55c50467da13b248f582fb8564c87f25694068d7c57a",
+  "SNXUSDT": "8264bb007a56272362841cf8ff8e12c0c6f1d6e5e329a7e10ba26b2b335eee15"
+ }
+}
