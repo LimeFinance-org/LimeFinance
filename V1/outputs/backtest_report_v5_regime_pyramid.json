@@ -1,0 +1,243 @@
+{
+  "elapsedSeconds": 19.87,
+  "v5HalfKellyRegimePyramid": {
+    "initialCapital": 100.0,
+    "finalEquity": 270.16,
+    "totalReturnPct": 170.16,
+    "maxDrawdownPct": -23.39,
+    "sharpeAnnual": 4.67,
+    "sortinoAnnual": 10.6,
+    "totalTrades": 44,
+    "winRatePct": 68.18,
+    "profitFactor": 2.75,
+    "avgWinUsd": 8.905,
+    "avgLossUsd": -6.928,
+    "medianHoldMins": 90,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 4,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "Crypto": {
+        "trades": 2,
+        "winRatePct": 50.0,
+        "netPnlUsd": -3.3
+      },
+      "US_Equity": {
+        "trades": 42,
+        "winRatePct": 69.05,
+        "netPnlUsd": 173.46
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 83.96
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 5,
+        "netPnlUsd": 23.94
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 21.6
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 17.61
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 2,
+        "netPnlUsd": 10.79
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 1,
+        "netPnlUsd": 9.96
+      },
+      {
+        "symbol": "MRVLUSDT",
+        "trades": 1,
+        "netPnlUsd": 7.94
+      },
+      {
+        "symbol": "BTCUSDT",
+        "trades": 1,
+        "netPnlUsd": 4.63
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 25,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 9
+    },
+    "best3DayBurstPct": 50.95,
+    "longTrades": 2,
+    "shortTrades": 42,
+    "meanHoldMins": 158.5
+  },
+  "v5SprintRegimeOnly": {
+    "initialCapital": 100.0,
+    "finalEquity": 431.78,
+    "totalReturnPct": 331.78,
+    "maxDrawdownPct": -31.09,
+    "sharpeAnnual": 4.91,
+    "sortinoAnnual": 11.81,
+    "totalTrades": 42,
+    "winRatePct": 69.05,
+    "profitFactor": 3.39,
+    "avgWinUsd": 16.218,
+    "avgLossUsd": -10.657,
+    "medianHoldMins": 90,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 4,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "Crypto": {
+        "trades": 2,
+        "winRatePct": 50.0,
+        "netPnlUsd": -5.66
+      },
+      "US_Equity": {
+        "trades": 40,
+        "winRatePct": 70.0,
+        "netPnlUsd": 337.44
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 166.56
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 4,
+        "netPnlUsd": 66.29
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 40.66
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 34.86
+      },
+      {
+        "symbol": "MRVLUSDT",
+        "trades": 1,
+        "netPnlUsd": 14.95
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 2,
+        "netPnlUsd": 14.15
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 1,
+        "netPnlUsd": 13.41
+      },
+      {
+        "symbol": "BTCUSDT",
+        "trades": 1,
+        "netPnlUsd": 8.62
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 24,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 8
+    },
+    "best3DayBurstPct": 84.9,
+    "longTrades": 2,
+    "shortTrades": 40,
+    "meanHoldMins": 162.4
+  },
+  "v5SprintRegimePlusPyramid": {
+    "initialCapital": 100.0,
+    "finalEquity": 410.5,
+    "totalReturnPct": 310.5,
+    "maxDrawdownPct": -31.09,
+    "sharpeAnnual": 4.81,
+    "sortinoAnnual": 11.42,
+    "totalTrades": 42,
+    "winRatePct": 69.05,
+    "profitFactor": 3.3,
+    "avgWinUsd": 15.362,
+    "avgLossUsd": -10.385,
+    "medianHoldMins": 90,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 4,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "Crypto": {
+        "trades": 2,
+        "winRatePct": 50.0,
+        "netPnlUsd": -5.44
+      },
+      "US_Equity": {
+        "trades": 40,
+        "winRatePct": 70.0,
+        "netPnlUsd": 315.95
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 155.95
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 4,
+        "netPnlUsd": 63.74
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 5,
+        "netPnlUsd": 39.08
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 29.25
+      },
+      {
+        "symbol": "MRVLUSDT",
+        "trades": 1,
+        "netPnlUsd": 14.37
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 2,
+        "netPnlUsd": 14.07
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 1,
+        "netPnlUsd": 12.82
+      },
+      {
+        "symbol": "BTCUSDT",
+        "trades": 1,
+        "netPnlUsd": 8.28
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 24,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 8
+    },
+    "best3DayBurstPct": 82.8,
+    "longTrades": 2,
+    "shortTrades": 40,
+    "meanHoldMins": 162.4
+  }
+}

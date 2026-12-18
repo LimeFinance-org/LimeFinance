@@ -63,3 +63,7 @@ event_contract_research/data*/
 
 # Local embedded browser profiles and runtime state
 **/webview-data/
+
+*.parquet
+__pycache__/
+
