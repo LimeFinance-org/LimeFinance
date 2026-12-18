@@ -1,0 +1,420 @@
+{
+  "elapsedSeconds": 136.6,
+  "v3Benchmark": {
+    "finalEquity": 685.94,
+    "totalReturnPct": 585.94,
+    "maxDrawdownPct": -31.84,
+    "sharpeAnnual": 4.73
+  },
+  "v4BeatsV3": true,
+  "bestConfig": "SpecG_Trend_Only",
+  "v4HalfKelly": {
+    "initialCapital": 100.0,
+    "finalEquity": 670.25,
+    "totalReturnPct": 570.25,
+    "maxDrawdownPct": -21.56,
+    "sharpeAnnual": 5.22,
+    "sortinoAnnual": 23.02,
+    "totalTrades": 71,
+    "winRatePct": 70.42,
+    "profitFactor": 3.05,
+    "avgWinUsd": 16.967,
+    "avgLossUsd": -13.244,
+    "medianHoldMins": 95,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 10,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "Crypto": {
+        "trades": 2,
+        "winRatePct": 50.0,
+        "netPnlUsd": -3.82
+      },
+      "US_Equity": {
+        "trades": 69,
+        "winRatePct": 71.01,
+        "netPnlUsd": 574.07
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 10,
+        "netPnlUsd": 264.8
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 1,
+        "netPnlUsd": 64.92
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 3,
+        "netPnlUsd": 48.66
+      },
+      {
+        "symbol": "RKLBUSDT",
+        "trades": 5,
+        "netPnlUsd": 41.64
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 9,
+        "netPnlUsd": 40.83
+      },
+      {
+        "symbol": "SNDKUSDT",
+        "trades": 3,
+        "netPnlUsd": 39.39
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 3,
+        "netPnlUsd": 28.75
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 6,
+        "netPnlUsd": 27.13
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 45,
+      "ATR_HARD_STOP": 14,
+      "MAX_6H_TIME_CAP": 11,
+      "ROTATION_REPLACE_WEAK": 1
+    },
+    "best3DayBurstPct": 150.39,
+    "riskFreePyramidCount": 0,
+    "longTrades": 2,
+    "shortTrades": 69,
+    "meanHoldMins": 142.0
+  },
+  "v4IsolatedKellySprint": {
+    "initialCapital": 100.0,
+    "finalEquity": 1279.39,
+    "totalReturnPct": 1179.39,
+    "maxDrawdownPct": -31.84,
+    "sharpeAnnual": 5.53,
+    "sortinoAnnual": 24.03,
+    "totalTrades": 63,
+    "winRatePct": 71.43,
+    "profitFactor": 3.11,
+    "avgWinUsd": 38.603,
+    "avgLossUsd": -30.985,
+    "medianHoldMins": 95,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 11,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "Crypto": {
+        "trades": 2,
+        "winRatePct": 50.0,
+        "netPnlUsd": -6.19
+      },
+      "US_Equity": {
+        "trades": 61,
+        "winRatePct": 72.13,
+        "netPnlUsd": 1185.58
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 9,
+        "netPnlUsd": 550.65
+      },
+      {
+        "symbol": "AMDUSDT",
+        "trades": 1,
+        "netPnlUsd": 161.53
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 1,
+        "netPnlUsd": 160.51
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 2,
+        "netPnlUsd": 101.95
+      },
+      {
+        "symbol": "RKLBUSDT",
+        "trades": 5,
+        "netPnlUsd": 101.03
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 8,
+        "netPnlUsd": 85.82
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 6,
+        "netPnlUsd": 49.35
+      },
+      {
+        "symbol": "TSLAUSDT",
+        "trades": 1,
+        "netPnlUsd": 32.02
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 38,
+      "ATR_HARD_STOP": 12,
+      "MAX_6H_TIME_CAP": 12,
+      "ROTATION_REPLACE_WEAK": 1
+    },
+    "best3DayBurstPct": 212.97,
+    "riskFreePyramidCount": 0,
+    "longTrades": 2,
+    "shortTrades": 61,
+    "meanHoldMins": 149.7
+  },
+  "antiOverfittingAudit": {
+    "monthlyOosBreakdown": {
+      "2026-10": {
+        "trades": 7,
+        "winRatePct": 42.86,
+        "netPnlUsd": -19.89
+      },
+      "2026-11": {
+        "trades": 33,
+        "winRatePct": 69.7,
+        "netPnlUsd": 193.28
+      },
+      "2026-12": {
+        "trades": 23,
+        "winRatePct": 82.61,
+        "netPnlUsd": 1006.0
+      }
+    },
+    "thresholdPerturbationPlateau": {
+      "scale_0.950": {
+        "finalEquity": 146.31,
+        "winRatePct": 56.44,
+        "maxDrawdownPct": -71.54,
+        "totalTrades": 101
+      },
+      "scale_0.975": {
+        "finalEquity": 385.81,
+        "winRatePct": 61.9,
+        "maxDrawdownPct": -63.87,
+        "totalTrades": 84
+      },
+      "scale_1.000": {
+        "finalEquity": 1279.39,
+        "winRatePct": 71.43,
+        "maxDrawdownPct": -31.84,
+        "totalTrades": 63
+      },
+      "scale_1.025": {
+        "finalEquity": 1207.14,
+        "winRatePct": 75.0,
+        "maxDrawdownPct": -34.06,
+        "totalTrades": 56
+      },
+      "scale_1.050": {
+        "finalEquity": 619.0,
+        "winRatePct": 71.43,
+        "maxDrawdownPct": -34.06,
+        "totalTrades": 49
+      }
+    }
+  },
+  "specialistGFolds": [
+    {
+      "fold": 0,
+      "assetClass": "US_Equity",
+      "testStart": "2026-09-27",
+      "testEnd": "2026-10-10",
+      "longTrain": 16271,
+      "longValIC": 0.0634,
+      "longValBps": 5.0,
+      "longValWin": 0.517,
+      "longGate": 0.0,
+      "shortTrain": 18438,
+      "shortValIC": 0.0441,
+      "shortValBps": 26.2,
+      "shortValWin": 0.618,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 0,
+      "assetClass": "Crypto",
+      "testStart": "2026-09-27",
+      "testEnd": "2026-10-10",
+      "longTrain": 9127,
+      "longValIC": 0.0282,
+      "longValBps": -19.1,
+      "longValWin": 0.25,
+      "longGate": 0.0,
+      "shortTrain": 8708,
+      "shortValIC": -0.0547,
+      "shortValBps": -47.2,
+      "shortValWin": 0.3,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 1,
+      "assetClass": "US_Equity",
+      "testStart": "2026-10-11",
+      "testEnd": "2026-10-24",
+      "longTrain": 17601,
+      "longValIC": 0.0026,
+      "longValBps": -40.8,
+      "longValWin": 0.351,
+      "longGate": 0.0,
+      "shortTrain": 20031,
+      "shortValIC": 0.0766,
+      "shortValBps": -10.8,
+      "shortValWin": 0.417,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 1,
+      "assetClass": "Crypto",
+      "testStart": "2026-10-11",
+      "testEnd": "2026-10-24",
+      "longTrain": 9772,
+      "longValIC": -0.0973,
+      "longValBps": -43.3,
+      "longValWin": 0.286,
+      "longGate": 0.0,
+      "shortTrain": 9145,
+      "shortValIC": -0.0107,
+      "shortValBps": -41.4,
+      "shortValWin": 0.32,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 2,
+      "assetClass": "US_Equity",
+      "testStart": "2026-10-25",
+      "testEnd": "2026-11-07",
+      "longTrain": 19152,
+      "longValIC": 0.0922,
+      "longValBps": -18.0,
+      "longValWin": 0.52,
+      "longGate": 0.0,
+      "shortTrain": 21444,
+      "shortValIC": 0.0751,
+      "shortValBps": 28.8,
+      "shortValWin": 0.663,
+      "shortGate": 1.0
+    },
+    {
+      "fold": 2,
+      "assetClass": "Crypto",
+      "testStart": "2026-10-25",
+      "testEnd": "2026-11-07",
+      "longTrain": 10364,
+      "longValIC": -0.2201,
+      "longValBps": -34.3,
+      "longValWin": 0.316,
+      "longGate": 0.0,
+      "shortTrain": 9761,
+      "shortValIC": -0.024,
+      "shortValBps": 11.5,
+      "shortValWin": 0.667,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 3,
+      "assetClass": "US_Equity",
+      "testStart": "2026-11-08",
+      "testEnd": "2026-11-21",
+      "longTrain": 20217,
+      "longValIC": 0.0753,
+      "longValBps": -20.4,
+      "longValWin": 0.312,
+      "longGate": 0.0,
+      "shortTrain": 23776,
+      "shortValIC": 0.0412,
+      "shortValBps": 27.4,
+      "shortValWin": 0.596,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 3,
+      "assetClass": "Crypto",
+      "testStart": "2026-11-08",
+      "testEnd": "2026-11-21",
+      "longTrain": 10703,
+      "longValIC": -0.0877,
+      "longValBps": -20.0,
+      "longValWin": 0.4,
+      "longGate": 0.0,
+      "shortTrain": 10367,
+      "shortValIC": -0.0326,
+      "shortValBps": -89.8,
+      "shortValWin": 0.133,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 4,
+      "assetClass": "US_Equity",
+      "testStart": "2026-11-22",
+      "testEnd": "2026-12-05",
+      "longTrain": 21770,
+      "longValIC": 0.1182,
+      "longValBps": 26.4,
+      "longValWin": 0.558,
+      "longGate": 1.0,
+      "shortTrain": 25843,
+      "shortValIC": 0.0975,
+      "shortValBps": 31.5,
+      "shortValWin": 0.671,
+      "shortGate": 1.0
+    },
+    {
+      "fold": 4,
+      "assetClass": "Crypto",
+      "testStart": "2026-11-22",
+      "testEnd": "2026-12-05",
+      "longTrain": 11210,
+      "longValIC": -0.0035,
+      "longValBps": -64.4,
+      "longValWin": 0.188,
+      "longGate": 0.0,
+      "shortTrain": 10934,
+      "shortValIC": 0.0067,
+      "shortValBps": -21.9,
+      "shortValWin": 0.421,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 5,
+      "assetClass": "US_Equity",
+      "testStart": "2026-12-06",
+      "testEnd": "2026-12-17",
+      "longTrain": 23739,
+      "longValIC": 0.2695,
+      "longValBps": 176.5,
+      "longValWin": 0.868,
+      "longGate": 1.0,
+      "shortTrain": 28190,
+      "shortValIC": 0.0894,
+      "shortValBps": -57.5,
+      "shortValWin": 0.275,
+      "shortGate": 0.0
+    },
+    {
+      "fold": 5,
+      "assetClass": "Crypto",
+      "testStart": "2026-12-06",
+      "testEnd": "2026-12-17",
+      "longTrain": 11683,
+      "longValIC": -0.0224,
+      "longValBps": -13.7,
+      "longValWin": 0.488,
+      "longGate": 0.0,
+      "shortTrain": 11752,
+      "shortValIC": -0.067,
+      "shortValBps": -4.5,
+      "shortValWin": 0.429,
+      "shortGate": 0.0
+    }
+  ]
+}
