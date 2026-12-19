@@ -1,0 +1,354 @@
+{
+  "elapsedSeconds": 206.5,
+  "v5Benchmark": {
+    "finalEquity30Sym": 1723.16,
+    "finalEquityStatic27UsEquity": 1793.18,
+    "maxDrawdownPct": -32.17,
+    "sharpeAnnual": 6.72,
+    "winRatePct": 73.13,
+    "profitFactor": 3.72
+  },
+  "v6BeatsV5": true,
+  "v6DynamicUniverseMeta": {
+    "totalBinanceUsEquityContractsScanned": 216,
+    "selectionRule": "100% Causal Point-in-Time: NYSE/NASDAQ Spot-Anchored Unleveraged Equity + Trailing 3-Day Completed Quote Volume >= $20,000,000/day + Listed >= 7 Days",
+    "uniqueQualifyingSymbolsInOos": 45,
+    "dailyActiveMin": 14,
+    "dailyActiveMedian": 31,
+    "dailyActiveMax": 39,
+    "qualifyingSymbols": [
+      "AAOIUSDT",
+      "AAPLUSDT",
+      "AMDUSDT",
+      "AMZNUSDT",
+      "APPUSDT",
+      "ARMUSDT",
+      "AVGOUSDT",
+      "AXTIUSDT",
+      "BABAUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COHRUSDT",
+      "COINUSDT",
+      "COSTUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "DELLUSDT",
+      "FLNCUSDT",
+      "GLWUSDT",
+      "GOOGLUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "METAUSDT",
+      "MRNAUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "MUUSDT",
+      "NBISUSDT",
+      "NFLXUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PENGUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "QQQUSDT",
+      "RKLBUSDT",
+      "SNDKUSDT",
+      "SPYUSDT",
+      "TSLAUSDT",
+      "TSMUSDT",
+      "TTWOUSDT",
+      "WDCUSDT"
+    ],
+    "tradedSymbolsCount": 22,
+    "tradedSymbols": [
+      "AMDUSDT",
+      "AXTIUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COINUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "NBISUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "SNDKUSDT",
+      "TSLAUSDT",
+      "TSMUSDT"
+    ]
+  },
+  "v6IsolatedKellySprint": {
+    "initialCapital": 100.0,
+    "finalEquity": 3073.78,
+    "totalReturnPct": 2973.78,
+    "maxDrawdownPct": -28.35,
+    "sharpeAnnual": 7.54,
+    "sortinoAnnual": 11.31,
+    "totalTrades": 62,
+    "winRatePct": 77.42,
+    "profitFactor": 6.87,
+    "avgWinUsd": 72.507,
+    "avgLossUsd": -36.182,
+    "medianHoldMins": 72,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 15,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 62,
+        "winRatePct": 77.42,
+        "netPnlUsd": 2973.78
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 8,
+        "netPnlUsd": 1527.13
+      },
+      {
+        "symbol": "AMDUSDT",
+        "trades": 2,
+        "netPnlUsd": 453.27
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 3,
+        "netPnlUsd": 258.02
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 218.31
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 7,
+        "netPnlUsd": 174.64
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 2,
+        "netPnlUsd": 147.04
+      },
+      {
+        "symbol": "TSLAUSDT",
+        "trades": 1,
+        "netPnlUsd": 117.02
+      },
+      {
+        "symbol": "PLTRUSDT",
+        "trades": 2,
+        "netPnlUsd": 66.76
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 41,
+      "MAX_6H_TIME_CAP": 11,
+      "ATR_HARD_STOP": 8,
+      "ROTATION_REPLACE_WEAK": 2
+    },
+    "best3DayBurstPct": 120.42,
+    "minFreeCashUsd": 8.2791,
+    "longTrades": 0,
+    "shortTrades": 62,
+    "meanHoldMins": 139.6
+  },
+  "v6HalfKelly": {
+    "initialCapital": 100.0,
+    "finalEquity": 1407.23,
+    "totalReturnPct": 1307.23,
+    "maxDrawdownPct": -20.66,
+    "sharpeAnnual": 6.52,
+    "sortinoAnnual": 13.0,
+    "totalTrades": 68,
+    "winRatePct": 75.0,
+    "profitFactor": 5.62,
+    "avgWinUsd": 31.179,
+    "avgLossUsd": -16.64,
+    "medianHoldMins": 80,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 14,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 68,
+        "winRatePct": 75.0,
+        "netPnlUsd": 1307.23
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 8,
+        "netPnlUsd": 550.0
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 3,
+        "netPnlUsd": 158.79
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 112.84
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 3,
+        "netPnlUsd": 95.41
+      },
+      {
+        "symbol": "AMDUSDT",
+        "trades": 2,
+        "netPnlUsd": 91.87
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 4,
+        "netPnlUsd": 88.67
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 1,
+        "netPnlUsd": 70.92
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 8,
+        "netPnlUsd": 57.94
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 46,
+      "MAX_6H_TIME_CAP": 11,
+      "ATR_HARD_STOP": 10,
+      "ROTATION_REPLACE_WEAK": 1
+    },
+    "best3DayBurstPct": 94.4,
+    "minFreeCashUsd": 0.4352,
+    "longTrades": 0,
+    "shortTrades": 68,
+    "meanHoldMins": 136.7
+  },
+  "v6AntiOverfittingAudit": {
+    "monthlyOosBreakdown": {
+      "2026-10": {
+        "trades": 11,
+        "winRatePct": 72.73,
+        "netPnlUsd": 39.42
+      },
+      "2026-11": {
+        "trades": 37,
+        "winRatePct": 75.68,
+        "netPnlUsd": 758.66
+      },
+      "2026-12": {
+        "trades": 14,
+        "winRatePct": 85.71,
+        "netPnlUsd": 2175.71
+      }
+    },
+    "signalThresholdPerturbationPlateau": {
+      "scale_0.950": {
+        "finalEquity": 465.56,
+        "winRatePct": 60.92,
+        "maxDrawdownPct": -56.25,
+        "totalTrades": 87,
+        "isolatedLiqCount": 0
+      },
+      "scale_0.975": {
+        "finalEquity": 1021.42,
+        "winRatePct": 65.22,
+        "maxDrawdownPct": -42.96,
+        "totalTrades": 69,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.000": {
+        "finalEquity": 3073.78,
+        "winRatePct": 77.42,
+        "maxDrawdownPct": -28.35,
+        "totalTrades": 62,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.025": {
+        "finalEquity": 1368.21,
+        "winRatePct": 73.58,
+        "maxDrawdownPct": -25.92,
+        "totalTrades": 53,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.050": {
+        "finalEquity": 1369.6,
+        "winRatePct": 72.0,
+        "maxDrawdownPct": -26.58,
+        "totalTrades": 50,
+        "isolatedLiqCount": 0
+      }
+    },
+    "dailyVolumeThresholdPlateau_10M_to_20M": {
+      "pit_10.0M": {
+        "finalEquity": 2259.11,
+        "winRatePct": 73.61,
+        "profitFactor": 4.27,
+        "maxDrawdownPct": -28.35,
+        "sharpeAnnual": 7.01,
+        "totalTrades": 72,
+        "isolatedLiqCount": 0,
+        "minFreeCashUsd": 5.7347
+      },
+      "pit_12.5M": {
+        "finalEquity": 2846.19,
+        "winRatePct": 76.12,
+        "profitFactor": 7.9,
+        "maxDrawdownPct": -28.35,
+        "sharpeAnnual": 7.73,
+        "totalTrades": 67,
+        "isolatedLiqCount": 0,
+        "minFreeCashUsd": 6.8487
+      },
+      "pit_15.0M": {
+        "finalEquity": 2196.35,
+        "winRatePct": 75.0,
+        "profitFactor": 6.51,
+        "maxDrawdownPct": -28.35,
+        "sharpeAnnual": 7.18,
+        "totalTrades": 64,
+        "isolatedLiqCount": 0,
+        "minFreeCashUsd": 6.5481
+      },
+      "pit_17.5M": {
+        "finalEquity": 2431.14,
+        "winRatePct": 76.19,
+        "profitFactor": 6.73,
+        "maxDrawdownPct": -28.35,
+        "sharpeAnnual": 7.18,
+        "totalTrades": 63,
+        "isolatedLiqCount": 0,
+        "minFreeCashUsd": 6.5481
+      },
+      "pit_20.0M": {
+        "finalEquity": 3073.78,
+        "winRatePct": 77.42,
+        "profitFactor": 6.87,
+        "maxDrawdownPct": -28.35,
+        "sharpeAnnual": 7.54,
+        "totalTrades": 62,
+        "isolatedLiqCount": 0,
+        "minFreeCashUsd": 8.2791
+      }
+    }
+  }
+}
