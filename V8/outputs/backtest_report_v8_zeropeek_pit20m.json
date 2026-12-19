@@ -1,0 +1,561 @@
+{
+  "elapsedSeconds": 178.6,
+  "v7Benchmark": {
+    "finalEquitySprint": 4190.32,
+    "finalEquityHalfKelly": 1577.42,
+    "maxDrawdownPct": -25.2,
+    "halfKellyMaxDrawdownPct": -17.73,
+    "sharpeAnnual": 7.86,
+    "winRatePct": 79.69,
+    "profitFactor": 12.0,
+    "totalTrades": 64,
+    "perturbationPlateauMedianEq": 1331.38
+  },
+  "v8BeatsV7": true,
+  "v8DynamicUniverseMeta": {
+    "totalBinanceUsEquityContractsScanned": 216,
+    "selectionRule": "100% Causal Point-in-Time: NYSE/NASDAQ Spot-Anchored Unleveraged Equity + Trailing 3-Day Completed Quote Volume >= $20,000,000/day + Listed >= 7 Days",
+    "uniqueQualifyingSymbolsInOos": 45,
+    "dailyActiveMin": 14,
+    "dailyActiveMedian": 31,
+    "dailyActiveMax": 39,
+    "qualifyingSymbols": [
+      "AAOIUSDT",
+      "AAPLUSDT",
+      "AMDUSDT",
+      "AMZNUSDT",
+      "APPUSDT",
+      "ARMUSDT",
+      "AVGOUSDT",
+      "AXTIUSDT",
+      "BABAUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COHRUSDT",
+      "COINUSDT",
+      "COSTUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "DELLUSDT",
+      "FLNCUSDT",
+      "GLWUSDT",
+      "GOOGLUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "METAUSDT",
+      "MRNAUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "MUUSDT",
+      "NBISUSDT",
+      "NFLXUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PENGUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "QQQUSDT",
+      "RKLBUSDT",
+      "SNDKUSDT",
+      "SPYUSDT",
+      "TSLAUSDT",
+      "TSMUSDT",
+      "TTWOUSDT",
+      "WDCUSDT"
+    ],
+    "tradedSymbolsCount": 22,
+    "tradedSymbols": [
+      "AMDUSDT",
+      "AXTIUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COINUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "NBISUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "SNDKUSDT",
+      "TSLAUSDT",
+      "TSMUSDT"
+    ]
+  },
+  "v8IsolatedKellySprint": {
+    "initialCapital": 100.0,
+    "finalEquity": 5970.31,
+    "totalReturnPct": 5870.31,
+    "maxDrawdownPct": -25.11,
+    "sharpeAnnual": 7.9,
+    "sortinoAnnual": 15.83,
+    "totalTrades": 65,
+    "winRatePct": 80.0,
+    "profitFactor": 6.33,
+    "avgWinUsd": 134.06,
+    "avgLossUsd": -84.677,
+    "medianHoldMins": 70,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 15,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 65,
+        "winRatePct": 80.0,
+        "netPnlUsd": 5870.31
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 9,
+        "netPnlUsd": 2976.98
+      },
+      {
+        "symbol": "INTCUSDT",
+        "trades": 2,
+        "netPnlUsd": 1064.22
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 3,
+        "netPnlUsd": 659.41
+      },
+      {
+        "symbol": "SNDKUSDT",
+        "trades": 3,
+        "netPnlUsd": 575.32
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 13,
+        "netPnlUsd": 269.31
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 3,
+        "netPnlUsd": 209.57
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 2,
+        "netPnlUsd": 198.54
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 7,
+        "netPnlUsd": 181.3
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 46,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 7,
+      "ROTATION_REPLACE_WEAK": 2
+    },
+    "best3DayBurstPct": 148.29,
+    "minFreeCashUsd": 1.4308,
+    "longTrades": 0,
+    "shortTrades": 65,
+    "meanHoldMins": 131.8
+  },
+  "v8HalfKelly": {
+    "initialCapital": 100.0,
+    "finalEquity": 2186.97,
+    "totalReturnPct": 2086.97,
+    "maxDrawdownPct": -18.9,
+    "sharpeAnnual": 7.1,
+    "sortinoAnnual": 16.94,
+    "totalTrades": 71,
+    "winRatePct": 77.46,
+    "profitFactor": 5.91,
+    "avgWinUsd": 45.674,
+    "avgLossUsd": -26.569,
+    "medianHoldMins": 75,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 15,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 71,
+        "winRatePct": 77.46,
+        "netPnlUsd": 2086.97
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 9,
+        "netPnlUsd": 903.94
+      },
+      {
+        "symbol": "INTCUSDT",
+        "trades": 4,
+        "netPnlUsd": 447.07
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 3,
+        "netPnlUsd": 205.38
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 13,
+        "netPnlUsd": 140.77
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 3,
+        "netPnlUsd": 122.5
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 1,
+        "netPnlUsd": 96.27
+      },
+      {
+        "symbol": "MRVLUSDT",
+        "trades": 2,
+        "netPnlUsd": 70.55
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 4,
+        "netPnlUsd": 69.89
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 51,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 9,
+      "ROTATION_REPLACE_WEAK": 1
+    },
+    "best3DayBurstPct": 107.75,
+    "minFreeCashUsd": 0.365,
+    "longTrades": 0,
+    "shortTrades": 71,
+    "meanHoldMins": 129.4
+  },
+  "v8SimpleInterestNoCompounding100U": 555.5,
+  "v8ZeroPeekingProtocol": {
+    "preOct2026MarSepStudyRows": 1242029,
+    "rejected1605NyForceCloseRule": "Rejected BEFORE touching OOS because Mar-Sep 2026 blind check showed -2.42 bps < -1.87 bps",
+    "accepted0920To0940NyOpenBellLoneVoteGuard": "Accepted BEFORE touching OOS because Mar-Sep 2026 showed 40.51%-44.44% WR and -18.04 bps during opening bell auction",
+    "specialistJXgbFoldLogs": [
+      {
+        "fold": 0,
+        "assetClass": "US_Equity",
+        "testStart": "2026-09-27",
+        "testEnd": "2026-10-10",
+        "trainSamples": 168046,
+        "calSamples": 18621,
+        "longValIC": 0.0627,
+        "longValBps": -2.8,
+        "longGate": 0.0,
+        "shortValIC": 0.0598,
+        "shortValBps": -41.2,
+        "shortGate": 0.0
+      },
+      {
+        "fold": 1,
+        "assetClass": "US_Equity",
+        "testStart": "2026-10-11",
+        "testEnd": "2026-10-24",
+        "trainSamples": 182148,
+        "calSamples": 17985,
+        "longValIC": 0.0195,
+        "longValBps": -10.0,
+        "longGate": 0.0,
+        "shortValIC": 0.0337,
+        "shortValBps": 32.7,
+        "shortGate": 0.0
+      },
+      {
+        "fold": 2,
+        "assetClass": "US_Equity",
+        "testStart": "2026-10-25",
+        "testEnd": "2026-11-07",
+        "trainSamples": 196088,
+        "calSamples": 20435,
+        "longValIC": -0.0006,
+        "longValBps": -69.0,
+        "longGate": 0.0,
+        "shortValIC": 0.0267,
+        "shortValBps": 7.1,
+        "shortGate": 0.0
+      },
+      {
+        "fold": 3,
+        "assetClass": "US_Equity",
+        "testStart": "2026-11-08",
+        "testEnd": "2026-11-21",
+        "trainSamples": 211217,
+        "calSamples": 24118,
+        "longValIC": -0.0242,
+        "longValBps": 89.9,
+        "longGate": 0.0,
+        "shortValIC": -0.0208,
+        "shortValBps": 3.0,
+        "shortGate": 0.0
+      },
+      {
+        "fold": 4,
+        "assetClass": "US_Equity",
+        "testStart": "2026-11-22",
+        "testEnd": "2026-12-05",
+        "trainSamples": 228469,
+        "calSamples": 26871,
+        "longValIC": 0.0364,
+        "longValBps": -32.6,
+        "longGate": 0.0,
+        "shortValIC": -0.0215,
+        "shortValBps": -36.5,
+        "shortGate": 0.0
+      },
+      {
+        "fold": 5,
+        "assetClass": "US_Equity",
+        "testStart": "2026-12-06",
+        "testEnd": "2026-12-17",
+        "trainSamples": 248885,
+        "calSamples": 26298,
+        "longValIC": 0.0387,
+        "longValBps": -46.9,
+        "longGate": 0.0,
+        "shortValIC": 0.0559,
+        "shortValBps": 63.6,
+        "shortGate": 1.0
+      }
+    ]
+  },
+  "v8LockedAblationMatrix": {
+    "0_V7_Baseline": {
+      "finalEquity": 4190.32,
+      "winRatePct": 79.69,
+      "totalTrades": 64,
+      "profitFactor": 12.0,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.86,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 490.52,
+        "0.975": 1080.75,
+        "1.000": 4190.32,
+        "1.025": 1331.38,
+        "1.050": 1332.73
+      },
+      "plateauMinEq": 490.52,
+      "plateauMedianEq": 1331.38
+    },
+    "1_OpenBellGuard_0920_0940NY_Only": {
+      "finalEquity": 4515.43,
+      "winRatePct": 80.95,
+      "totalTrades": 63,
+      "profitFactor": 12.81,
+      "maxDrawdownPct": -23.15,
+      "sharpeAnnual": 8.05,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 465.13,
+        "0.975": 1164.6,
+        "1.000": 4515.43,
+        "1.025": 1434.68,
+        "1.050": 1436.13
+      },
+      "plateauMinEq": 465.13,
+      "plateauMedianEq": 1434.68
+    },
+    "2_SpecJ_XGBoost_RMult_Only": {
+      "finalEquity": 5140.94,
+      "winRatePct": 78.79,
+      "totalTrades": 66,
+      "profitFactor": 6.15,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.69,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 418.4,
+        "0.975": 1262.1,
+        "1.000": 5140.94,
+        "1.025": 1877.04,
+        "1.050": 1708.1
+      },
+      "plateauMinEq": 418.4,
+      "plateauMedianEq": 1708.1
+    },
+    "3_SmoothRamp_SoftConsensus_Only": {
+      "finalEquity": 4438.35,
+      "winRatePct": 79.69,
+      "totalTrades": 64,
+      "profitFactor": 12.12,
+      "maxDrawdownPct": -27.68,
+      "sharpeAnnual": 7.84,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 429.56,
+        "0.975": 1067.7,
+        "1.000": 4438.35,
+        "1.025": 1405.11,
+        "1.050": 1345.19
+      },
+      "plateauMinEq": 429.56,
+      "plateauMedianEq": 1345.19
+    },
+    "4_DynamicLiqCapacityCap_Only": {
+      "finalEquity": 4190.32,
+      "winRatePct": 79.69,
+      "totalTrades": 64,
+      "profitFactor": 12.0,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.86,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 490.52,
+        "0.975": 1080.75,
+        "1.000": 4190.32,
+        "1.025": 1331.38,
+        "1.050": 1332.73
+      },
+      "plateauMinEq": 490.52,
+      "plateauMedianEq": 1331.38
+    },
+    "5_OpenBell_Plus_SpecJ_XGB": {
+      "finalEquity": 5539.81,
+      "winRatePct": 80.0,
+      "totalTrades": 65,
+      "profitFactor": 6.29,
+      "maxDrawdownPct": -23.15,
+      "sharpeAnnual": 7.86,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 396.74,
+        "0.975": 1360.02,
+        "1.000": 5539.81,
+        "1.025": 2022.67,
+        "1.050": 1840.63
+      },
+      "plateauMinEq": 396.74,
+      "plateauMedianEq": 1840.63
+    },
+    "6_OpenBell_SpecJ_SmoothRamp": {
+      "finalEquity": 5970.31,
+      "winRatePct": 80.0,
+      "totalTrades": 65,
+      "profitFactor": 6.33,
+      "maxDrawdownPct": -25.11,
+      "sharpeAnnual": 7.9,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 359.36,
+        "0.975": 1234.89,
+        "1.000": 5970.31,
+        "1.025": 2171.99,
+        "1.050": 2080.39
+      },
+      "plateauMinEq": 359.36,
+      "plateauMedianEq": 2080.39
+    },
+    "7_AllFour_V8_Full": {
+      "finalEquity": 5970.31,
+      "winRatePct": 80.0,
+      "totalTrades": 65,
+      "profitFactor": 6.33,
+      "maxDrawdownPct": -25.11,
+      "sharpeAnnual": 7.9,
+      "isolatedLiqCount": 0,
+      "plateau5Scales": {
+        "0.950": 359.36,
+        "0.975": 1234.89,
+        "1.000": 5970.31,
+        "1.025": 2171.99,
+        "1.050": 2080.39
+      },
+      "plateauMinEq": 359.36,
+      "plateauMedianEq": 2080.39
+    }
+  },
+  "v8AntiOverfittingAudit": {
+    "monthlyOosBreakdown": {
+      "2026-10": {
+        "trades": 11,
+        "winRatePct": 72.73,
+        "netPnlUsd": 34.17
+      },
+      "2026-11": {
+        "trades": 36,
+        "winRatePct": 77.78,
+        "netPnlUsd": 882.35
+      },
+      "2026-12": {
+        "trades": 18,
+        "winRatePct": 88.89,
+        "netPnlUsd": 4953.78
+      }
+    },
+    "signalThresholdPerturbationPlateau": {
+      "0.950": 359.36,
+      "0.975": 1234.89,
+      "1.000": 5970.31,
+      "1.025": 2171.99,
+      "1.050": 2080.39
+    },
+    "perturbationPlateauMedianEq": 2080.39,
+    "dailyVolumeThresholdPlateau_10M_to_20M": {
+      "vol_10.0M": {
+        "finalEquity": 4193.76,
+        "winRatePct": 76.0,
+        "profitFactor": 4.04,
+        "maxDrawdownPct": -33.0,
+        "sharpeAnnual": 7.38,
+        "totalTrades": 75,
+        "isolatedLiqCount": 0
+      },
+      "vol_12.5M": {
+        "finalEquity": 5451.88,
+        "winRatePct": 78.57,
+        "profitFactor": 6.58,
+        "maxDrawdownPct": -25.11,
+        "sharpeAnnual": 7.93,
+        "totalTrades": 70,
+        "isolatedLiqCount": 0
+      },
+      "vol_15.0M": {
+        "finalEquity": 4266.41,
+        "winRatePct": 77.61,
+        "profitFactor": 6.17,
+        "maxDrawdownPct": -25.11,
+        "sharpeAnnual": 7.55,
+        "totalTrades": 67,
+        "isolatedLiqCount": 0
+      },
+      "vol_17.5M": {
+        "finalEquity": 4740.8,
+        "winRatePct": 78.79,
+        "profitFactor": 6.27,
+        "maxDrawdownPct": -25.11,
+        "sharpeAnnual": 7.57,
+        "totalTrades": 66,
+        "isolatedLiqCount": 0
+      },
+      "vol_20.0M": {
+        "finalEquity": 5970.31,
+        "winRatePct": 80.0,
+        "profitFactor": 6.33,
+        "maxDrawdownPct": -25.11,
+        "sharpeAnnual": 7.9,
+        "totalTrades": 65,
+        "isolatedLiqCount": 0
+      }
+    }
+  }
+}
