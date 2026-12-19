@@ -1,0 +1,481 @@
+{
+  "elapsedSeconds": 49.3,
+  "v6Benchmark": {
+    "finalEquitySprint": 3073.78,
+    "finalEquityHalfKelly": 1407.23,
+    "maxDrawdownPct": -28.35,
+    "halfKellyMaxDrawdownPct": -20.66,
+    "sharpeAnnual": 7.54,
+    "winRatePct": 77.42,
+    "profitFactor": 6.87,
+    "totalTrades": 62
+  },
+  "v7BeatsV6": true,
+  "v7DynamicUniverseMeta": {
+    "totalBinanceUsEquityContractsScanned": 216,
+    "selectionRule": "100% Causal Point-in-Time: NYSE/NASDAQ Spot-Anchored Unleveraged Equity + Trailing 3-Day Completed Quote Volume >= $20,000,000/day + Listed >= 7 Days",
+    "uniqueQualifyingSymbolsInOos": 45,
+    "dailyActiveMin": 14,
+    "dailyActiveMedian": 31,
+    "dailyActiveMax": 39,
+    "qualifyingSymbols": [
+      "AAOIUSDT",
+      "AAPLUSDT",
+      "AMDUSDT",
+      "AMZNUSDT",
+      "APPUSDT",
+      "ARMUSDT",
+      "AVGOUSDT",
+      "AXTIUSDT",
+      "BABAUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COHRUSDT",
+      "COINUSDT",
+      "COSTUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "DELLUSDT",
+      "FLNCUSDT",
+      "GLWUSDT",
+      "GOOGLUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "METAUSDT",
+      "MRNAUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "MUUSDT",
+      "NBISUSDT",
+      "NFLXUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PENGUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "QQQUSDT",
+      "RKLBUSDT",
+      "SNDKUSDT",
+      "SPYUSDT",
+      "TSLAUSDT",
+      "TSMUSDT",
+      "TTWOUSDT",
+      "WDCUSDT"
+    ],
+    "tradedSymbolsCount": 22,
+    "tradedSymbols": [
+      "AMDUSDT",
+      "AXTIUSDT",
+      "BEUSDT",
+      "BMNRUSDT",
+      "COINUSDT",
+      "CRCLUSDT",
+      "CRWVUSDT",
+      "HOODUSDT",
+      "INTCUSDT",
+      "IRENUSDT",
+      "LITEUSDT",
+      "MRVLUSDT",
+      "MSFTUSDT",
+      "MSTRUSDT",
+      "NBISUSDT",
+      "NVDAUSDT",
+      "ORCLUSDT",
+      "PLTRUSDT",
+      "QCOMUSDT",
+      "SNDKUSDT",
+      "TSLAUSDT",
+      "TSMUSDT"
+    ]
+  },
+  "v7IsolatedKellySprint": {
+    "initialCapital": 100.0,
+    "finalEquity": 4190.32,
+    "totalReturnPct": 4090.32,
+    "maxDrawdownPct": -25.2,
+    "sharpeAnnual": 7.86,
+    "sortinoAnnual": 11.76,
+    "totalTrades": 64,
+    "winRatePct": 79.69,
+    "profitFactor": 12.0,
+    "avgWinUsd": 87.492,
+    "avgLossUsd": -28.597,
+    "medianHoldMins": 72.5,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 15,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 64,
+        "winRatePct": 79.69,
+        "netPnlUsd": 4090.32
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 9,
+        "netPnlUsd": 2185.9
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 3,
+        "netPnlUsd": 545.69
+      },
+      {
+        "symbol": "AMDUSDT",
+        "trades": 2,
+        "netPnlUsd": 231.81
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 218.31
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 3,
+        "netPnlUsd": 181.75
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 7,
+        "netPnlUsd": 170.15
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 2,
+        "netPnlUsd": 147.04
+      },
+      {
+        "symbol": "TSLAUSDT",
+        "trades": 1,
+        "netPnlUsd": 145.39
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 45,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 7,
+      "ROTATION_REPLACE_WEAK": 2
+    },
+    "best3DayBurstPct": 125.72,
+    "minFreeCashUsd": 8.2791,
+    "longTrades": 0,
+    "shortTrades": 64,
+    "meanHoldMins": 133.0
+  },
+  "v7HalfKelly": {
+    "initialCapital": 100.0,
+    "finalEquity": 1577.42,
+    "totalReturnPct": 1477.42,
+    "maxDrawdownPct": -17.73,
+    "sharpeAnnual": 6.98,
+    "sortinoAnnual": 12.99,
+    "totalTrades": 69,
+    "winRatePct": 76.81,
+    "profitFactor": 7.47,
+    "avgWinUsd": 32.183,
+    "avgLossUsd": -14.268,
+    "medianHoldMins": 80.0,
+    "maxHoldMinsObserved": 360,
+    "fastWinsWithin45m": 14,
+    "isolatedLiqCount": 0,
+    "byAssetClass": {
+      "US_Equity": {
+        "trades": 69,
+        "winRatePct": 76.81,
+        "netPnlUsd": 1477.42
+      }
+    },
+    "topSymbolContributors": [
+      {
+        "symbol": "MSTRUSDT",
+        "trades": 9,
+        "netPnlUsd": 707.32
+      },
+      {
+        "symbol": "CRWVUSDT",
+        "trades": 3,
+        "netPnlUsd": 179.93
+      },
+      {
+        "symbol": "COINUSDT",
+        "trades": 14,
+        "netPnlUsd": 112.84
+      },
+      {
+        "symbol": "MSFTUSDT",
+        "trades": 3,
+        "netPnlUsd": 108.93
+      },
+      {
+        "symbol": "AXTIUSDT",
+        "trades": 1,
+        "netPnlUsd": 70.92
+      },
+      {
+        "symbol": "NVDAUSDT",
+        "trades": 4,
+        "netPnlUsd": 62.96
+      },
+      {
+        "symbol": "HOODUSDT",
+        "trades": 8,
+        "netPnlUsd": 56.9
+      },
+      {
+        "symbol": "TSLAUSDT",
+        "trades": 2,
+        "netPnlUsd": 46.08
+      }
+    ],
+    "exitReasons": {
+      "TRAILING_PROFIT_TAKE": 48,
+      "MAX_6H_TIME_CAP": 10,
+      "ATR_HARD_STOP": 9,
+      "ROTATION_REPLACE_WEAK": 1,
+      "BREAKEVEN_SHIELD_SAVE": 1
+    },
+    "best3DayBurstPct": 90.8,
+    "minFreeCashUsd": 0.4352,
+    "longTrades": 0,
+    "shortTrades": 69,
+    "meanHoldMins": 132.2
+  },
+  "v7ComponentAblationAudit": {
+    "0_V6_Baseline_UncappedAct": {
+      "finalEquity": 3073.78,
+      "winRatePct": 77.42,
+      "totalTrades": 62,
+      "profitFactor": 6.87,
+      "maxDrawdownPct": -28.35,
+      "sharpeAnnual": 7.54,
+      "decision": "BASELINE"
+    },
+    "1_BridgeBreakEvenShield_Only_155bps": {
+      "finalEquity": 3616.78,
+      "winRatePct": 79.03,
+      "totalTrades": 62,
+      "profitFactor": 10.49,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.92,
+      "decision": "ACCEPTED"
+    },
+    "2_SymmetricChandelierActCap_Only_185bps": {
+      "finalEquity": 4190.32,
+      "winRatePct": 79.69,
+      "totalTrades": 64,
+      "profitFactor": 12.0,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.86,
+      "decision": "ACCEPTED"
+    },
+    "3_Combined_V7_SymmetricCap185_Plus_BridgeShield155": {
+      "finalEquity": 4190.32,
+      "winRatePct": 79.69,
+      "totalTrades": 64,
+      "profitFactor": 12.0,
+      "maxDrawdownPct": -25.2,
+      "sharpeAnnual": 7.86,
+      "decision": "SELECTED_V7"
+    },
+    "4_Full8Spec_ABD_NewStock_Consensus": {
+      "finalEquity": 3073.78,
+      "winRatePct": 77.42,
+      "totalTrades": 62,
+      "profitFactor": 6.87,
+      "maxDrawdownPct": -28.35,
+      "sharpeAnnual": 7.54,
+      "decision": "EXCLUDED_ZERO_EXTRA_GAIN"
+    },
+    "5_Specialist_I_US_BullSqueeze_Long": {
+      "finalEquity": 2408.4,
+      "winRatePct": 75.38,
+      "totalTrades": 65,
+      "profitFactor": 3.23,
+      "maxDrawdownPct": -28.35,
+      "sharpeAnnual": 7.06,
+      "decision": "REJECTED_BY_ABLATION"
+    }
+  },
+  "v7AntiOverfittingAudit": {
+    "preTestUntouchedMarSep2026HighAtrShortAudit": {
+      "window": "2026-03-01 to 2026-09-30 (< 2026-10-01 - 6.5h embargo)",
+      "sampleCount": 324,
+      "v6UncappedWinRatePct": 43.21,
+      "v7SymmetricCapWinRatePct": 58.95,
+      "v6MeanNetBps": -44.7,
+      "v7MeanNetBps": -20.85,
+      "v6SevereTailStopLtNeg150BpsPct": 53.7,
+      "v7SevereTailStopLtNeg150BpsPct": 39.2
+    },
+    "monthlyOosBreakdown": {
+      "2026-10": {
+        "trades": 11,
+        "winRatePct": 72.73,
+        "netPnlUsd": 39.42
+      },
+      "2026-11": {
+        "trades": 37,
+        "winRatePct": 75.68,
+        "netPnlUsd": 758.66
+      },
+      "2026-12": {
+        "trades": 16,
+        "winRatePct": 93.75,
+        "netPnlUsd": 3292.24
+      }
+    },
+    "symmetricActivationCapPlateau_150_to_190bps": {
+      "act_cap_1.50pct": {
+        "finalEquity": 3431.99,
+        "winRatePct": 79.69,
+        "profitFactor": 9.97,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.59,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.60pct": {
+        "finalEquity": 3505.24,
+        "winRatePct": 79.69,
+        "profitFactor": 10.17,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.63,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.70pct": {
+        "finalEquity": 3505.24,
+        "winRatePct": 79.69,
+        "profitFactor": 10.17,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.63,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.75pct": {
+        "finalEquity": 3520.69,
+        "winRatePct": 79.69,
+        "profitFactor": 10.21,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.64,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.80pct": {
+        "finalEquity": 4190.32,
+        "winRatePct": 79.69,
+        "profitFactor": 12.0,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.86,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.85pct_default": {
+        "finalEquity": 4190.32,
+        "winRatePct": 79.69,
+        "profitFactor": 12.0,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.86,
+        "isolatedLiqCount": 0
+      },
+      "act_cap_1.90pct": {
+        "finalEquity": 4190.32,
+        "winRatePct": 79.69,
+        "profitFactor": 12.0,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.86,
+        "isolatedLiqCount": 0
+      }
+    },
+    "signalThresholdPerturbationPlateau": {
+      "scale_0.950": {
+        "finalEquity": 490.52,
+        "winRatePct": 64.37,
+        "profitFactor": 1.62,
+        "maxDrawdownPct": -49.52,
+        "totalTrades": 87,
+        "isolatedLiqCount": 0
+      },
+      "scale_0.975": {
+        "finalEquity": 1080.75,
+        "winRatePct": 67.14,
+        "profitFactor": 3.96,
+        "maxDrawdownPct": -42.96,
+        "totalTrades": 70,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.000": {
+        "finalEquity": 4190.32,
+        "winRatePct": 79.69,
+        "profitFactor": 12.0,
+        "maxDrawdownPct": -25.2,
+        "totalTrades": 64,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.025": {
+        "finalEquity": 1331.38,
+        "winRatePct": 74.07,
+        "profitFactor": 4.7,
+        "maxDrawdownPct": -25.92,
+        "totalTrades": 54,
+        "isolatedLiqCount": 0
+      },
+      "scale_1.050": {
+        "finalEquity": 1332.73,
+        "winRatePct": 72.55,
+        "profitFactor": 4.61,
+        "maxDrawdownPct": -26.58,
+        "totalTrades": 51,
+        "isolatedLiqCount": 0
+      }
+    },
+    "dailyVolumeThresholdPlateau_10M_to_20M": {
+      "vol_10.0M": {
+        "finalEquity": 3079.72,
+        "winRatePct": 75.68,
+        "profitFactor": 5.35,
+        "maxDrawdownPct": -28.0,
+        "sharpeAnnual": 7.35,
+        "totalTrades": 74,
+        "isolatedLiqCount": 0
+      },
+      "vol_12.5M": {
+        "finalEquity": 3880.05,
+        "winRatePct": 78.26,
+        "profitFactor": 13.73,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 8.04,
+        "totalTrades": 69,
+        "isolatedLiqCount": 0
+      },
+      "vol_15.0M": {
+        "finalEquity": 2994.16,
+        "winRatePct": 77.27,
+        "profitFactor": 11.18,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.51,
+        "totalTrades": 66,
+        "isolatedLiqCount": 0
+      },
+      "vol_17.5M": {
+        "finalEquity": 3314.23,
+        "winRatePct": 78.46,
+        "profitFactor": 11.7,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.51,
+        "totalTrades": 65,
+        "isolatedLiqCount": 0
+      },
+      "vol_20.0M": {
+        "finalEquity": 4190.32,
+        "winRatePct": 79.69,
+        "profitFactor": 12.0,
+        "maxDrawdownPct": -25.2,
+        "sharpeAnnual": 7.86,
+        "totalTrades": 64,
+        "isolatedLiqCount": 0
+      }
+    }
+  }
+}
